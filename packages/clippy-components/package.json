@@ -1,6 +1,6 @@
 {
   "name": "@nl-design-system-community/clippy-components",
-  "version": "3.11.1",
+  "version": "3.11.2",
   "type": "module",
   "module": "./dist/index.js",
   "exports": {

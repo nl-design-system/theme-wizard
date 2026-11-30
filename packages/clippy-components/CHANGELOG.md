@@ -1,5 +1,11 @@
 # @nl-design-system-community/clippy-components
 
+## 3.11.2
+
+### Patch Changes
+
+- 940373f: - Add `lang` to the input of `<clippy-lang-combobox>` when it shows the autonym of the selected language
+
 ## 3.11.1
 
 ### Patch Changes
