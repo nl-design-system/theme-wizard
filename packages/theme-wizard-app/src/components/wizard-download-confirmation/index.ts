@@ -49,8 +49,9 @@ export class WizardDownloadConfirmation extends LitElement {
               <details>
                 <summary>${t(`validation.error.${errorCode}.label`)} (${groups.length})</summary>
                 <ul>
-                  ${groups.map(
-                    (group) => html`
+                  ${groups.map((group) => {
+                    const affectedIssues = group.issues.filter((issue) => issue !== group.representative);
+                    return html`
                       <li>
                         <b>${group.representative.path}</b>:
                         <br />
@@ -58,17 +59,17 @@ export class WizardDownloadConfirmation extends LitElement {
                           ...group.representative,
                         })}
                         ${
-                          group.issues.length > 1
+                          affectedIssues.length > 0
                             ? html`
                                 <ul>
-                                  ${group.issues.map((issue) => html`<li><b>${issue.path}</b></li>`)}
+                                  ${affectedIssues.map((issue) => html`<li><b>${issue.path}</b></li>`)}
                                 </ul>
                               `
                             : nothing
                         }
                       </li>
-                    `,
-                  )}
+                    `;
+                  })}
                 </ul>
               </details>
             `;

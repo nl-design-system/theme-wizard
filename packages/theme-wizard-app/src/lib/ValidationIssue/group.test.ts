@@ -144,6 +144,17 @@ describe('groupValidationIssues', () => {
     expect(groups).toHaveLength(2);
   });
 
+  it('keeps a referencing token checked against an unrelated partner in its own group', () => {
+    const issues = [
+      contrastIssue(COLOR_DEFAULT, [COLOR_DEFAULT, BG_DEFAULT]),
+      contrastIssue(BUTTON_COLOR, [BUTTON_COLOR, BG_HOVER]),
+    ];
+
+    const groups = groupValidationIssues(issues, tokens);
+
+    expect(groups).toHaveLength(2);
+  });
+
   it('follows reference chains when linking issues', () => {
     const chainedTokens: TokenGroup = {
       ...tokens,
