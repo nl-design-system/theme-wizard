@@ -1,5 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { FeatureToggles, featureToggleDefaults, featureToggles, isFeatureEnabled, setFeature, resetFeature } from '.';
+import {
+  FeatureToggles,
+  featureToggleDefaults,
+  featureToggles,
+  isFeatureEnabled,
+  setFeature,
+  resetFeature,
+  type FeatureId,
+} from '.';
 
 const prefix = 'test-toggles';
 const TOGGLES_KEY = `v0:${prefix}:JSON:toggles`;
@@ -203,7 +211,7 @@ describe('default feature toggles', () => {
 
   it('starts with the configured defaults', () => {
     for (const [id, enabled] of Object.entries(featureToggleDefaults)) {
-      expect(isFeatureEnabled(id as keyof typeof featureToggleDefaults)).toBe(enabled);
+      expect(isFeatureEnabled(id as FeatureId)).toBe(enabled);
     }
   });
 
