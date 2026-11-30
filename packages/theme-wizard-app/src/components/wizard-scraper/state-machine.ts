@@ -2,6 +2,7 @@ import { resolveUrl, type ScrapedDesignToken } from '@nl-design-system-community
 import { type TemplateResult } from 'lit';
 import { assign, fromPromise, raise, setup } from 'xstate';
 import { t } from '../../i18n';
+import { isFeatureEnabled } from '../../lib/FeatureToggles';
 import Scraper from '../../lib/Scraper';
 
 const errorNameToMessageKey: Record<string, string> = {
@@ -28,6 +29,10 @@ export const scraperMachine = setup({
     scrapeTokens: fromPromise<ScrapedDesignToken[], { scraper: Scraper; url: URL }>(({ input }) =>
       input.scraper.getTokens(input.url),
     ),
+  },
+  delays: {
+    // Each loader shows for 3s unless the minimum loading time is toggled off
+    loaderStep: () => (isFeatureEnabled('scraper-minimum-loading-time') ? 3000 : 0),
   },
   guards: {
     isValidUrl: ({ event }) => event.type === 'SUBMIT' && Boolean(resolveUrl(event.url)),
@@ -114,9 +119,7 @@ export const scraperMachine = setup({
       // Fires when task.resolved AND timer.timerDone are both reached.
       onDone: 'done',
 
-      // Both regions must reach their final state before `loading.onDone`
-      // fires — this enforces the minimum 3 + 3 = 6 second display time
-      // while also waiting for slow async tasks.
+      // Both regions must finish before `loading.onDone`: the task and the minimum loader time.
       states: {
         // Tracks async task completion.
         task: {
@@ -133,8 +136,8 @@ export const scraperMachine = setup({
         timer: {
           initial: 'loader1',
           states: {
-            loader1: { after: { 3000: 'loader2' } },
-            loader2: { after: { 3000: 'timerDone' } },
+            loader1: { after: { loaderStep: 'loader2' } },
+            loader2: { after: { loaderStep: 'timerDone' } },
             timerDone: { type: 'final' },
           },
         },
