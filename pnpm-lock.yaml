@@ -594,8 +594,8 @@ importers:
         specifier: 9.2.0
         version: 9.2.0
       '@nl-design-system-unstable/voorbeeld-design-tokens':
-        specifier: 14.2.0
-        version: 14.2.0
+        specifier: 15.0.0
+        version: 15.0.0
       '@types/dlv':
         specifier: 1.1.5
         version: 1.1.5
@@ -2683,8 +2683,8 @@ packages:
   '@nl-design-system-unstable/start-design-tokens@9.2.0':
     resolution: {integrity: sha512-fau9qn6Hracy8mGa2Jhntgw1ul4WqgW/OBYZZ0Q1mY6RwhAXQrBzqxgF2TCy6OM33I49+LcOmuCAbJ30QqUjKA==}
 
-  '@nl-design-system-unstable/voorbeeld-design-tokens@14.2.0':
-    resolution: {integrity: sha512-E7k0uaDgqHsa09cCuaHvyVBoOLAiaMlsBIlC0eoEErosJ4f9ZUAEwBKUShDZY9I88m1xeZZ5Gx5+sVAeNdM4ug==}
+  '@nl-design-system-unstable/voorbeeld-design-tokens@15.0.0':
+    resolution: {integrity: sha512-ch2u509e4Sih88MM1PqWw0DZ/NYAjiCsIFE9OutBCOhZ1A12sHni9tdB7TGIiJujTUjJfjWwC++Ym8jhBcHQJQ==}
 
   '@nl-design-system/eslint-config@2.4.0':
     resolution: {integrity: sha512-IkPKcKDrHfRSXXIkKSZPW3/oldyTgGIU+icLKmIVM/1eGa8zE3cx4Lrb8N8bGCFDcnIN11PpiXGC3uqagByF4A==}
@@ -9781,7 +9781,7 @@ snapshots:
 
   '@nl-design-system-unstable/start-design-tokens@9.2.0': {}
 
-  '@nl-design-system-unstable/voorbeeld-design-tokens@14.2.0': {}
+  '@nl-design-system-unstable/voorbeeld-design-tokens@15.0.0': {}
 
   '@nl-design-system/eslint-config@2.4.0(eslint@10.14.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
