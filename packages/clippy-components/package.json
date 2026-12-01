@@ -77,7 +77,7 @@
     "@utrecht/select-css": "3.0.1",
     "@utrecht/table-css": "3.0.1",
     "@utrecht/textbox-css": "4.1.0",
-    "@utrecht/unordered-list-css": "3.1.1",
+    "@utrecht/unordered-list-css": "4.0.0",
     "colorjs.io": "0.7.1",
     "debounce": "3.0.0",
     "dequal": "2.0.3",
