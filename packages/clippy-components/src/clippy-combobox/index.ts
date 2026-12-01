@@ -316,6 +316,13 @@ export class ClippyCombobox<T extends Option = Option> extends FormElement<T['va
     return this.renderOption(option, index);
   }
 
+  /**
+   * Override this function to set the language of the selected option's label, which is shown in the input.
+   */
+  getOptionLang(_option: T): string | undefined {
+    return undefined;
+  }
+
   renderIconStartSlot(): typeof nothing | TemplateResult {
     return html`<clippy-icon>${unsafeSVG(ZoomIcon)}</clippy-icon>`;
   }
@@ -355,6 +362,7 @@ export class ClippyCombobox<T extends Option = Option> extends FormElement<T['va
       'utrecht-textbox--invalid': this.invalid,
     };
     const currentOption = this.getOptionForValue(this.value);
+    const inputLang = this.query === currentOption?.label ? this.getOptionLang(currentOption) : undefined;
     const populatedSlots = Array.from(this.children).reduce(
       (acc, child) => ({
         ...acc,
@@ -430,6 +438,7 @@ export class ClippyCombobox<T extends Option = Option> extends FormElement<T['va
                 type="text"
                 class=${classMap(textboxClasses)}
                 dir="auto"
+                lang=${ifDefined(inputLang)}
                 .value=${this.query}
                 @input=${this.#handleInput}
                 @focus=${this.#handleFocus}

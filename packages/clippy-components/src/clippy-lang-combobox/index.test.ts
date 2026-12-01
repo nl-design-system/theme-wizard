@@ -118,4 +118,25 @@ describe(`<${tag}>`, () => {
     expect.soft(options.elements().length).toBe(1);
     expect.soft(options.getByText(query)).not.toBeInTheDocument();
   });
+
+  it('marks the selected autonym in the input with its language', async () => {
+    const component: ClippyLangCombobox = document.querySelector(tag)!;
+    component.value = 'cs';
+    await expect.element(page.getByRole('combobox')).toHaveAttribute('lang', 'cs');
+  });
+
+  it('does not mark the selected exonym in the input with its language', async () => {
+    document.body.innerHTML = renderTag({ format: 'exonym' });
+    const component: ClippyLangCombobox = document.querySelector(tag)!;
+    component.value = 'cs';
+    await expect.element(page.getByRole('combobox')).not.toHaveAttribute('lang');
+  });
+
+  it('removes the language from the input while typing a query', async () => {
+    const component: ClippyLangCombobox = document.querySelector(tag)!;
+    component.value = 'cs';
+    const input = page.getByRole('combobox');
+    await input.fill('Dutch');
+    await expect.element(input).not.toHaveAttribute('lang');
+  });
 });

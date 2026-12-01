@@ -123,6 +123,10 @@ export class ClippyLangCombobox extends LocalizationMixin(C) {
     })}`;
   }
 
+  override getOptionLang(option: Option) {
+    return this.format.startsWith('autonym') ? option.value : undefined;
+  }
+
   override renderIconStartSlot() {
     return html`<clippy-icon>${unsafeSVG(LanguageIcon)}</clippy-icon>`;
   }
