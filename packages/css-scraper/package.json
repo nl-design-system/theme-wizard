@@ -42,18 +42,18 @@
   },
   "devDependencies": {
     "@nl-design-system-community/vite-plugin-terse-log": "workspace:*",
-    "@vitest/coverage-v8": "5.0.5",
+    "@vitest/coverage-v8": "5.1.2",
     "premove": "4.0.0",
     "publint": "0.3.25",
     "typescript": "6.0.3",
     "unplugin-dts": "1.1.2",
-    "vite": "8.3.5",
-    "vitest": "5.0.5"
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
   },
   "dependencies": {
     "@nl-design-system-community/design-tokens-schema": "workspace:*",
-    "@projectwallace/css-design-tokens": "0.11.13",
-    "@projectwallace/css-parser": "0.19.3",
+    "@projectwallace/css-design-tokens": "0.12.3",
+    "@projectwallace/css-parser": "0.20.0",
     "linkedom": "0.18.15",
     "zod": "4.6.7"
   }
