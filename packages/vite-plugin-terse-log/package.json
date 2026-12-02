@@ -40,13 +40,13 @@
     "test-build": "vitest run --coverage"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "5.0.5",
+    "@vitest/coverage-v8": "5.1.2",
     "premove": "4.0.0",
     "publint": "0.3.25",
     "typescript": "6.0.3",
-    "vite": "8.3.5",
+    "vite": "8.4.0",
     "vite-plugin-dts": "5.1.2",
-    "vitest": "5.0.5"
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
     "vite": "^8.0.0"
