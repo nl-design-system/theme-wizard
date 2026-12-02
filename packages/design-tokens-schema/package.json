@@ -45,7 +45,7 @@
     "@nl-design-system-community/vite-plugin-terse-log": "workspace:*",
     "@nl-design-system-unstable/leiden-design-tokens": "3.1.1",
     "@nl-design-system-unstable/start-design-tokens": "9.2.0",
-    "@nl-design-system-unstable/voorbeeld-design-tokens": "14.2.0",
+    "@nl-design-system-unstable/voorbeeld-design-tokens": "15.0.0",
     "@types/dlv": "1.1.5",
     "@vitest/coverage-v8": "5.1.2",
     "premove": "4.0.0",

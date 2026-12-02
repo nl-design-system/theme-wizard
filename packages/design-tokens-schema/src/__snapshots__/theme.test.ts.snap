@@ -136961,6 +136961,7 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
     "components/description-list",
     "components/drawer/utrecht",
     "components/drawer/todo",
+    "components/document",
     "components/dot-badge",
     "components/fieldset",
     "components/figure/amsterdam",
@@ -142257,6 +142258,89 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
         "$value": "{basis.space.inline.sm}",
       },
     },
+    "document": {
+      "background-color": {
+        "$extensions": {
+          "nl.nldesignsystem.token-subtype": "background-color",
+          "nl.nldesignsystem.value-resolved-as": {
+            "alpha": 1,
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1,
+            ],
+          },
+        },
+        "$type": "color",
+        "$value": "{basis.color.default.bg-document}",
+      },
+      "color": {
+        "$extensions": {
+          "nl.nldesignsystem.token-subtype": "color",
+          "nl.nldesignsystem.value-resolved-as": {
+            "alpha": 1,
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0.10196078431372549,
+              0.25098039215686274,
+            ],
+          },
+        },
+        "$type": "color",
+        "$value": "{basis.color.default.color-document}",
+      },
+      "font-family": {
+        "$extensions": {
+          "nl.nldesignsystem.value-resolved-as": [
+            "Noto Sans",
+            "sans-serif",
+          ],
+          "studio.tokens": {
+            "originalType": "fontFamilies",
+          },
+        },
+        "$type": "fontFamily",
+        "$value": "{basis.text.font-family.default}",
+      },
+      "font-size": {
+        "$extensions": {
+          "nl.nldesignsystem.token-subtype": "font-size",
+          "nl.nldesignsystem.value-resolved-as": {
+            "unit": "rem",
+            "value": 1,
+          },
+          "studio.tokens": {
+            "originalType": "fontSizes",
+          },
+        },
+        "$type": "dimension",
+        "$value": "{basis.text.font-size.md}",
+      },
+      "font-weight": {
+        "$extensions": {
+          "nl.nldesignsystem.token-subtype": "font-weight",
+          "nl.nldesignsystem.value-resolved-as": 400,
+          "studio.tokens": {
+            "originalType": "fontWeights",
+          },
+        },
+        "$type": "number",
+        "$value": "{basis.text.font-weight.default}",
+      },
+      "line-height": {
+        "$extensions": {
+          "nl.nldesignsystem.token-subtype": "line-height",
+          "nl.nldesignsystem.value-resolved-as": 1.5,
+          "studio.tokens": {
+            "originalType": "lineHeights",
+          },
+        },
+        "$type": "number",
+        "$value": "{basis.text.line-height.md}",
+      },
+    },
     "drawer": {
       "backdrop": {
         "min-size": {
@@ -144115,22 +144199,6 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
             "value": 0,
           },
         },
-      },
-      "color": {
-        "$extensions": {
-          "nl.nldesignsystem.token-subtype": "color",
-          "nl.nldesignsystem.value-resolved-as": {
-            "alpha": 1,
-            "colorSpace": "srgb",
-            "components": [
-              0,
-              0.10196078431372549,
-              0.25098039215686274,
-            ],
-          },
-        },
-        "$type": "color",
-        "$value": "{basis.color.default.color-document}",
       },
       "inset-block-start": {
         "$type": "dimension",
