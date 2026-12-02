@@ -42,6 +42,14 @@ jobs:
       - name: Build
         run: pnpm run build
 
+      - name: Software Bill of Materials (SBoM)
+        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        # Permissions to add the SBoM to the GitHub Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+        with:
+          format: cyclonedx-json
+
       - name: Publish to the npm Registry
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         env:
