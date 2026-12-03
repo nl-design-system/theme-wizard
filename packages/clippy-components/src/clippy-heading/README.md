@@ -29,3 +29,9 @@ Values outside the 1–6 range are clamped. Non-numeric values fall back to `1`.
 | Slot        | Description     |
 | ----------- | --------------- |
 | _(default)_ | Heading content |
+
+## Parts
+
+| Part      | Description                                 |
+| --------- | ------------------------------------------- |
+| `heading` | Styling hook for the nested heading element |
