@@ -12,8 +12,8 @@ const theme: TokenGroup = {
   basis: {
     color: {
       'accent-1': {
-        'bg-default': { $type: 'color', $value: '#ff0000' },
-        'bg-subtle': { $type: 'color', $value: '{basis.color.accent-1.bg-default}' },
+        'bg-default': { $type: 'color', $value: '{basis.color.accent-1.bg-subtle}' },
+        'bg-subtle': { $type: 'color', $value: '#ff0000' },
       },
     },
   },
@@ -34,7 +34,7 @@ const render = async (attributes = 'path="basis.color"', tokens: TokenGroup | nu
   return component;
 };
 
-const firstToken: BaseDesignToken = dlv(theme, 'basis.color.accent-1.bg-default');
+const firstToken: BaseDesignToken = dlv(theme, 'basis.color.accent-1.bg-subtle');
 
 const getRows = (component: ClippyTokenGroupTable) =>
   Array.from(component.shadowRoot?.querySelectorAll<HTMLTableRowElement>('tbody tr') ?? []);
@@ -87,8 +87,8 @@ describe(`<${tag}>`, () => {
     it('renders a row for every token in the group', () => {
       const tokenRows = getTokenRows(component);
       expect(tokenRows).toHaveLength(2);
-      expect(getTokenName(tokenRows[0])).toBe('bg-default');
-      expect(getTokenName(tokenRows[1])).toBe('bg-subtle');
+      expect(getTokenName(tokenRows[0])).toBe('bg-subtle');
+      expect(getTokenName(tokenRows[1])).toBe('bg-default');
     });
 
     it('renders the token name as row header', () => {
@@ -116,18 +116,18 @@ describe(`<${tag}>`, () => {
 
     it('includes the token path in the value copy button label', () => {
       const [tokenRow] = getTokenRows(component);
-      expect(getCopyButton(tokenRow, ACTIONS_CELL)?.textContent).toContain('Copy basis.color.accent-1.bg-default');
+      expect(getCopyButton(tokenRow, ACTIONS_CELL)?.textContent).toContain('Copy basis.color.accent-1.bg-subtle');
     });
 
     it('includes the CSS variable in the name copy button label', () => {
       const [tokenRow] = getTokenRows(component);
-      expect(getCopyButton(tokenRow, NAME_CELL)?.textContent).toContain('Copy var(--basis-color-accent-1-bg-default)');
+      expect(getCopyButton(tokenRow, NAME_CELL)?.textContent).toContain('Copy var(--basis-color-accent-1-bg-subtle)');
     });
 
     it('shows the reference for aliased tokens as a data badge', () => {
       const [, aliasRow] = getTokenRows(component);
       const badge = aliasRow.cells[2].querySelector('.nl-data-badge');
-      expect(badge?.textContent?.trim()).toBe('basis.color.accent-1.bg-default');
+      expect(badge?.textContent?.trim()).toBe('basis.color.accent-1.bg-subtle');
     });
 
     it('shows the value for non-aliased tokens as code', () => {
@@ -173,7 +173,7 @@ describe(`<${tag}>`, () => {
       const component = await render();
       const [tokenRow] = getTokenRows(component);
       expect(getCopyToggletip(tokenRow, NAME_CELL)?.getAttribute('text')).toBe(
-        'Copy "var(--basis-color-accent-1-bg-default)"',
+        'Copy "var(--basis-color-accent-1-bg-subtle)"',
       );
     });
 
@@ -181,7 +181,7 @@ describe(`<${tag}>`, () => {
       const component = await render('path="basis.color" copy-label="Kopieer"');
       const [tokenRow] = getTokenRows(component);
       expect(getCopyToggletip(tokenRow, NAME_CELL)?.getAttribute('text')).toBe(
-        'Kopieer "var(--basis-color-accent-1-bg-default)"',
+        'Kopieer "var(--basis-color-accent-1-bg-subtle)"',
       );
       expect(getCopyToggletip(tokenRow, ACTIONS_CELL)?.getAttribute('text')).toBe(
         `Kopieer "${stringifyTokenValue(firstToken)}"`,
@@ -272,7 +272,7 @@ describe(`<${tag}>`, () => {
     const component = await render();
     const [tokenRow] = getTokenRows(component);
     getCopyButton(tokenRow, NAME_CELL)?.click();
-    expect(writeText).toHaveBeenCalledWith('var(--basis-color-accent-1-bg-default)');
+    expect(writeText).toHaveBeenCalledWith('var(--basis-color-accent-1-bg-subtle)');
   });
 
   it('copies the reference as a CSS variable for ref tokens', async () => {
@@ -280,14 +280,14 @@ describe(`<${tag}>`, () => {
     const component = await render('path="basis.color.accent-1"', themeFixture);
     const [tokenRow] = getTokenRows(component);
     getCopyButton(tokenRow, ACTIONS_CELL)?.click();
-    expect(writeText).toHaveBeenCalledWith('var(--brand-color-blue-100)');
+    expect(writeText).toHaveBeenCalledWith('var(--brand-color-blue-50)');
   });
 
   it('shows the referenced CSS variable in the value toggletip for ref tokens', async () => {
     const component = await render();
     const [, aliasRow] = getTokenRows(component);
     expect(getCopyToggletip(aliasRow, ACTIONS_CELL)?.getAttribute('text')).toBe(
-      'Copy "var(--basis-color-accent-1-bg-default)"',
+      'Copy "var(--basis-color-accent-1-bg-subtle)"',
     );
   });
 

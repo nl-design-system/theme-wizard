@@ -1,5 +1,6 @@
 import {
   BaseDesignToken,
+  COLOR_KEYS,
   EXTENSION_REFERENCE_COUNT,
   EXTENSION_REFERENCED_AT,
   EXTENSION_TOKEN_PATH,
@@ -210,5 +211,13 @@ describe('compareTokenEntries', () => {
       .toSorted(compareTokenEntries)
       .map(([name]) => name);
     expect(names).toEqual(['50', '100', '500', '900']);
+  });
+
+  it('sorts color scale steps in schema order', () => {
+    const names = COLOR_KEYS.toReversed()
+      .map((name): [string, unknown] => [name, token])
+      .toSorted(compareTokenEntries)
+      .map(([name]) => name);
+    expect(names).toEqual([...COLOR_KEYS]);
   });
 });
