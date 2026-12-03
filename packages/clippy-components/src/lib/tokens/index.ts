@@ -1,5 +1,6 @@
 import {
   type BaseDesignToken,
+  COLOR_KEYS,
   colorTokenValueToColorJS,
   ColorValue,
   EXTENSION_REFERENCE_COUNT,
@@ -128,7 +129,15 @@ const getSizeRank = (name: string): number | undefined => {
   return Math.sign(baseRank) * (Number(multiplierText) + 1);
 };
 
+// Color scale steps follow the schema order: backgrounds, borders, then foregrounds
+const COLOR_KEY_RANKS = new Map<string, number>(COLOR_KEYS.map((key, index) => [key, index]));
+
 const compareNames = (nameA: string, nameB: string): number => {
+  const colorRankA = COLOR_KEY_RANKS.get(nameA);
+  const colorRankB = COLOR_KEY_RANKS.get(nameB);
+  if (colorRankA !== undefined && colorRankB !== undefined) {
+    return colorRankA - colorRankB;
+  }
   const rankA = getSizeRank(nameA);
   const rankB = getSizeRank(nameB);
   if (rankA !== undefined && rankB !== undefined) {
