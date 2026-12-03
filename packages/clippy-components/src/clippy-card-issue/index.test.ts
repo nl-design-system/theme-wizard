@@ -1,8 +1,19 @@
 import './index';
 import { ClippyCard } from '@src/clippy-card';
+import AlertCircleIcon from '@tabler/icons/outline/alert-circle.svg?raw';
+import AlertTriangleIcon from '@tabler/icons/outline/alert-triangle.svg?raw';
+import InfoCircleIcon from '@tabler/icons/outline/info-circle.svg?raw';
 import { describe, expect, it, afterEach } from 'vitest';
+import type { Severity } from './types';
 import { ClippyCardIssue } from './index';
 import { severities } from './types';
+
+const expectedSeverityIcons: Record<Severity, string> = {
+  info: InfoCircleIcon,
+  negative: AlertTriangleIcon,
+  positive: InfoCircleIcon,
+  warning: AlertCircleIcon,
+};
 
 const tag = 'clippy-card-issue';
 
@@ -60,6 +71,33 @@ describe(`<${tag}>`, () => {
       await component.updateComplete;
       expect(component.severity).toBe('info');
       expect(component.getAttribute('severity')).toBe('info');
+    });
+
+    it.each(severities)('renders the matching icon for severity "%s" after the header slot', async (severity) => {
+      document.body.innerHTML = `
+        <${tag} severity="${severity}">
+          <span slot="header">Issue title</span>
+        </${tag}>
+      `;
+      component = document.querySelector(tag) as ClippyCardIssue;
+      await component.updateComplete;
+
+      const header = component.shadowRoot?.querySelector('.clippy-card__header');
+      const icon = header?.querySelector('clippy-icon') as HTMLElement;
+      expect(icon?.classList.contains('clippy-card-issue__severity-icon')).toBe(true);
+
+      const pathData = (svg: Element) =>
+        [...svg.querySelectorAll('path')].map((path) => path.getAttribute('d')).join('|');
+      const expectedSvg = new DOMParser().parseFromString(
+        expectedSeverityIcons[severity],
+        'image/svg+xml',
+      ).documentElement;
+      expect(pathData(icon?.querySelector('svg') as Element)).toBe(pathData(expectedSvg));
+
+      // Source order: the header slot comes before the icon
+      const children = [...(header?.children ?? [])];
+      expect(children[0].matches('slot[name="header"]')).toBe(true);
+      expect(children[1]).toBe(icon);
     });
   });
 });
