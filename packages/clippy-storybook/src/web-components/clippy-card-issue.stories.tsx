@@ -1,31 +1,31 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import '@nl-design-system-community/clippy-components/clippy-card-issue';
 import readme from '@nl-design-system-community/clippy-components/src/clippy-card-issue/README.md?raw';
-import { severities } from '@nl-design-system-community/clippy-components/src/clippy-card-issue/types';
+import { severities } from '@nl-design-system-community/clippy-components/src/clippy-card-issue/types.js';
 import { html } from 'lit';
 import React from 'react';
 import { templateToHtml } from '../utils/templateToHtml';
+import '@nl-design-system-candidate/paragraph-css/paragraph.css';
+
+type Severity = (typeof severities)[number];
 
 const createDefaultTemplate = () => html`
-  <clippy-card-issue style="--clippy-card-max-inline-size: 20rem;">
-    <h2 slot="header">Issue title</h2>
-    <p slot="body">Issue description text.</p>
-    <div slot="footer">Footer actions</div>
+  <clippy-card-issue title="Issue title" style="--clippy-card-max-inline-size: 20rem;">
+    <p class="nl-paragraph" slot="body">Issue description text.</p>
+    <p class="nl-paragraph" slot="footer">Footer actions</p>
   </clippy-card-issue>
 `;
 
-const createSeverityTemplate = (severity: (typeof severities)[number]) => html`
-  <clippy-card-issue severity="${severity}" style="--clippy-card-max-inline-size: 20rem;">
-    <h2 slot="header">Issue title</h2>
-    <p slot="body">Issue description text.</p>
+const createSeverityTemplate = (severity: Severity) => html`
+  <clippy-card-issue severity="${severity}" title="Issue title" style="--clippy-card-max-inline-size: 20rem;">
+    <p class="nl-paragraph" slot="body">Issue description text.</p>
   </clippy-card-issue>
 `;
 
-const createAllSeveritiesTemplate = () => html`
-  <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
-    ${severities.map((severity) => createSeverityTemplate(severity))}
-  </div>
-`;
+const createAllSeveritiesHtml = () =>
+  `<div style="display: flex; flex-wrap: wrap; gap: 1rem;">${severities
+    .map((severity) => templateToHtml(createSeverityTemplate(severity)))
+    .join('')}</div>`;
 
 const meta = {
   id: 'clippy-card-issue',
@@ -76,13 +76,13 @@ export const Severities: Story = {
           'Each `severity` renders a matching icon in the header: `negative` an alert triangle, `warning` an alert circle, `info` and `positive` an info circle.',
       },
       source: {
-        transform: () => templateToHtml(createAllSeveritiesTemplate()),
+        transform: () => createAllSeveritiesHtml(),
         type: 'code',
       },
     },
   },
   render: () =>
     React.createElement('div', {
-      dangerouslySetInnerHTML: { __html: templateToHtml(createAllSeveritiesTemplate()) },
+      dangerouslySetInnerHTML: { __html: createAllSeveritiesHtml() },
     }),
 };

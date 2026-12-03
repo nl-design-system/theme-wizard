@@ -4,6 +4,7 @@ import AlertCircleIcon from '@tabler/icons/outline/alert-circle.svg?raw';
 import AlertTriangleIcon from '@tabler/icons/outline/alert-triangle.svg?raw';
 import InfoCircleIcon from '@tabler/icons/outline/info-circle.svg?raw';
 import { describe, expect, it, afterEach } from 'vitest';
+import { page } from 'vitest/browser';
 import type { Severity } from './types';
 import { ClippyCardIssue } from './index';
 import { severities } from './types';
@@ -66,6 +67,62 @@ describe(`<${tag}>`, () => {
     await component.updateComplete;
     expect(component.shadowRoot?.querySelector('slot[name="pre-header"]')).toBeNull();
     expect(component.shadowRoot?.querySelector('.clippy-card__pre-header')).toBeNull();
+  });
+
+  describe('title and headingLevel', () => {
+    const getHeaderSlot = () => component.shadowRoot?.querySelector('slot[name="header"]') as HTMLSlotElement;
+
+    it('renders the title as a clippy-heading fallback inside the header slot', async () => {
+      document.body.innerHTML = `<${tag} title="Issue title"></${tag}>`;
+      component = document.querySelector(tag) as ClippyCardIssue;
+      await component.updateComplete;
+
+      const heading = getHeaderSlot()?.querySelector('clippy-heading');
+      expect(heading?.classList.contains('clippy-card-issue__title')).toBe(true);
+      expect(heading?.textContent).toBe('Issue title');
+      await expect.element(page.getByRole('heading', { name: 'Issue title' })).toBeInTheDocument();
+    });
+
+    it('renders the fallback heading at level 2 by default', async () => {
+      document.body.innerHTML = `<${tag} title="Issue title"></${tag}>`;
+      component = document.querySelector(tag) as ClippyCardIssue;
+      await component.updateComplete;
+
+      const heading = getHeaderSlot()?.querySelector('clippy-heading') as HTMLElement & {
+        updateComplete: Promise<boolean>;
+      };
+      await heading.updateComplete;
+      expect(heading.getAttribute('level')).toBe('2');
+      expect(heading.shadowRoot?.querySelector('h2')).not.toBeNull();
+    });
+
+    it('renders the fallback heading at the given headingLevel', async () => {
+      document.body.innerHTML = `<${tag} title="Issue title" headingLevel="3"></${tag}>`;
+      component = document.querySelector(tag) as ClippyCardIssue;
+      await component.updateComplete;
+
+      const heading = getHeaderSlot()?.querySelector('clippy-heading') as HTMLElement & {
+        updateComplete: Promise<boolean>;
+      };
+      await heading.updateComplete;
+      expect(heading.getAttribute('level')).toBe('3');
+      expect(heading.shadowRoot?.querySelector('h3')).not.toBeNull();
+    });
+
+    it('lets slotted header content override the title fallback', async () => {
+      document.body.innerHTML = `
+        <${tag} title="Fallback title">
+          <h2 slot="header">Slotted title</h2>
+        </${tag}>
+      `;
+      component = document.querySelector(tag) as ClippyCardIssue;
+      await component.updateComplete;
+
+      const slot = getHeaderSlot();
+      expect(slot.assignedElements().map((el) => el.textContent)).toEqual(['Slotted title']);
+      await expect.element(page.getByRole('heading', { name: 'Slotted title', level: 2 })).toBeInTheDocument();
+      await expect.element(page.getByRole('heading', { name: 'Fallback title' })).not.toBeInTheDocument();
+    });
   });
 
   describe('severity', () => {

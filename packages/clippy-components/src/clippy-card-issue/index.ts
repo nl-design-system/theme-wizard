@@ -1,12 +1,13 @@
 import { safeCustomElement } from '@lib/decorators';
 import { ClippyCard } from '@src/clippy-card';
+import '@src/clippy-heading';
 import AlertCircleIcon from '@tabler/icons/outline/alert-circle.svg?raw';
 import AlertTriangleIcon from '@tabler/icons/outline/alert-triangle.svg?raw';
 import InfoCircleIcon from '@tabler/icons/outline/info-circle.svg?raw';
 import { html } from 'lit';
 import { property } from 'lit/decorators.js';
-import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import './../clippy-icon';
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import type { Severity } from './types';
 import styles from './styles';
 
@@ -31,8 +32,10 @@ declare global {
  * omitted — an issue card has no use for it.
  *
  * @property {Severity} severity - Severity of the issue, `"info"` by default; reflected on the element for styling
+ * @property {string} title - Issue title, rendered as a `clippy-heading` fallback inside the header slot
+ * @property {number} headingLevel - Heading level of the `title` fallback, `2` by default
  *
- * @slot header - Card heading region
+ * @slot header - Card heading region; when filled, it overrides the `title`/`headingLevel` fallback
  * @slot body - Main card content
  * @slot footer - Footer content, e.g. actions or metadata
  *
@@ -46,6 +49,8 @@ export class ClippyCardIssue extends ClippyCard {
 
   /** Severity is reflected on the element for styling purposes */
   @property({ reflect: true }) severity: Severity = 'info';
+  @property({ type: String }) override title = '';
+  @property({ type: Number }) headingLevel = 2;
 
   /** This card has no pre-header region */
   protected override renderPreHeader() {
@@ -57,8 +62,10 @@ export class ClippyCardIssue extends ClippyCard {
    * order, so assistive technology reads the heading text first.
    */
   protected override renderHeader() {
-    return html`<div class="clippy-card__header" part="header" ?hidden=${!this.hasHeader}>
-      <slot name="header" @slotchange=${this.onHeaderSlotChange}></slot>
+    return html`<div class="clippy-card-issue__header | clippy-card__header" part="header">
+      <slot name="header">
+        <clippy-heading class="clippy-card-issue__title" level=${this.headingLevel}>${this.title}</clippy-heading>
+      </slot>
       <clippy-icon class="clippy-card-issue__severity-icon">${unsafeSVG(severityIcons[this.severity])}</clippy-icon>
     </div>`;
   }
