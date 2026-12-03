@@ -2,6 +2,7 @@ import './index';
 import { ClippyCard } from '@src/clippy-card';
 import { describe, expect, it, afterEach } from 'vitest';
 import { ClippyCardIssue } from './index';
+import { severities } from './types';
 
 const tag = 'clippy-card-issue';
 
@@ -42,5 +43,22 @@ describe(`<${tag}>`, () => {
     await component.updateComplete;
     const slotNames = [...(component.shadowRoot?.querySelectorAll('slot') ?? [])].map((slot) => slot.name);
     expect(slotNames).toEqual(['header', 'link', 'pre-header', 'body', 'footer']);
+  });
+
+  describe('severity', () => {
+    it.each(severities)('accepts severity "%s" and reflects it on the attribute', async (severity) => {
+      document.body.innerHTML = `<${tag}></${tag}>`;
+      component = document.querySelector(tag) as ClippyCardIssue;
+      component.severity = severity;
+      await component.updateComplete;
+      expect(component.getAttribute('severity')).toBe(severity);
+    });
+
+    it('has no severity attribute by default', async () => {
+      document.body.innerHTML = `<${tag}></${tag}>`;
+      component = document.querySelector(tag) as ClippyCardIssue;
+      await component.updateComplete;
+      expect(component.hasAttribute('severity')).toBe(false);
+    });
   });
 });

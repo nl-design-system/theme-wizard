@@ -29,3 +29,9 @@ import '@nl-design-system-community/clippy-components/clippy-card-issue';
 | `header`     | Card heading region                            |
 | `body`       | Main card content                              |
 | `footer`     | Footer content, e.g. actions or metadata       |
+
+## Attributes
+
+| Attribute  | Description                                                                |
+| ---------- | -------------------------------------------------------------------------- |
+| `severity` | Severity of the issue: `"info"`, `"positive"`, `"negative"` or `"warning"` |
