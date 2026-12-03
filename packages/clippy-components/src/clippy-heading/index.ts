@@ -15,7 +15,7 @@ export class ClippyHeading extends LitElement {
   override render() {
     const safeLevel = Math.min(6, Math.max(1, Number(this.level) || 1));
     const tag = unsafeStatic(`h${safeLevel}`);
-    return html`<${tag} class="nl-heading nl-heading--level-${safeLevel}"><slot></slot></${tag}>`;
+    return html`<${tag} class="nl-heading nl-heading--level-${safeLevel}" part="heading"><slot></slot></${tag}>`;
   }
 }
 
