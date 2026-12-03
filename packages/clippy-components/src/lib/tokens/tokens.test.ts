@@ -194,4 +194,21 @@ describe('compareTokenEntries', () => {
       'subtle',
     ]);
   });
+
+  it('sorts t-shirt sizes from small to large', () => {
+    const token = { $type: 'dimension', $value: '1px' };
+    const names = ['xl', 'sm', '2xs', 'md', '3xl', 'lg', 'xs']
+      .map((name): [string, unknown] => [name, token])
+      .toSorted(compareTokenEntries)
+      .map(([name]) => name);
+    expect(names).toEqual(['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '3xl']);
+  });
+
+  it('sorts numeric names numerically', () => {
+    const names = ['900', '50', '500', '100']
+      .map((name): [string, unknown] => [name, token])
+      .toSorted(compareTokenEntries)
+      .map(([name]) => name);
+    expect(names).toEqual(['50', '100', '500', '900']);
+  });
 });
