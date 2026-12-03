@@ -194,7 +194,7 @@ describe('/api/v1', () => {
           $extensions: {
             'nl.nldesignsystem.theme-wizard.css-authored-as': 'red',
             'nl.nldesignsystem.theme-wizard.css-properties': ['background-color'],
-            'nl.nldesignsystem.theme-wizard.token-id': 'red-edecb2da',
+            'nl.nldesignsystem.theme-wizard.token-id': 'red-16f750cc',
             'nl.nldesignsystem.theme-wizard.usage-count': 1,
           },
           $type: 'color',
@@ -208,7 +208,7 @@ describe('/api/v1', () => {
           $extensions: {
             'nl.nldesignsystem.theme-wizard.css-authored-as': 'Georgia, "Times New Roman", serif',
             'nl.nldesignsystem.theme-wizard.css-properties': ['font-family'],
-            'nl.nldesignsystem.theme-wizard.token-id': 'fontFamily-5e8578be',
+            'nl.nldesignsystem.theme-wizard.token-id': 'fontFamily-172a22e6',
             'nl.nldesignsystem.theme-wizard.usage-count': 1,
           },
           $type: 'fontFamily',

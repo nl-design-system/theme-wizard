@@ -37,10 +37,10 @@
   "dependencies": {
     "@amsterdam/design-system-css": "4.5.0",
     "@amsterdam/design-system-react": "4.5.0",
-    "@astrojs/react": "7.1.2",
-    "@gemeente-denhaag/action": "4.4.3",
-    "@gemeente-denhaag/card": "5.2.0",
-    "@gemeente-denhaag/side-navigation": "4.3.0",
+    "@astrojs/react": "7.1.9",
+    "@gemeente-denhaag/action": "4.4.4",
+    "@gemeente-denhaag/card": "5.2.1",
+    "@gemeente-denhaag/side-navigation": "4.3.2",
     "@nl-design-system-candidate/button-css": "2.0.0",
     "@nl-design-system-candidate/button-react": "1.1.0",
     "@nl-design-system-candidate/heading-css": "2.0.0",
@@ -57,9 +57,9 @@
     "@nl-design-system-community/ma-design-tokens": "9.1.0",
     "@nl-design-system-community/theme-wizard-app": "workspace:*",
     "@nl-design-system-unstable/start-design-tokens": "9.2.0",
-    "@tabler/icons-react": "3.50.0",
-    "@utrecht/component-library-css": "9.0.15",
-    "@utrecht/component-library-react": "15.0.0",
+    "@tabler/icons-react": "3.55.0",
+    "@utrecht/component-library-css": "9.0.17",
+    "@utrecht/component-library-react": "15.0.4",
     "@utrecht/link-list-css": "4.0.1",
     "@utrecht/page-body-react": "1.0.13",
     "@utrecht/page-footer-react": "1.0.13",
@@ -78,7 +78,7 @@
     "astro": "7.4.13",
     "premove": "4.0.0",
     "typescript": "6.0.3",
-    "vite": "8.3.5",
+    "vite": "8.4.0",
     "vite-plugin-dts": "5.1.2"
   }
 }

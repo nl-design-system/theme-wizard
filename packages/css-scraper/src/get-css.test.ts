@@ -793,7 +793,7 @@ describe('getDesignTokens', () => {
         $extensions: {
           'nl.nldesignsystem.theme-wizard.css-authored-as': 'blue',
           'nl.nldesignsystem.theme-wizard.css-properties': ['color'],
-          'nl.nldesignsystem.theme-wizard.token-id': 'blue-edec3e9a',
+          'nl.nldesignsystem.theme-wizard.token-id': 'blue-e211194c',
           'nl.nldesignsystem.theme-wizard.usage-count': 1,
         },
         $type: 'color',
@@ -807,7 +807,7 @@ describe('getDesignTokens', () => {
         $extensions: {
           'nl.nldesignsystem.theme-wizard.css-authored-as': 'Arial, system-ui, sans-serif',
           'nl.nldesignsystem.theme-wizard.css-properties': ['font-family'],
-          'nl.nldesignsystem.theme-wizard.token-id': 'fontFamily-3c96063',
+          'nl.nldesignsystem.theme-wizard.token-id': 'fontFamily-31fb7466',
           'nl.nldesignsystem.theme-wizard.usage-count': 1,
         },
         $type: 'fontFamily',
