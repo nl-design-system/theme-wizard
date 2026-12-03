@@ -6,11 +6,21 @@ import { html } from 'lit';
 import React from 'react';
 import { templateToHtml } from '../utils/templateToHtml';
 import '@nl-design-system-candidate/paragraph-css/paragraph.css';
+import '@nl-design-system-candidate/data-badge-css/data-badge.css';
 
 type Purpose = (typeof purposes)[number];
 
 const createDefaultTemplate = (title: string = 'Issue title') => html`
   <clippy-card-issue title="${title}" style="--clippy-card-max-inline-size: 20rem;">
+    <p class="nl-paragraph" slot="body">Issue description text.</p>
+    <p class="nl-paragraph" slot="footer">Footer actions</p>
+  </clippy-card-issue>
+`;
+
+const createHeaderSlotTemplate = (title: string = 'Issue title') => html`
+  <clippy-card-issue style="--clippy-card-max-inline-size: 20rem;">
+    <h3 slot="header">${title}</h3>
+    <span class="nl-data-badge" slot="header">3</span>
     <p class="nl-paragraph" slot="body">Issue description text.</p>
     <p class="nl-paragraph" slot="footer">Footer actions</p>
   </clippy-card-issue>
@@ -83,6 +93,28 @@ export const Purposes: Story = {
   render: () =>
     React.createElement('div', {
       dangerouslySetInnerHTML: { __html: createAllPurposesHtml() },
+    }),
+};
+
+export const HeaderSlot: Story = {
+  name: 'Header slot',
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story: 'You can override the title by passing anything into the `header` slot.',
+      },
+      source: {
+        transform: () => templateToHtml(createHeaderSlotTemplate()),
+        type: 'code',
+      },
+    },
+  },
+  render: () =>
+    React.createElement('div', {
+      dangerouslySetInnerHTML: {
+        __html: templateToHtml(createHeaderSlotTemplate()),
+      },
     }),
 };
 

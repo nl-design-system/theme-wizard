@@ -35,6 +35,7 @@
     "@amsterdam/design-system-css": "4.5.0",
     "@nl-design-system-candidate/button-css": "2.0.0",
     "@nl-design-system-candidate/button-react": "1.1.0",
+    "@nl-design-system-candidate/data-badge-css": "1.0.5",
     "@nl-design-system-candidate/paragraph-css": "3.0.0",
     "@nl-design-system-community/clippy-components": "workspace:*",
     "@nl-design-system-community/design-tokens-schema": "workspace:*",
