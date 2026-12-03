@@ -72,12 +72,14 @@ export default css`
     border-block-end-style: solid;
     border-block-end-width: var(--basis-border-width-sm);
     border-color: var(--clippy-card-issue-header-border-color);
+    flex-wrap: nowrap;
   }
 
   .clippy-card-issue__severity-icon {
     --clippy-icon-size: var(--basis-size-xs);
+    --clippy-icon-color: var(--clippy-card-issue-icon-color);
 
-    color: var(--clippy-card-issue-icon-color);
+    flex-shrink: 0;
     order: -1;
 
     > svg {

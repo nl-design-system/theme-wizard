@@ -9,8 +9,8 @@ import '@nl-design-system-candidate/paragraph-css/paragraph.css';
 
 type Severity = (typeof severities)[number];
 
-const createDefaultTemplate = () => html`
-  <clippy-card-issue title="Issue title" style="--clippy-card-max-inline-size: 20rem;">
+const createDefaultTemplate = (title: string = 'Issue title') => html`
+  <clippy-card-issue title="${title}" style="--clippy-card-max-inline-size: 20rem;">
     <p class="nl-paragraph" slot="body">Issue description text.</p>
     <p class="nl-paragraph" slot="footer">Footer actions</p>
   </clippy-card-issue>
@@ -84,5 +84,24 @@ export const Severities: Story = {
   render: () =>
     React.createElement('div', {
       dangerouslySetInnerHTML: { __html: createAllSeveritiesHtml() },
+    }),
+};
+
+export const LongTitle: Story = {
+  name: 'Long title',
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      source: {
+        transform: () => templateToHtml(createDefaultTemplate('The quick brown fox jumps over the lazy dog')),
+        type: 'code',
+      },
+    },
+  },
+  render: () =>
+    React.createElement('div', {
+      dangerouslySetInnerHTML: {
+        __html: templateToHtml(createDefaultTemplate('The quick brown fox jumps over the lazy dog')),
+      },
     }),
 };
