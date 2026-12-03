@@ -326,8 +326,6 @@ describe(`<${tag}>`, () => {
       expect(names).toEqual([
         'background-color',
         'color',
-        'button.icon',
-        'size',
         'button.active',
         'background-color',
         'color',
@@ -343,6 +341,8 @@ describe(`<${tag}>`, () => {
         'button.disabled',
         'background-color',
         'color',
+        'button.icon',
+        'size',
         'button.primary-action',
         'color',
         'button.primary-action.active',

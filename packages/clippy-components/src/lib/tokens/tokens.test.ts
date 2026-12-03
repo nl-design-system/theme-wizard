@@ -185,12 +185,12 @@ describe('compareTokenEntries', () => {
     expect(names).toEqual([
       'background-color',
       'color',
-      'icon',
       'active',
       'focus',
       'focus-visible',
       'hover',
       'disabled',
+      'icon',
       'primary-action',
       'subtle',
     ]);

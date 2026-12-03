@@ -59,17 +59,6 @@ export const getTokenDimensionSpaceConcept = (token: BaseDesignToken): string =>
 };
 
 // Token order: https://github.com/nl-design-system/documentatie/blob/main/docs/handboek/huisstijl-vastleggen/_design-tokens-volgorde.md
-const KNOWN_ELEMENTS = new Set([
-  'description',
-  'header',
-  'footer',
-  'heading',
-  'icon',
-  'lead',
-  'indicator',
-  'label',
-  'marker',
-]);
 const USER_ACTION_STATES = new Set(['active', 'focus', 'focus-visible', 'hover']);
 // https://nldesignsystem.nl/handboek/developer/state-conventie/
 const COMPONENT_STATES = new Set([
@@ -97,16 +86,13 @@ const getSortTier = (name: string, item: unknown): number => {
   if (isTokenLike(item)) {
     return 0;
   }
-  if (KNOWN_ELEMENTS.has(name)) {
+  if (USER_ACTION_STATES.has(name)) {
     return 1;
   }
-  if (USER_ACTION_STATES.has(name)) {
+  if (COMPONENT_STATES.has(name)) {
     return 2;
   }
-  if (COMPONENT_STATES.has(name)) {
-    return 3;
-  }
-  return 4;
+  return 3;
 };
 
 const SIZE_PATTERN = /^(\d*)(xs|sm|md|lg|xl)$/;
