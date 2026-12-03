@@ -73,25 +73,42 @@ This schema adds custom extensions to design tokens to support additional metada
 
 **Key:** `nl.nldesignsystem.color-scale-position`
 
-Stores the position/index of a color within a color scale (1-9). Used for organizing color tokens and understanding their relationship within a color palette.
+Stores the 1-based position of a named color within a color scale (1-14). Only tokens with a known color name get this extension; numbered shades like `1` or `5` do not. Positions follow this order:
+
+| Position | Name             |
+| -------- | ---------------- |
+| 1        | `bg-document`    |
+| 2        | `bg-subtle`      |
+| 3        | `bg-default`     |
+| 4        | `bg-hover`       |
+| 5        | `bg-active`      |
+| 6        | `border-subtle`  |
+| 7        | `border-default` |
+| 8        | `border-hover`   |
+| 9        | `border-active`  |
+| 10       | `color-subtle`   |
+| 11       | `color-default`  |
+| 12       | `color-hover`    |
+| 13       | `color-active`   |
+| 14       | `color-document` |
 
 ```json
 {
   "basis": {
     "color": {
       "neutral": {
-        "1": {
+        "bg-document": {
           "$type": "color",
           "$value": "#ffffff",
           "$extensions": {
             "nl.nldesignsystem.color-scale-position": 1
           }
         },
-        "5": {
+        "color-default": {
           "$type": "color",
-          "$value": "#808080",
+          "$value": "#1a1a1a",
           "$extensions": {
-            "nl.nldesignsystem.color-scale-position": 5
+            "nl.nldesignsystem.color-scale-position": 11
           }
         }
       }
