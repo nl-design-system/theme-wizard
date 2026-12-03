@@ -2,17 +2,18 @@ import './index';
 import { ClippyCard } from '@src/clippy-card';
 import AlertCircleIcon from '@tabler/icons/outline/alert-circle.svg?raw';
 import AlertTriangleIcon from '@tabler/icons/outline/alert-triangle.svg?raw';
+import CircleCheckIcon from '@tabler/icons/outline/circle-check.svg?raw';
 import InfoCircleIcon from '@tabler/icons/outline/info-circle.svg?raw';
 import { describe, expect, it, afterEach } from 'vitest';
 import { page } from 'vitest/browser';
-import type { Severity } from './types';
+import type { Purpose } from './types';
 import { ClippyCardIssue } from './index';
-import { severities } from './types';
+import { purposes } from './types';
 
-const expectedSeverityIcons: Record<Severity, string> = {
+const expectedPurposeIcons: Record<Purpose, string> = {
+  error: AlertTriangleIcon,
   info: InfoCircleIcon,
-  negative: AlertTriangleIcon,
-  positive: InfoCircleIcon,
+  success: CircleCheckIcon,
   warning: AlertCircleIcon,
 };
 
@@ -125,26 +126,26 @@ describe(`<${tag}>`, () => {
     });
   });
 
-  describe('severity', () => {
-    it.each(severities)('accepts severity "%s" and reflects it on the attribute', async (severity) => {
+  describe('purpose', () => {
+    it.each(purposes)('accepts purpose "%s" and reflects it on the attribute', async (purpose) => {
       document.body.innerHTML = `<${tag}></${tag}>`;
       component = document.querySelector(tag) as ClippyCardIssue;
-      component.severity = severity;
+      component.purpose = purpose;
       await component.updateComplete;
-      expect(component.getAttribute('severity')).toBe(severity);
+      expect(component.getAttribute('purpose')).toBe(purpose);
     });
 
     it('defaults to "info" and reflects it on the attribute', async () => {
       document.body.innerHTML = `<${tag}></${tag}>`;
       component = document.querySelector(tag) as ClippyCardIssue;
       await component.updateComplete;
-      expect(component.severity).toBe('info');
-      expect(component.getAttribute('severity')).toBe('info');
+      expect(component.purpose).toBe('info');
+      expect(component.getAttribute('purpose')).toBe('info');
     });
 
-    it.each(severities)('renders the matching icon for severity "%s" after the header slot', async (severity) => {
+    it.each(purposes)('renders the matching icon for purpose "%s" after the header slot', async (purpose) => {
       document.body.innerHTML = `
-        <${tag} severity="${severity}">
+        <${tag} purpose="${purpose}">
           <span slot="header">Issue title</span>
         </${tag}>
       `;
@@ -153,12 +154,12 @@ describe(`<${tag}>`, () => {
 
       const header = component.shadowRoot?.querySelector('.clippy-card__header');
       const icon = header?.querySelector('clippy-icon') as HTMLElement;
-      expect(icon?.classList.contains('clippy-card-issue__severity-icon')).toBe(true);
+      expect(icon?.classList.contains('clippy-card-issue__purpose-icon')).toBe(true);
 
       const pathData = (svg: Element) =>
         [...svg.querySelectorAll('path')].map((path) => path.getAttribute('d')).join('|');
       const expectedSvg = new DOMParser().parseFromString(
-        expectedSeverityIcons[severity],
+        expectedPurposeIcons[purpose],
         'image/svg+xml',
       ).documentElement;
       expect(pathData(icon?.querySelector('svg') as Element)).toBe(pathData(expectedSvg));

@@ -39,28 +39,29 @@ export default css`
   }
 
   /*
-   * Severity hooks — each severity gets its own design-token surface here.
-   * Custom properties per severity are added on top of the clippy-card tokens.
+   * Purpose hooks — each purpose gets its own design-token surface here.
+   * Custom properties per purpose are added on top of the clippy-card tokens.
+   * (The basis color tokens are still named negative/positive — there are no error/success variants.)
    */
-  :host([severity='info']) {
+  :host([purpose='info']) {
     --clippy-card-issue-icon-color: var(--basis-color-info-color-default);
     --clippy-card-issue-header-border-color: var(--basis-color-info-border-subtle);
     --clippy-card-issue-header-background-color: var(--basis-color-info-bg-default);
   }
 
-  :host([severity='negative']) {
+  :host([purpose='error']) {
     --clippy-card-issue-icon-color: var(--basis-color-negative-color-default);
     --clippy-card-issue-header-border-color: var(--basis-color-negative-border-subtle);
     --clippy-card-issue-header-background-color: var(--basis-color-negative-bg-default);
   }
 
-  :host([severity='positive']) {
+  :host([purpose='success']) {
     --clippy-card-issue-icon-color: var(--basis-color-positive-color-default);
     --clippy-card-issue-header-border-color: var(--basis-color-positive-border-subtle);
     --clippy-card-issue-header-background-color: var(--basis-color-positive-bg-default);
   }
 
-  :host([severity='warning']) {
+  :host([purpose='warning']) {
     --clippy-card-issue-icon-color: var(--basis-color-warning-color-default);
     --clippy-card-issue-header-border-color: var(--basis-color-warning-border-subtle);
     --clippy-card-issue-header-background-color: var(--basis-color-warning-bg-default);
@@ -75,7 +76,7 @@ export default css`
     flex-wrap: nowrap;
   }
 
-  .clippy-card-issue__severity-icon {
+  .clippy-card-issue__purpose-icon {
     --clippy-icon-size: var(--basis-size-xs);
     --clippy-icon-color: var(--clippy-card-issue-icon-color);
 

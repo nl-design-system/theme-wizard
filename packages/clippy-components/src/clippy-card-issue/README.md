@@ -4,7 +4,7 @@
 - Set `title` (and optionally `headingLevel`) to render the issue title as a [`clippy-heading`](../clippy-heading/README.md) in the header — or slot your own `header` content to override it.
 
 ```html
-<clippy-card-issue severity="warning" title="Issue title" headingLevel="2">
+<clippy-card-issue purpose="warning" title="Issue title" headingLevel="2">
   <p slot="body">Issue description text.</p>
   <div slot="footer">Footer actions</div>
 </clippy-card-issue>
@@ -20,7 +20,7 @@ import '@nl-design-system-community/clippy-components/clippy-card-issue';
 
 - Builds on `clippy-card` for its slots and design-token surface
 - Renders the `title` as a `clippy-heading` fallback in the `header` slot, at `headingLevel` (default `2`)
-- Renders a severity icon in the header, after the header content
+- Renders a purpose icon in the header, after the header content
 
 ## Slots
 
@@ -34,8 +34,8 @@ The `pre-header` slot of `clippy-card` is intentionally not rendered by this com
 
 ## Attributes
 
-| Attribute      | Description                                                                          |
-| -------------- | ------------------------------------------------------------------------------------ |
-| `severity`     | Severity of the issue: `"info"` (default), `"positive"`, `"negative"` or `"warning"` |
-| `title`        | Issue title, rendered as the `clippy-heading` fallback in the `header` slot          |
-| `headingLevel` | Heading level of the `title` fallback, `2` by default                                |
+| Attribute      | Description                                                                     |
+| -------------- | ------------------------------------------------------------------------------- |
+| `purpose`      | Purpose of the issue: `"info"` (default), `"success"`, `"error"` or `"warning"` |
+| `title`        | Issue title, rendered as the `clippy-heading` fallback in the `header` slot     |
+| `headingLevel` | Heading level of the `title` fallback, `2` by default                           |

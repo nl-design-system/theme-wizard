@@ -1,2 +1,2 @@
-export const severities = ['info', 'positive', 'negative', 'warning'] as const;
-export type Severity = (typeof severities)[number];
+export const purposes = ['info', 'success', 'error', 'warning'] as const;
+export type Purpose = (typeof purposes)[number];
