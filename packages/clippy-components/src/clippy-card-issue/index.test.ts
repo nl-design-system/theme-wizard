@@ -44,7 +44,6 @@ describe(`<${tag}>`, () => {
   it('renders the card slots in the correct DOM order', async () => {
     document.body.innerHTML = `
       <${tag}>
-        <span slot="pre-header">#42</span>
         <span slot="header">header</span>
         <span slot="body">body</span>
         <span slot="footer">footer</span>
@@ -53,7 +52,20 @@ describe(`<${tag}>`, () => {
     component = document.querySelector(tag) as ClippyCardIssue;
     await component.updateComplete;
     const slotNames = [...(component.shadowRoot?.querySelectorAll('slot') ?? [])].map((slot) => slot.name);
-    expect(slotNames).toEqual(['header', 'link', 'pre-header', 'body', 'footer']);
+    expect(slotNames).toEqual(['header', 'link', 'body', 'footer']);
+  });
+
+  it('does not render a pre-header, even when one is slotted', async () => {
+    document.body.innerHTML = `
+      <${tag}>
+        <span slot="pre-header">#42</span>
+        <span slot="header">header</span>
+      </${tag}>
+    `;
+    component = document.querySelector(tag) as ClippyCardIssue;
+    await component.updateComplete;
+    expect(component.shadowRoot?.querySelector('slot[name="pre-header"]')).toBeNull();
+    expect(component.shadowRoot?.querySelector('.clippy-card__pre-header')).toBeNull();
   });
 
   describe('severity', () => {
