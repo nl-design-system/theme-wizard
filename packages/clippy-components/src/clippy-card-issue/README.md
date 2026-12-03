@@ -32,6 +32,6 @@ import '@nl-design-system-community/clippy-components/clippy-card-issue';
 
 ## Attributes
 
-| Attribute  | Description                                                                |
-| ---------- | -------------------------------------------------------------------------- |
-| `severity` | Severity of the issue: `"info"`, `"positive"`, `"negative"` or `"warning"` |
+| Attribute  | Description                                                                          |
+| ---------- | ------------------------------------------------------------------------------------ |
+| `severity` | Severity of the issue: `"info"` (default), `"positive"`, `"negative"` or `"warning"` |

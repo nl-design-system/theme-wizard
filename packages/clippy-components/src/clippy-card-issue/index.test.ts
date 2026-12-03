@@ -54,11 +54,12 @@ describe(`<${tag}>`, () => {
       expect(component.getAttribute('severity')).toBe(severity);
     });
 
-    it('has no severity attribute by default', async () => {
+    it('defaults to "info" and reflects it on the attribute', async () => {
       document.body.innerHTML = `<${tag}></${tag}>`;
       component = document.querySelector(tag) as ClippyCardIssue;
       await component.updateComplete;
-      expect(component.hasAttribute('severity')).toBe(false);
+      expect(component.severity).toBe('info');
+      expect(component.getAttribute('severity')).toBe('info');
     });
   });
 });
