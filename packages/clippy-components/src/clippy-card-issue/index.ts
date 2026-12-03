@@ -8,6 +8,7 @@ import { property } from 'lit/decorators.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import './../clippy-icon';
 import type { Severity } from './types';
+import styles from './styles';
 
 const tag = 'clippy-card-issue';
 
@@ -42,6 +43,8 @@ declare global {
  */
 @safeCustomElement(tag)
 export class ClippyCardIssue extends ClippyCard {
+  static override readonly styles = [...ClippyCard.styles, styles];
+
   /** Severity is reflected on the element for styling purposes */
   @property({ reflect: true }) severity: Severity = 'info';
 
