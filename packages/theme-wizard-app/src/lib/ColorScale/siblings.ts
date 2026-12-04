@@ -1,10 +1,30 @@
-import {
-  extractRef,
-  isRef,
-  isTokenGroup,
-  isTokenLike,
-  type ThemeLike,
-} from '@nl-design-system-community/design-tokens-schema';
+import { extractRef, isRef, isTokenGroup, isTokenLike } from '@nl-design-system-community/design-tokens-schema';
+
+// Returns the group path every token in `group` references, e.g. '{basis.color.accent-1.x}' → 'basis.color.accent-1'
+export function getRefTargetGroup(group: unknown): string | undefined {
+  if (!isTokenGroup(group)) {
+    return undefined;
+  }
+
+  // target to compare all values against: if some token has a different target, not the whole group points to another.
+  let target: string | undefined;
+
+  for (const [key, token] of Object.entries(group)) {
+    if (key.startsWith('$')) {
+      continue;
+    }
+    if (!isTokenLike(token) || !isRef(token.$value)) {
+      return undefined;
+    }
+    const parent = extractRef(token.$value).split('.').slice(0, -1).join('.');
+    if (target !== undefined && parent !== target) {
+      return undefined;
+    }
+    target = parent;
+  }
+
+  return target;
+}
 
 /**
  * Given a color scale group path (e.g. 'basis.color.accent-1') and its parent group object
@@ -32,27 +52,16 @@ import {
  * // → ['basis.color.accent-2']
  */
 export function getSiblingGroupsWithOnlyRefsTo(groupPath: string, parentGroup: unknown): string[] {
-  if (!parentGroup || typeof parentGroup !== 'object') return [];
+  if (!isTokenGroup(parentGroup)) {
+    return [];
+  }
 
   const path = groupPath.split('.');
   const selfKey = path.at(-1);
   const parentPath = path.slice(0, -1).join('.');
 
   return Object.entries(parentGroup)
-    .filter(([siblingKey, siblingGroup]) => {
-      if (siblingKey === selfKey || !isTokenGroup(siblingGroup)) {
-        return false;
-      }
-      // Every token in the sibling must reference this group, e.g. {basis.color.accent-1.bg-default}
-      return (
-        Object.entries(siblingGroup)
-          .filter(([k]) => !k.startsWith('$')) // skip group-level $type, $extensions, etc.
-          // Check that every token's value is a ref starting with groupPath
-          .every(
-            ([, token]) => isTokenLike(token) && isRef(token.$value) && extractRef(token.$value).startsWith(groupPath),
-          )
-      );
-    })
+    .filter(([siblingKey, siblingGroup]) => siblingKey !== selfKey && getRefTargetGroup(siblingGroup) === groupPath)
     .map(([siblingKey]) => `${parentPath}.${siblingKey}`);
 }
 
@@ -62,7 +71,7 @@ export function getSiblingGroupsWithOnlyRefsTo(groupPath: string, parentGroup: u
  */
 export function filterRedundantGroups(
   groupKeys: string[],
-  tokens: ThemeLike,
+  tokens: unknown,
   prefixes: string[],
   basePath = 'basis.color.',
 ): string[] {

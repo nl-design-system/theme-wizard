@@ -14,6 +14,7 @@ import { customElement, property, state } from 'lit/decorators.js';
 import type Theme from '../../lib/Theme';
 import { themeContext } from '../../contexts/theme';
 import { INVERSE_SUFFIX } from '../../lib/ColorScale';
+import { getRefTargetGroup } from '../../lib/ColorScale/siblings';
 
 const tag = 'wizard-token-sample';
 
@@ -27,9 +28,9 @@ const FALLBACK_COLOR = 'color-default';
 const INVERSE_FALLBACK_COLOR = 'bg-default';
 
 // Picks a representative color token for a color token group: seed color, path-based fallback, or sole member
-export function getColorGroupSample(value: TokenGroup, path: string) {
+export function getColorGroupSample(value: TokenGroup, path: string, seedGroup: TokenGroup | undefined = value) {
   const isInverse = path.endsWith(INVERSE_SUFFIX);
-  const seedColor = getExtension(value, EXTENSION_COLORSCALE_SEED);
+  const seedColor = getExtension(seedGroup, EXTENSION_COLORSCALE_SEED);
   const parsedSeed = ColorValueSchema.safeParse(seedColor);
   if (parsedSeed.success) {
     return {
@@ -40,6 +41,33 @@ export function getColorGroupSample(value: TokenGroup, path: string) {
     const fallBackToken = isInverse ? value?.[INVERSE_FALLBACK_COLOR] : value?.[FALLBACK_COLOR];
     return fallBackToken;
   }
+}
+
+// Follows groups made entirely of refs to another group (accent-2 → accent-1) until one has a seed color
+export function getSeedGroup(group: TokenGroup, lookup: (path: string) => unknown): TokenGroup | undefined {
+  const visited = new Set<string>();
+  let current: TokenGroup | undefined = group;
+
+  while (current) {
+    const hasSeed = getExtension(current, EXTENSION_COLORSCALE_SEED) !== undefined;
+    // Seed found, so we're done
+    if (hasSeed) {
+      return current;
+    }
+
+    const target = getRefTargetGroup(current);
+    // Already visited; avoid infinite cycle
+    if (!target || visited.has(target)) {
+      return current;
+    }
+
+    // Move on, try to find seed at an other place
+    visited.add(target);
+    const next = lookup(target);
+    current = isTokenGroup(next) ? next : undefined;
+  }
+
+  return undefined;
 }
 
 /**
@@ -63,7 +91,11 @@ export class WizardTokenSample extends LitElement {
 
     // For token groups, show the seed-color, if available
     if (isTokenGroup(value) && getTokenGroupType(value) === 'color') {
-      return getColorGroupSample(value, this.path);
+      return getColorGroupSample(
+        value,
+        this.path,
+        getSeedGroup(value, (path) => this.theme.at(path)),
+      );
     }
 
     return undefined;

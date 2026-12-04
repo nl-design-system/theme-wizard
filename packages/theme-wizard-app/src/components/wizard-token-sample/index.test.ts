@@ -1,7 +1,7 @@
 import { EXTENSION_COLORSCALE_SEED, type TokenGroup } from '@nl-design-system-community/design-tokens-schema';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type Theme from '../../lib/Theme';
-import { getColorGroupSample, WizardTokenSample } from '.';
+import { getColorGroupSample, getSeedGroup, WizardTokenSample } from '.';
 
 const colorToken = (hex: string) => ({ $type: 'color', $value: { hex } });
 
@@ -108,6 +108,53 @@ describe('getColorGroupSample', () => {
 });
 
 const tag = 'wizard-token-sample';
+
+describe('getSeedGroup', () => {
+  const seed = { colorSpace: 'srgb', components: [1, 0, 0], hex: '#ff0000' };
+  const refGroup = (target: string): TokenGroup => ({
+    'bg-default': { $type: 'color', $value: `{${target}.bg-default}` },
+    'color-default': { $type: 'color', $value: `{${target}.color-default}` },
+  });
+  const seeded: TokenGroup = {
+    $extensions: { [EXTENSION_COLORSCALE_SEED]: seed },
+    'color-default': colorToken('#ffffff'),
+  };
+
+  it('returns the group itself when it has a seed', () => {
+    expect(getSeedGroup(seeded, () => undefined)).toBe(seeded);
+  });
+
+  it('follows a group made entirely of refs to another group', () => {
+    const groups: Record<string, TokenGroup> = { 'basis.color.accent-1': seeded };
+    expect(getSeedGroup(refGroup('basis.color.accent-1'), (path) => groups[path])).toBe(seeded);
+  });
+
+  it('follows a chain of ref groups', () => {
+    const groups: Record<string, TokenGroup> = {
+      'basis.color.accent-1': seeded,
+      'basis.color.accent-2': refGroup('basis.color.accent-1'),
+    };
+    expect(getSeedGroup(refGroup('basis.color.accent-2'), (path) => groups[path])).toBe(seeded);
+  });
+
+  it('stops on circular refs', () => {
+    const groups: Record<string, TokenGroup> = {
+      'basis.color.accent-1': refGroup('basis.color.accent-2'),
+      'basis.color.accent-2': refGroup('basis.color.accent-1'),
+    };
+    const result = getSeedGroup(groups['basis.color.accent-2'], (path) => groups[path]);
+    expect(getColorGroupSample(refGroup('basis.color.accent-1'), 'basis.color.accent-2', result)).toEqual({
+      $type: 'color',
+      $value: '{basis.color.accent-1.color-default}',
+    });
+  });
+
+  it('lets getColorGroupSample show the followed seed color', () => {
+    const follower = refGroup('basis.color.accent-1');
+    const seedGroup = getSeedGroup(follower, () => seeded);
+    expect(getColorGroupSample(follower, 'basis.color.accent-2', seedGroup)).toEqual({ $type: 'color', $value: seed });
+  });
+});
 
 const mount = async (path: string, theme: Partial<Theme>): Promise<WizardTokenSample> => {
   document.body.innerHTML = `<${tag}></${tag}>`;

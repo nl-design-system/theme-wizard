@@ -1,6 +1,6 @@
 import { EXTENSION_COLORSCALE_SEED } from '@nl-design-system-community/design-tokens-schema';
 import { describe, expect, it } from 'vitest';
-import { getSiblingGroupsWithOnlyRefsTo } from './siblings';
+import { getRefTargetGroup, getSiblingGroupsWithOnlyRefsTo } from './siblings';
 
 const GROUP_PATH = 'basis.color.accent-1';
 
@@ -23,7 +23,40 @@ const hardcodedGroup = {
   'color-default': { $type: 'color', $value: '#000000' },
 };
 
+describe('getRefTargetGroup', () => {
+  it('returns the referenced group path when all tokens point into one group', () => {
+    expect(getRefTargetGroup(followerGroup)).toBe(GROUP_PATH);
+  });
+
+  it('ignores group-level $ keys', () => {
+    expect(getRefTargetGroup({ ...followerGroup, $type: 'color' })).toBe(GROUP_PATH);
+  });
+
+  it('returns undefined for refs into multiple groups', () => {
+    expect(getRefTargetGroup(mixedGroup)).toBeUndefined();
+  });
+
+  it('returns undefined for hardcoded values', () => {
+    expect(getRefTargetGroup(hardcodedGroup)).toBeUndefined();
+  });
+
+  it('returns undefined for a group without tokens', () => {
+    expect(getRefTargetGroup({ $type: 'color' })).toBeUndefined();
+  });
+});
+
 describe('getSiblingGroupsWithOnlyRefsTo', () => {
+  it('does not match refs into a group whose name only starts with the target', () => {
+    const parentGroup = {
+      'accent-1': hardcodedGroup,
+      'accent-10': hardcodedGroup,
+      'accent-2': {
+        'color-default': { $type: 'color', $value: '{basis.color.accent-10.color-default}' },
+      },
+    };
+    expect(getSiblingGroupsWithOnlyRefsTo(GROUP_PATH, parentGroup)).toEqual([]);
+  });
+
   it('returns empty array when parentGroup is null', () => {
     expect(getSiblingGroupsWithOnlyRefsTo(GROUP_PATH, null)).toEqual([]);
   });
