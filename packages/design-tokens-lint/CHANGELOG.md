@@ -1,5 +1,12 @@
 # @nl-design-system-community/design-tokens-lint
 
+## 1.1.6
+
+### Patch Changes
+
+- Updated dependencies [e2f7933]
+  - @nl-design-system-community/design-tokens-schema@2.8.2
+
 ## 1.1.5
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # @nl-design-system-community/design-tokens-schema
 
+## 2.8.2
+
+### Patch Changes
+
+- e2f7933: sort FOREGROUND_COLOR_KEYS color-subtle correctly before color-default
+
 ## 2.8.1
 
 ### Patch Changes
