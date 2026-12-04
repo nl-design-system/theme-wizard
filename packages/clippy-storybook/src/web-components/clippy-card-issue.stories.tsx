@@ -10,16 +10,16 @@ import '@nl-design-system-candidate/data-badge-css/data-badge.css';
 
 type Purpose = (typeof purposes)[number];
 
-const createDefaultTemplate = (title: string = 'Issue title') => html`
-  <clippy-card-issue title="${title}" style="--clippy-card-max-inline-size: 20rem;">
+const createDefaultTemplate = (label: string = 'Issue label') => html`
+  <clippy-card-issue label="${label}" style="--clippy-card-max-inline-size: 20rem;">
     <p class="nl-paragraph" slot="body">Issue description text.</p>
     <p class="nl-paragraph" slot="footer">Footer actions</p>
   </clippy-card-issue>
 `;
 
-const createHeaderSlotTemplate = (title: string = 'Issue title') => html`
+const createHeaderSlotTemplate = (label: string = 'Issue label') => html`
   <clippy-card-issue style="--clippy-card-max-inline-size: 20rem;">
-    <h3 slot="header">${title}</h3>
+    <h3 slot="header">${label}</h3>
     <span class="nl-data-badge" slot="header">3</span>
     <p class="nl-paragraph" slot="body">Issue description text.</p>
     <p class="nl-paragraph" slot="footer">Footer actions</p>
@@ -27,7 +27,7 @@ const createHeaderSlotTemplate = (title: string = 'Issue title') => html`
 `;
 
 const createPurposeTemplate = (purpose: Purpose) => html`
-  <clippy-card-issue purpose="${purpose}" title="Issue title" style="--clippy-card-max-inline-size: 20rem;">
+  <clippy-card-issue purpose="${purpose}" label="Issue label" style="--clippy-card-max-inline-size: 20rem;">
     <p class="nl-paragraph" slot="body">Issue description text.</p>
   </clippy-card-issue>
 `;
@@ -62,7 +62,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A `clippy-card` for displaying an issue — the `header` holds the title (with a purpose icon), the `body` the description, and the `footer` any actions or metadata. Defaults to `purpose="info"`.',
+          'A `clippy-card` for displaying an issue — the `header` holds the label (with a purpose icon), the `body` the description, and the `footer` any actions or metadata. Defaults to `purpose="info"`.',
       },
       source: {
         transform: () => templateToHtml(createDefaultTemplate()),
@@ -102,7 +102,7 @@ export const HeaderSlot: Story = {
     controls: { disable: true },
     docs: {
       description: {
-        story: 'You can override the title by passing anything into the `header` slot.',
+        story: 'You can override the label by passing anything into the `header` slot.',
       },
       source: {
         transform: () => templateToHtml(createHeaderSlotTemplate()),
@@ -118,8 +118,8 @@ export const HeaderSlot: Story = {
     }),
 };
 
-export const LongTitle: Story = {
-  name: 'Long title',
+export const LongLabel: Story = {
+  name: 'Long label',
   parameters: {
     controls: { disable: true },
     docs: {

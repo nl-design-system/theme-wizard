@@ -58,22 +58,22 @@ describe(`<${tag}>`, () => {
     expect(component.shadowRoot?.querySelector('.clippy-card__pre-header')).toBeNull();
   });
 
-  describe('title and headingLevel', () => {
+  describe('label and headingLevel', () => {
     const getHeaderSlot = () => component.shadowRoot?.querySelector('slot[name="header"]') as HTMLSlotElement;
 
-    it('renders the title as a clippy-heading fallback inside the header slot', async () => {
-      document.body.innerHTML = `<${tag} title="Issue title"></${tag}>`;
+    it('renders the label as a clippy-heading fallback inside the header slot', async () => {
+      document.body.innerHTML = `<${tag} label="Issue label"></${tag}>`;
       component = document.querySelector(tag) as ClippyCardIssue;
       await component.updateComplete;
 
       const heading = getHeaderSlot()?.querySelector('clippy-heading');
-      expect(heading?.classList.contains('clippy-card-issue__title')).toBe(true);
-      expect(heading?.textContent).toBe('Issue title');
-      await expect.element(page.getByRole('heading', { name: 'Issue title' })).toBeInTheDocument();
+      expect(heading?.classList.contains('clippy-card-issue__label')).toBe(true);
+      expect(heading?.textContent).toBe('Issue label');
+      await expect.element(page.getByRole('heading', { name: 'Issue label' })).toBeInTheDocument();
     });
 
     it('renders the fallback heading at level 2 by default', async () => {
-      document.body.innerHTML = `<${tag} title="Issue title"></${tag}>`;
+      document.body.innerHTML = `<${tag} label="Issue label"></${tag}>`;
       component = document.querySelector(tag) as ClippyCardIssue;
       await component.updateComplete;
 
@@ -86,7 +86,7 @@ describe(`<${tag}>`, () => {
     });
 
     it('renders the fallback heading at the given headingLevel', async () => {
-      document.body.innerHTML = `<${tag} title="Issue title" headingLevel="3"></${tag}>`;
+      document.body.innerHTML = `<${tag} label="Issue label" headingLevel="3"></${tag}>`;
       component = document.querySelector(tag) as ClippyCardIssue;
       await component.updateComplete;
 
@@ -98,19 +98,19 @@ describe(`<${tag}>`, () => {
       expect(heading.shadowRoot?.querySelector('h3')).not.toBeNull();
     });
 
-    it('lets slotted header content override the title fallback', async () => {
+    it('lets slotted header content override the label fallback', async () => {
       document.body.innerHTML = `
-        <${tag} title="Fallback title">
-          <h2 slot="header">Slotted title</h2>
+        <${tag} label="Fallback label">
+          <h2 slot="header">Slotted label</h2>
         </${tag}>
       `;
       component = document.querySelector(tag) as ClippyCardIssue;
       await component.updateComplete;
 
       const slot = getHeaderSlot();
-      expect(slot.assignedElements().map((el) => el.textContent)).toEqual(['Slotted title']);
-      await expect.element(page.getByRole('heading', { name: 'Slotted title', level: 2 })).toBeInTheDocument();
-      await expect.element(page.getByRole('heading', { name: 'Fallback title' })).not.toBeInTheDocument();
+      expect(slot.assignedElements().map((el) => el.textContent)).toEqual(['Slotted label']);
+      await expect.element(page.getByRole('heading', { name: 'Slotted label', level: 2 })).toBeInTheDocument();
+      await expect.element(page.getByRole('heading', { name: 'Fallback label' })).not.toBeInTheDocument();
     });
   });
 

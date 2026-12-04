@@ -28,7 +28,7 @@ export default css`
   }
 
   ::slotted([slot='header']:is(h1, h2, h3, h4, h5, h6)),
-  .clippy-card-issue__title::part(heading) {
+  .clippy-card-issue__label::part(heading) {
     color: var(--nl-heading-level-5-color, inherit);
     font-family: var(--nl-heading-level-5-font-family);
     font-size: var(--nl-heading-level-5-font-size, revert);

@@ -33,10 +33,10 @@ declare global {
  * omitted — an issue card has no use for it.
  *
  * @property {Purpose} purpose - Purpose of the issue, `"info"` by default; reflected on the element for styling
- * @property {string} title - Issue title, rendered as a `clippy-heading` fallback inside the header slot
- * @property {number} headingLevel - Heading level of the `title` fallback, `2` by default
+ * @property {string} label - Issue label, rendered as a `clippy-heading` fallback inside the header slot
+ * @property {number} headingLevel - Heading level of the `label` fallback, `2` by default
  *
- * @slot header - Card heading region; when filled, it overrides the `title`/`headingLevel` fallback
+ * @slot header - Card heading region; when filled, it overrides the `label`/`headingLevel` fallback
  * @slot body - Main card content
  * @slot footer - Footer content, e.g. actions or metadata
  *
@@ -50,7 +50,7 @@ export class ClippyCardIssue extends ClippyCard {
 
   /** Purpose is reflected on the element for styling purposes */
   @property({ reflect: true }) purpose: Purpose = 'info';
-  @property({ type: String }) override title = '';
+  @property({ type: String }) label = '';
   @property({ type: Number }) headingLevel = 2;
 
   /** This card has no pre-header region */
@@ -65,7 +65,7 @@ export class ClippyCardIssue extends ClippyCard {
   protected override renderHeader() {
     return html`<div class="clippy-card-issue__header | clippy-card__header" part="header">
       <slot name="header">
-        <clippy-heading class="clippy-card-issue__title" level=${this.headingLevel}>${this.title}</clippy-heading>
+        <clippy-heading class="clippy-card-issue__label" level=${this.headingLevel}>${this.label}</clippy-heading>
       </slot>
       <clippy-icon class="clippy-card-issue__purpose-icon">${unsafeSVG(purposeIcons[this.purpose])}</clippy-icon>
     </div>`;
