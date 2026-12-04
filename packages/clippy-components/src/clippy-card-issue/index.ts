@@ -15,10 +15,10 @@ import styles from './styles';
 const tag = 'clippy-card-issue';
 
 const purposeIcons: Record<Purpose, string> = {
-  error: AlertTriangleIcon,
+  error: AlertCircleIcon,
   info: InfoCircleIcon,
   success: CircleCheckIcon,
-  warning: AlertCircleIcon,
+  warning: AlertTriangleIcon,
 };
 
 declare global {
