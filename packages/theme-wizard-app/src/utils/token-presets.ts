@@ -12,8 +12,6 @@ export type TokenPresetFolder = {
   presets: TokenPreset[];
 };
 
-const collator = new Intl.Collator();
-
 const PRESET_FILE_PATTERN = /\/presets\/([^/]+)\.ts$/;
 
 const presetModules = import.meta.glob<TokenPreset[]>('../../presets/*.ts', {
@@ -27,7 +25,7 @@ export const TOKEN_PRESET_FOLDERS: TokenPresetFolder[] = Object.entries(presetMo
     if (!folder) {
       return [];
     }
-    return [{ folder, presets: presets.toSorted((a, b) => collator.compare(a.name, b.name)) }];
+    return [{ folder, presets }];
   },
 );
 
