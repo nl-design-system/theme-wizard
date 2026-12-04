@@ -1,44 +1,17 @@
 import { consume } from '@lit/context';
 import '@nl-design-system-community/clippy-components/clippy-token-sample';
-import {
-  ColorValueSchema,
-  EXTENSION_COLORSCALE_SEED,
-  getExtension,
-  getTokenGroupType,
-  isTokenGroup,
-  isTokenLike,
-  type TokenGroup,
-} from '@nl-design-system-community/design-tokens-schema';
+import { getTokenGroupType, isTokenGroup, isTokenLike } from '@nl-design-system-community/design-tokens-schema';
 import { html, LitElement } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import type Theme from '../../lib/Theme';
 import { themeContext } from '../../contexts/theme';
-import { INVERSE_SUFFIX } from '../../lib/ColorScale';
+import { getColorGroupSample, getSeedGroup } from '../../lib/ColorScale/seed';
 
 const tag = 'wizard-token-sample';
 
 declare global {
   interface HTMLElementTagNameMap {
     [tag]: WizardTokenSample;
-  }
-}
-
-const FALLBACK_COLOR = 'color-default';
-const INVERSE_FALLBACK_COLOR = 'bg-default';
-
-// Picks a representative color token for a color token group: seed color, path-based fallback, or sole member
-export function getColorGroupSample(value: TokenGroup, path: string) {
-  const isInverse = path.endsWith(INVERSE_SUFFIX);
-  const seedColor = getExtension(value, EXTENSION_COLORSCALE_SEED);
-  const parsedSeed = ColorValueSchema.safeParse(seedColor);
-  if (parsedSeed.success) {
-    return {
-      $type: 'color',
-      $value: parsedSeed.data,
-    };
-  } else {
-    const fallBackToken = isInverse ? value?.[INVERSE_FALLBACK_COLOR] : value?.[FALLBACK_COLOR];
-    return fallBackToken;
   }
 }
 
@@ -63,7 +36,11 @@ export class WizardTokenSample extends LitElement {
 
     // For token groups, show the seed-color, if available
     if (isTokenGroup(value) && getTokenGroupType(value) === 'color') {
-      return getColorGroupSample(value, this.path);
+      return getColorGroupSample(
+        value,
+        this.path,
+        getSeedGroup(value, (path) => this.theme.at(path)),
+      );
     }
 
     return undefined;
