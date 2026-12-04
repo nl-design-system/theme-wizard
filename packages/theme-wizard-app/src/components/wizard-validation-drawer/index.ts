@@ -5,7 +5,9 @@ import { type ClippyDrawer } from '@nl-design-system-community/clippy-components
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/lib/decorators';
 import AccessibleIcon from '@tabler/icons/outline/accessible.svg?raw';
 import '@nl-design-system-community/clippy-components/clippy-button';
+import '@nl-design-system-community/clippy-components/clippy-stack';
 import '@nl-design-system-community/clippy-components/clippy-drawer';
+import '@nl-design-system-community/clippy-components/clippy-card-issue';
 import '../wizard-validation-message';
 import ChevronDownIcon from '@tabler/icons/outline/chevron-down.svg?raw';
 import { html, LitElement, nothing, unsafeCSS } from 'lit';
@@ -90,12 +92,8 @@ export class WizardValidationDrawer extends LitElement {
             if (!groups || groups.length === 0) return nothing;
 
             return html`
-              <clippy-stack>
-                <clippy-heading level=${2}>
-                  ${t(`validation.error.${errorCode}.label`)} (${groups.length})
-                </clippy-heading>
-
-                <clippy-stack size="xl">
+              <clippy-card-issue title="${t(`validation.error.${errorCode}.label`)} (${groups.length})" purpose="error">
+                <clippy-stack size="4xl" slot="body">
                   ${groups.map((group) => {
                     if (group.issues.length === 1) {
                       return html`<wizard-validation-message .issue=${group.issues[0]}></wizard-validation-message>`;
@@ -120,7 +118,7 @@ export class WizardValidationDrawer extends LitElement {
                     `;
                   })}
                 </clippy-stack>
-              </clippy-stack>
+              </clippy-card-issue>
             `;
           })}
         </clippy-stack>
