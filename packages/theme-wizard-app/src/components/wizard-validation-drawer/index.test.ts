@@ -77,9 +77,9 @@ const getDrawerTitle = (el: WizardValidationDrawer): string =>
 const getNoIssuesParagraph = (el: WizardValidationDrawer): HTMLParagraphElement | null =>
   getDrawer(el).querySelector('p.nl-paragraph');
 
-const getCardTitles = (el: WizardValidationDrawer): string[] =>
+const getCardLabels = (el: WizardValidationDrawer): string[] =>
   [...(el.shadowRoot?.querySelectorAll<ClippyCardIssue>('clippy-card-issue') ?? [])].map((card) =>
-    normalizeWhitespace(card.title ?? ''),
+    normalizeWhitespace(card.label ?? ''),
   );
 
 const getMessages = (el: WizardValidationDrawer): WizardValidationMessage[] =>
@@ -149,7 +149,7 @@ describe(`<${tag}>`, () => {
       expect(normalizeWhitespace(getNoIssuesParagraph(el)?.textContent ?? '')).toBe(
         'Goed bezig! Je thema ziet er goed uit.',
       );
-      expect(getCardTitles(el)).toHaveLength(0);
+      expect(getCardLabels(el)).toHaveLength(0);
       expect(getMessages(el)).toHaveLength(0);
     });
 
@@ -166,7 +166,7 @@ describe(`<${tag}>`, () => {
         ]),
       );
 
-      const cardTitles = getCardTitles(el);
+      const cardTitles = getCardLabels(el);
       expect(cardTitles).toHaveLength(2);
       expect(cardTitles).toEqual(expect.arrayContaining(['Onverwachte eenheid (1)', 'Lettergrootte te klein (1)']));
     });
@@ -214,7 +214,7 @@ describe(`<${tag}>`, () => {
         makeTheme([contrastIssue(color, [color, background]), contrastIssue(background, [background, color])]),
       );
 
-      expect(getCardTitles(el)).toEqual(['Onvoldoende contrast (1)']);
+      expect(getCardLabels(el)).toEqual(['Onvoldoende contrast (1)']);
 
       // The issue on the referred token is the opposite of the first issue and is removed,
       // so the group holds a single issue and renders without a details section
@@ -234,7 +234,7 @@ describe(`<${tag}>`, () => {
         ]),
       );
 
-      expect(getCardTitles(el)).toEqual(['Onvoldoende contrast (2)']);
+      expect(getCardLabels(el)).toEqual(['Onvoldoende contrast (2)']);
       // Each pair collapses to its first issue, so no group has a details section anymore
       expect(el.shadowRoot?.querySelectorAll('details')).toHaveLength(0);
       expect(getMessages(el)).toHaveLength(2);
@@ -294,7 +294,7 @@ describe(`<${tag}>`, () => {
       await el.updateComplete;
 
       expect(getNoIssuesParagraph(el)).toBeNull();
-      expect(getCardTitles(el)).toEqual(['Onverwachte eenheid (1)']);
+      expect(getCardLabels(el)).toEqual(['Onverwachte eenheid (1)']);
       expect(getMessages(el)).toHaveLength(1);
       expect(getToggleText(el)).toBe('Toon toegankelijkheidsmeldingen (1 meldingen)');
       expect(hasNotificationClass(el)).toBe(true);
@@ -303,7 +303,7 @@ describe(`<${tag}>`, () => {
     it('updates back to the no-issues state when the errors are resolved', async () => {
       const el = await mount(makeTheme([makeIssue('basis.line-height.md', ERROR_CODES.UNEXPECTED_UNIT)]));
       expect(getNoIssuesParagraph(el)).toBeNull();
-      expect(getCardTitles(el)).toHaveLength(1);
+      expect(getCardLabels(el)).toHaveLength(1);
 
       setTheme(el, makeTheme([]));
       await el.updateComplete;
@@ -311,7 +311,7 @@ describe(`<${tag}>`, () => {
       expect(normalizeWhitespace(getNoIssuesParagraph(el)?.textContent ?? '')).toBe(
         'Goed bezig! Je thema ziet er goed uit.',
       );
-      expect(getCardTitles(el)).toHaveLength(0);
+      expect(getCardLabels(el)).toHaveLength(0);
       expect(getMessages(el)).toHaveLength(0);
       expect(getToggleText(el)).toBe('Toon toegankelijkheidsmeldingen');
       expect(hasNotificationClass(el)).toBe(false);
@@ -343,7 +343,7 @@ describe(`<${tag}>`, () => {
       expect(getToggleText(el)).toBe('Show accessibility notifications (2 notifications)');
       expect(getDrawerTitle(el)).toBe('Errors, warnings or tips');
 
-      const cardTitles = getCardTitles(el);
+      const cardTitles = getCardLabels(el);
       expect(cardTitles).toHaveLength(2);
       expect(cardTitles).toEqual(expect.arrayContaining(['Unexpected unit. (1)', 'Font size too small (1)']));
 

@@ -92,7 +92,7 @@ export class WizardValidationDrawer extends LitElement {
             if (!groups || groups.length === 0) return nothing;
 
             return html`
-              <clippy-card-issue title="${t(`validation.error.${errorCode}.label`)} (${groups.length})" purpose="error">
+              <clippy-card-issue label="${t(`validation.error.${errorCode}.label`)} (${groups.length})" purpose="error">
                 <clippy-stack size="4xl" slot="body">
                   ${groups.map((group) => {
                     if (group.issues.length === 1) {
