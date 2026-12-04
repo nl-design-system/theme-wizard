@@ -10,6 +10,7 @@ const meta = {
   id: 'code',
   parameters: {
     css: [css],
+    presets: 'nl.code',
     tokens,
   },
   title: 'Code',
@@ -59,5 +60,6 @@ export const DesignCodeColor: Story = {
         },
       },
     },
+    presetStory: true,
   },
 };

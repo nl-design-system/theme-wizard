@@ -8,6 +8,7 @@ const meta = {
   component: DataBadge,
   parameters: {
     css: [css],
+    presets: 'nl.data-badge',
     tokens,
   },
   title: 'Data Badge',

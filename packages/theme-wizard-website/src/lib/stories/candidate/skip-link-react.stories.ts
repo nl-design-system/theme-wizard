@@ -9,6 +9,7 @@ const meta = {
   component: SkipLink,
   parameters: {
     css: [css, testCss],
+    presets: 'nl.skip-link',
     tokens,
   },
   title: 'Skip Link',

@@ -31,14 +31,14 @@ const createPreset = (group: BasisColorName, interactionGroup: BasisColorName = 
 });
 
 const groups: BasisColorName[] = [
-  'accent-1',
-  'accent-1-inverse',
-  'accent-2',
-  'accent-2-inverse',
   'action-1',
   'action-1-inverse',
   'action-2',
   'action-2-inverse',
+  'accent-1',
+  'accent-1-inverse',
+  'accent-2',
+  'accent-2-inverse',
 ];
 
 export default [...groups.map((group) => createPreset(group)), createPreset('action-1', 'action-1-inverse')];

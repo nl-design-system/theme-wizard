@@ -8,6 +8,7 @@ const meta = {
   component: CodeBlockComponent,
   parameters: {
     css: [css],
+    presets: 'nl.code-block',
     tokens,
   },
   title: 'Code block',
