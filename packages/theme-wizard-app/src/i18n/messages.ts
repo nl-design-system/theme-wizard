@@ -968,7 +968,7 @@ export const nl = {
     validationDrawer: {
       noChanges: {
         label: 'Niets is veranderd',
-        message: 'Je hebt nog geen wijzigingen aan je thema gedaan',
+        message: 'Je hebt nog geen wijzigingen aan je thema gedaan.',
       },
       noIssues: {
         label: 'Goed bezig!',
