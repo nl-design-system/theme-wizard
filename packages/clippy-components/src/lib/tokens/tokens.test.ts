@@ -1,5 +1,6 @@
 import {
   BaseDesignToken,
+  COLOR_KEYS,
   EXTENSION_REFERENCE_COUNT,
   EXTENSION_REFERENCED_AT,
   EXTENSION_TOKEN_PATH,
@@ -8,6 +9,7 @@ import {
 import Color from 'colorjs.io';
 import { describe, expect, it } from 'vitest';
 import {
+  compareTokenEntries,
   getTokenColor,
   getTokenDimensionSpaceConcept,
   getTokenPath,
@@ -153,5 +155,69 @@ describe('getTokenDimensionSpaceConcept', () => {
       },
     });
     expect(result).toBe('');
+  });
+});
+
+describe('compareTokenEntries', () => {
+  const token = { $type: 'color', $value: '#000000' };
+  const states = { 'background-color': token, color: token };
+
+  // Shuffled on purpose
+  /* eslint-disable perfectionist/sort-objects */
+  const button = {
+    subtle: { hover: states, color: token },
+    hover: states,
+    disabled: states,
+    color: token,
+    'primary-action': { hover: states, color: token },
+    icon: { size: token },
+    'focus-visible': states,
+    focus: states,
+    active: states,
+    'background-color': token,
+  };
+  /* eslint-enable perfectionist/sort-objects */
+
+  it('sorts tokens, elements, user action states, component states, then appearances', () => {
+    const names = Object.entries(button)
+      .toSorted(compareTokenEntries)
+      .map(([name]) => name);
+    expect(names).toEqual([
+      'background-color',
+      'color',
+      'active',
+      'focus',
+      'focus-visible',
+      'hover',
+      'disabled',
+      'icon',
+      'primary-action',
+      'subtle',
+    ]);
+  });
+
+  it('sorts t-shirt sizes from small to large', () => {
+    const token = { $type: 'dimension', $value: '1px' };
+    const names = ['xl', 'sm', '2xs', 'md', '3xl', 'lg', 'xs']
+      .map((name): [string, unknown] => [name, token])
+      .toSorted(compareTokenEntries)
+      .map(([name]) => name);
+    expect(names).toEqual(['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '3xl']);
+  });
+
+  it('sorts numeric names numerically', () => {
+    const names = ['900', '50', '500', '100']
+      .map((name): [string, unknown] => [name, token])
+      .toSorted(compareTokenEntries)
+      .map(([name]) => name);
+    expect(names).toEqual(['50', '100', '500', '900']);
+  });
+
+  it('sorts color scale steps in schema order', () => {
+    const names = COLOR_KEYS.toReversed()
+      .map((name): [string, unknown] => [name, token])
+      .toSorted(compareTokenEntries)
+      .map(([name]) => name);
+    expect(names).toEqual([...COLOR_KEYS]);
   });
 });
