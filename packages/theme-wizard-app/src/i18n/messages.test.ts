@@ -106,11 +106,11 @@ describe('messages', () => {
       });
 
       describe('invalidContrastWith', () => {
-        it('returns TemplateResult with the token in a strong tag', () => {
+        it('returns TemplateResult with the token in a separate tag', () => {
           const container = renderMessage(
             messages.validation.issue.invalidContrastWith({ token: 'basis.color.primary' }),
           );
-          expect(container.querySelector('strong')?.textContent).toBe('basis.color.primary');
+          expect(container.querySelector('span')?.textContent).toBe('basis.color.primary');
           expect(container.querySelector('a')).toBeNull();
         });
 
@@ -137,7 +137,7 @@ describe('messages', () => {
           const anchor = container.querySelector('a.nl-link');
           expect(anchor?.getAttribute('href')).toBe('/design-tokens/basis/color/primary');
           expect(anchor?.textContent).toBe('basis.color.primary');
-          expect(container.querySelector('strong')).not.toBeNull();
+          expect(container.querySelector('span')).not.toBeNull();
         });
 
         it('renders the token without a link when the resolver has no page for it', () => {
@@ -148,7 +148,7 @@ describe('messages', () => {
           );
 
           expect(container.querySelector('a')).toBeNull();
-          expect(container.querySelector('strong')?.textContent).toBe('basis.color.primary');
+          expect(container.querySelector('span')?.textContent).toBe('basis.color.primary');
         });
       });
 

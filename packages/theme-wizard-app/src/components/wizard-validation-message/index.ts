@@ -11,6 +11,7 @@ import Theme from '../../lib/Theme';
 import ValidationIssue from '../../lib/ValidationIssue';
 import { hasChangedProperty } from '../../utils/lit';
 import styles from './styles';
+import '@nl-design-system-community/clippy-components/clippy-stack';
 
 const tag = 'wizard-validation-message';
 
@@ -81,11 +82,10 @@ export class WizardValidationMessage extends LitElement {
     }
 
     return html`
-      <p class="nl-paragraph">
-        <strong>${href ? html`<a class="nl-link" href=${href}>${this.#issue.path}</a>` : this.#issue.path}</strong>:
-        <br />
-        ${this.#renderMessage(this.#issue)}
-      </p>
+      <clippy-stack size="xs">
+        <strong>${href ? html`<a class="nl-link" href=${href}>${this.#issue.path}</a>` : this.#issue.path}</strong>
+        <p class="nl-paragraph">${this.#renderMessage(this.#issue)}</p>
+      </clippy-stack>
     `;
   }
 }

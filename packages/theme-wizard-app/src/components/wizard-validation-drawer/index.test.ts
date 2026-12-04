@@ -1,4 +1,5 @@
 import type { ClippyButton } from '@nl-design-system-community/clippy-components/clippy-button';
+import type { ClippyCardIssue } from '@nl-design-system-community/clippy-components/clippy-card-issue';
 import type { ClippyDrawer } from '@nl-design-system-community/clippy-components/clippy-drawer';
 import {
   ERROR_CODES,
@@ -36,6 +37,7 @@ const contrastIssue = (path: string, tokens: [string, string]): ValidationIssue 
 const makeTheme = (issues: ValidationIssue[], tokens: TokenGroup = {}): Partial<Theme> => ({
   errorCount: issues.length,
   groupedIssues: groupValidationIssues(issues, tokens),
+  modified: true,
 });
 
 const mount = async (theme: Partial<Theme>): Promise<WizardValidationDrawer> => {
@@ -71,14 +73,15 @@ const getDialog = (el: WizardValidationDrawer): HTMLDialogElement => {
 const getToggleText = (el: WizardValidationDrawer): string => normalizeWhitespace(getToggle(el).textContent ?? '');
 
 const getDrawerTitle = (el: WizardValidationDrawer): string =>
-  normalizeWhitespace(getDrawer(el).querySelector('span[slot="title"]')?.textContent ?? '');
+  normalizeWhitespace(getDrawer(el).shadowRoot?.querySelector('clippy-heading')?.textContent ?? '');
 
 const getNoIssuesParagraph = (el: WizardValidationDrawer): HTMLParagraphElement | null =>
   getDrawer(el).querySelector('p.nl-paragraph');
 
-const getHeadings = (el: WizardValidationDrawer): string[] =>
-  [...(el.shadowRoot?.querySelectorAll('clippy-heading') ?? [])].map((heading) =>
-    normalizeWhitespace(heading.textContent ?? ''),
+// Only issue cards carry purpose="error" — the empty-state card (info/success) is not an issue card
+const getCardLabels = (el: WizardValidationDrawer): string[] =>
+  [...(el.shadowRoot?.querySelectorAll<ClippyCardIssue>('clippy-card-issue[purpose="error"]') ?? [])].map((card) =>
+    normalizeWhitespace(card.label ?? ''),
   );
 
 const getMessages = (el: WizardValidationDrawer): WizardValidationMessage[] =>
@@ -145,10 +148,10 @@ describe(`<${tag}>`, () => {
     it('shows the no-issues message and no issue groups when the theme has no errors', async () => {
       const el = await mount(makeTheme([]));
 
-      expect(normalizeWhitespace(getNoIssuesParagraph(el)?.textContent ?? '')).toBe(
-        'Goed bezig! Je thema ziet er goed uit.',
-      );
-      expect(getHeadings(el)).toHaveLength(0);
+      const emptyCard = getDrawer(el).querySelector<ClippyCardIssue>('clippy-card-issue');
+      expect(normalizeWhitespace(emptyCard?.label ?? '')).toBe('Goed bezig!');
+      expect(normalizeWhitespace(getNoIssuesParagraph(el)?.textContent ?? '')).toBe('Je thema ziet er goed uit.');
+      expect(getCardLabels(el)).toHaveLength(0);
       expect(getMessages(el)).toHaveLength(0);
     });
 
@@ -157,7 +160,7 @@ describe(`<${tag}>`, () => {
       expect(getNoIssuesParagraph(el)).toBeNull();
     });
 
-    it('renders one heading per error code with the translated label and group count', async () => {
+    it('renders one issue card per error code with the translated label and group count', async () => {
       const el = await mount(
         makeTheme([
           makeIssue('basis.line-height.md', ERROR_CODES.UNEXPECTED_UNIT),
@@ -165,9 +168,9 @@ describe(`<${tag}>`, () => {
         ]),
       );
 
-      const headings = getHeadings(el);
-      expect(headings).toHaveLength(2);
-      expect(headings).toEqual(expect.arrayContaining(['Onverwachte eenheid (1)', 'Lettergrootte te klein (1)']));
+      const cardTitles = getCardLabels(el);
+      expect(cardTitles).toHaveLength(2);
+      expect(cardTitles).toEqual(expect.arrayContaining(['Onverwachte eenheid (1)', 'Lettergrootte te klein (1)']));
     });
 
     it('renders a single validation message without details for a group with one issue', async () => {
@@ -213,7 +216,7 @@ describe(`<${tag}>`, () => {
         makeTheme([contrastIssue(color, [color, background]), contrastIssue(background, [background, color])]),
       );
 
-      expect(getHeadings(el)).toEqual(['Onvoldoende contrast (1)']);
+      expect(getCardLabels(el)).toEqual(['Onvoldoende contrast (1)']);
 
       // The issue on the referred token is the opposite of the first issue and is removed,
       // so the group holds a single issue and renders without a details section
@@ -223,7 +226,7 @@ describe(`<${tag}>`, () => {
       expect(messages[0].issue?.path).toBe(color);
     });
 
-    it('counts multiple groups with the same error code in the heading and the toggle label', async () => {
+    it('counts multiple groups with the same error code in the card title and the toggle label', async () => {
       const el = await mount(
         makeTheme([
           contrastIssue('basis.color.a.color', ['basis.color.a.color', 'basis.color.a.bg']),
@@ -233,7 +236,7 @@ describe(`<${tag}>`, () => {
         ]),
       );
 
-      expect(getHeadings(el)).toEqual(['Onvoldoende contrast (2)']);
+      expect(getCardLabels(el)).toEqual(['Onvoldoende contrast (2)']);
       // Each pair collapses to its first issue, so no group has a details section anymore
       expect(el.shadowRoot?.querySelectorAll('details')).toHaveLength(0);
       expect(getMessages(el)).toHaveLength(2);
@@ -271,9 +274,10 @@ describe(`<${tag}>`, () => {
       getToggle(el).click();
       await el.updateComplete;
 
-      getDrawer(el).close();
       // The native dialog fires its close event as a task, which clippy-drawer re-dispatches
-      await new Promise((resolve) => setTimeout(resolve, 0));
+      const closed = new Promise<Event>((resolve) => getDrawer(el).addEventListener('close', resolve, { once: true }));
+      getDrawer(el).close();
+      await closed;
       await el.updateComplete;
 
       expect(getDialog(el).open).toBe(false);
@@ -292,7 +296,7 @@ describe(`<${tag}>`, () => {
       await el.updateComplete;
 
       expect(getNoIssuesParagraph(el)).toBeNull();
-      expect(getHeadings(el)).toEqual(['Onverwachte eenheid (1)']);
+      expect(getCardLabels(el)).toEqual(['Onverwachte eenheid (1)']);
       expect(getMessages(el)).toHaveLength(1);
       expect(getToggleText(el)).toBe('Toon toegankelijkheidsmeldingen (1 meldingen)');
       expect(hasNotificationClass(el)).toBe(true);
@@ -301,15 +305,15 @@ describe(`<${tag}>`, () => {
     it('updates back to the no-issues state when the errors are resolved', async () => {
       const el = await mount(makeTheme([makeIssue('basis.line-height.md', ERROR_CODES.UNEXPECTED_UNIT)]));
       expect(getNoIssuesParagraph(el)).toBeNull();
-      expect(getHeadings(el)).toHaveLength(1);
+      expect(getCardLabels(el)).toHaveLength(1);
 
       setTheme(el, makeTheme([]));
       await el.updateComplete;
 
-      expect(normalizeWhitespace(getNoIssuesParagraph(el)?.textContent ?? '')).toBe(
-        'Goed bezig! Je thema ziet er goed uit.',
-      );
-      expect(getHeadings(el)).toHaveLength(0);
+      const emptyCard = getDrawer(el).querySelector<ClippyCardIssue>('clippy-card-issue');
+      expect(normalizeWhitespace(emptyCard?.label ?? '')).toBe('Goed bezig!');
+      expect(normalizeWhitespace(getNoIssuesParagraph(el)?.textContent ?? '')).toBe('Je thema ziet er goed uit.');
+      expect(getCardLabels(el)).toHaveLength(0);
       expect(getMessages(el)).toHaveLength(0);
       expect(getToggleText(el)).toBe('Toon toegankelijkheidsmeldingen');
       expect(hasNotificationClass(el)).toBe(false);
@@ -324,12 +328,12 @@ describe(`<${tag}>`, () => {
     it('renders the English toggle label without a count when there are no issues', async () => {
       const el = await mount(makeTheme([]));
       expect(getToggleText(el)).toBe('Show accessibility notifications');
-      expect(normalizeWhitespace(getNoIssuesParagraph(el)?.textContent ?? '')).toBe(
-        'Well done! Your theme looks good.',
-      );
+      const emptyCard = getDrawer(el).querySelector<ClippyCardIssue>('clippy-card-issue');
+      expect(normalizeWhitespace(emptyCard?.label ?? '')).toBe('Well done!');
+      expect(normalizeWhitespace(getNoIssuesParagraph(el)?.textContent ?? '')).toBe('Your theme looks good.');
     });
 
-    it('renders English title, headings, toggle count and affected-token count', async () => {
+    it('renders English title, card titles, toggle count and affected-token count', async () => {
       const el = await mount(
         makeTheme([
           makeIssue('basis.line-height.md', ERROR_CODES.UNEXPECTED_UNIT),
@@ -341,9 +345,9 @@ describe(`<${tag}>`, () => {
       expect(getToggleText(el)).toBe('Show accessibility notifications (2 notifications)');
       expect(getDrawerTitle(el)).toBe('Errors, warnings or tips');
 
-      const headings = getHeadings(el);
-      expect(headings).toHaveLength(2);
-      expect(headings).toEqual(expect.arrayContaining(['Unexpected unit. (1)', 'Font size too small (1)']));
+      const cardTitles = getCardLabels(el);
+      expect(cardTitles).toHaveLength(2);
+      expect(cardTitles).toEqual(expect.arrayContaining(['Unexpected unit. (1)', 'Font size too small (1)']));
 
       const summary = el.shadowRoot?.querySelector('details summary');
       expect(normalizeWhitespace(summary?.textContent ?? '')).toBe('1 related issue');

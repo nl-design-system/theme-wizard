@@ -16,7 +16,7 @@ const formatNumber = (value: number | undefined, locale: string): string => {
  */
 const renderToken = (token: string): TemplateResult => {
   const href = getTokenUrlResolver()?.(token);
-  return html`<strong>${href ? html`<a class="nl-link" href=${href}>${token}</a>` : token}</strong>`;
+  return html`<span>${href ? html`<a class="nl-link" href=${href}>${token}</a>` : token}</span>`;
 };
 
 export const en = {
@@ -440,7 +440,7 @@ export const en = {
 
         return html`Line height too small in <strong>${token}</strong>. ${guidelinesLink}`;
       },
-      minimalNeeded: ({ value }: { value: string }) => html`Required minimum: <strong>${value}</strong>`,
+      minimalNeeded: ({ value }: { value: string }) => html`Required minimum: ${value}`,
       unexpectedUnit: 'Unexpected unit. Use a plain number instead.',
     },
   },
@@ -486,7 +486,14 @@ export const en = {
       navigateTo: 'Navigate to ‘{{item}}’',
     },
     validationDrawer: {
-      noIssues: 'Well done! Your theme looks good.',
+      noChanges: {
+        label: 'Nothing changed',
+        message: 'You haven’t changed your theme yet.',
+      },
+      noIssues: {
+        label: 'Well done!',
+        message: 'Your theme looks good.',
+      },
       title: 'Errors, warnings or tips',
       toggle: ({ count }: { count?: number }) =>
         count ? `Show accessibility notifications (${count} notifications)` : 'Show accessibility notifications',
@@ -913,7 +920,7 @@ export const nl = {
 
         return html`Regelafstand is te klein in <strong>${token}</strong>. ${guidelinesLink}`;
       },
-      minimalNeeded: ({ value }: { value: string }) => html`Minimaal vereist: <strong>${value}</strong>`,
+      minimalNeeded: ({ value }: { value: string }) => html`Minimaal vereist: ${value}`,
       unexpectedUnit: 'Onverwachte eenheid. Gebruik alleen nummers',
     },
   },
@@ -959,7 +966,14 @@ export const nl = {
       navigateTo: 'Navigeer naar ‘{{item}}’',
     },
     validationDrawer: {
-      noIssues: 'Goed bezig! Je thema ziet er goed uit.',
+      noChanges: {
+        label: 'Niets is veranderd',
+        message: 'Je hebt nog geen wijzigingen aan je thema gedaan.',
+      },
+      noIssues: {
+        label: 'Goed bezig!',
+        message: 'Je thema ziet er goed uit.',
+      },
       title: 'Fouten, waarschuwingen of tips',
       toggle: ({ count }: { count?: number }) =>
         count ? `Toon toegankelijkheidsmeldingen (${count} meldingen)` : 'Toon toegankelijkheidsmeldingen',
