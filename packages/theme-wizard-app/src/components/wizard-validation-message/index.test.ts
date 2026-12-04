@@ -102,7 +102,7 @@ describe(`<${tag}>`, () => {
         (tokenPath) => `/design-tokens/${tokenPath.replaceAll('.', '/')}`,
       );
 
-      const anchor = getParagraph(el)?.querySelector('a');
+      const anchor = el.shadowRoot?.querySelector('strong a.nl-link');
       expect(anchor?.textContent).toBe('basis.line-height.md');
       expect(anchor?.getAttribute('href')).toBe('/design-tokens/basis/line-height/md');
     });
@@ -180,7 +180,7 @@ describe(`<${tag}>`, () => {
         tokenPath === issue.path ? '/design-tokens/basis/color/accent-1/color-default' : undefined,
       );
 
-      const anchors = Array.from(getParagraph(el)?.querySelectorAll('a') ?? []);
+      const anchors = Array.from(el.shadowRoot?.querySelectorAll('a') ?? []);
       expect(anchors.map((anchor) => anchor.textContent)).toEqual([issue.path]);
       expect(getText(el)).toContain('Onvoldoende contrast met basis.color.default.bg-document');
     });

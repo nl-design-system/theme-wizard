@@ -37,6 +37,7 @@ const contrastIssue = (path: string, tokens: [string, string]): ValidationIssue 
 const makeTheme = (issues: ValidationIssue[], tokens: TokenGroup = {}): Partial<Theme> => ({
   errorCount: issues.length,
   groupedIssues: groupValidationIssues(issues, tokens),
+  modified: true,
 });
 
 const mount = async (theme: Partial<Theme>): Promise<WizardValidationDrawer> => {
@@ -72,13 +73,14 @@ const getDialog = (el: WizardValidationDrawer): HTMLDialogElement => {
 const getToggleText = (el: WizardValidationDrawer): string => normalizeWhitespace(getToggle(el).textContent ?? '');
 
 const getDrawerTitle = (el: WizardValidationDrawer): string =>
-  normalizeWhitespace(getDrawer(el).querySelector('span[slot="title"]')?.textContent ?? '');
+  normalizeWhitespace(getDrawer(el).shadowRoot?.querySelector('clippy-heading')?.textContent ?? '');
 
 const getNoIssuesParagraph = (el: WizardValidationDrawer): HTMLParagraphElement | null =>
   getDrawer(el).querySelector('p.nl-paragraph');
 
+// Only issue cards carry purpose="error" — the empty-state card (info/success) is not an issue card
 const getCardLabels = (el: WizardValidationDrawer): string[] =>
-  [...(el.shadowRoot?.querySelectorAll<ClippyCardIssue>('clippy-card-issue') ?? [])].map((card) =>
+  [...(el.shadowRoot?.querySelectorAll<ClippyCardIssue>('clippy-card-issue[purpose="error"]') ?? [])].map((card) =>
     normalizeWhitespace(card.label ?? ''),
   );
 
@@ -146,9 +148,9 @@ describe(`<${tag}>`, () => {
     it('shows the no-issues message and no issue groups when the theme has no errors', async () => {
       const el = await mount(makeTheme([]));
 
-      expect(normalizeWhitespace(getNoIssuesParagraph(el)?.textContent ?? '')).toBe(
-        'Goed bezig! Je thema ziet er goed uit.',
-      );
+      const emptyCard = getDrawer(el).querySelector<ClippyCardIssue>('clippy-card-issue');
+      expect(normalizeWhitespace(emptyCard?.label ?? '')).toBe('Goed bezig!');
+      expect(normalizeWhitespace(getNoIssuesParagraph(el)?.textContent ?? '')).toBe('Je thema ziet er goed uit.');
       expect(getCardLabels(el)).toHaveLength(0);
       expect(getMessages(el)).toHaveLength(0);
     });
@@ -308,9 +310,9 @@ describe(`<${tag}>`, () => {
       setTheme(el, makeTheme([]));
       await el.updateComplete;
 
-      expect(normalizeWhitespace(getNoIssuesParagraph(el)?.textContent ?? '')).toBe(
-        'Goed bezig! Je thema ziet er goed uit.',
-      );
+      const emptyCard = getDrawer(el).querySelector<ClippyCardIssue>('clippy-card-issue');
+      expect(normalizeWhitespace(emptyCard?.label ?? '')).toBe('Goed bezig!');
+      expect(normalizeWhitespace(getNoIssuesParagraph(el)?.textContent ?? '')).toBe('Je thema ziet er goed uit.');
       expect(getCardLabels(el)).toHaveLength(0);
       expect(getMessages(el)).toHaveLength(0);
       expect(getToggleText(el)).toBe('Toon toegankelijkheidsmeldingen');
@@ -326,9 +328,9 @@ describe(`<${tag}>`, () => {
     it('renders the English toggle label without a count when there are no issues', async () => {
       const el = await mount(makeTheme([]));
       expect(getToggleText(el)).toBe('Show accessibility notifications');
-      expect(normalizeWhitespace(getNoIssuesParagraph(el)?.textContent ?? '')).toBe(
-        'Well done! Your theme looks good.',
-      );
+      const emptyCard = getDrawer(el).querySelector<ClippyCardIssue>('clippy-card-issue');
+      expect(normalizeWhitespace(emptyCard?.label ?? '')).toBe('Well done!');
+      expect(normalizeWhitespace(getNoIssuesParagraph(el)?.textContent ?? '')).toBe('Your theme looks good.');
     });
 
     it('renders English title, card titles, toggle count and affected-token count', async () => {
