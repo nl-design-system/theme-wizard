@@ -61,9 +61,28 @@ export class WizardValidationDrawer extends LitElement {
     this.drawerElement.removeEventListener('close', this.#onDrawerClose);
   }
 
+  #renderEmpty() {
+    if (!this.theme.modified) {
+      return html`
+        <clippy-card-issue label="${t('wizard.validationDrawer.noChanges.label')}" purpose="info">
+          <p class="nl-paragraph" slot="body">${t('wizard.validationDrawer.noChanges.message')}</p>
+        </clippy-card-issue>
+      `;
+    }
+
+    if (!this.theme.errorCount) {
+      return html`<clippy-card-issue label="${t('wizard.validationDrawer.noIssues.label')}" purpose="success">
+        <p class="nl-paragraph" slot="body">${t('wizard.validationDrawer.noIssues.message')}</p>
+      </clippy-card-issue>`;
+    }
+
+    return nothing;
+  }
+
   override render() {
     const groupsByCode = Object.groupBy(this.theme.groupedIssues, ({ code }) => code);
     const groupCount = this.theme.groupedIssues.length;
+    const showEmpty = !this.theme.modified || !this.theme.errorCount;
     return html`
       <clippy-button
         icon-only
@@ -84,44 +103,61 @@ export class WizardValidationDrawer extends LitElement {
         <clippy-icon slot="iconEnd">${unsafeSVG(ChevronDownIcon)}</clippy-icon>
       </clippy-button>
 
-      <clippy-drawer actions="none" side="inline-end" id="wizard-validation-drawer">
-        <span slot="title">${t('wizard.validationDrawer.title')}</span>
-        ${!this.theme.errorCount ? html`<p class="nl-paragraph">${t('wizard.validationDrawer.noIssues')}</p>` : nothing}
-        <clippy-stack size="4xl">
-          ${Object.entries(groupsByCode).map(([errorCode, groups]) => {
-            if (!groups || groups.length === 0) return nothing;
-
-            return html`
-              <clippy-card-issue label="${t(`validation.error.${errorCode}.label`)} (${groups.length})" purpose="error">
-                <clippy-stack size="4xl" slot="body">
-                  ${groups.map((group) => {
-                    if (group.issues.length === 1) {
-                      return html`<wizard-validation-message .issue=${group.issues[0]}></wizard-validation-message>`;
-                    }
-
-                    // The representative is already rendered above the details, so only the
-                    // remaining issues are listed (and counted) inside the details section
-                    const affectedIssues = group.issues.filter((issue) => issue !== group.representative);
+      <clippy-drawer
+        .title=${t('wizard.validationDrawer.title')}
+        actions="none"
+        side="inline-end"
+        id="wizard-validation-drawer"
+      >
+        ${
+          showEmpty
+            ? this.#renderEmpty()
+            : html`
+                <clippy-stack size="4xl">
+                  ${Object.entries(groupsByCode).map(([errorCode, groups]) => {
+                    if (!groups || groups.length === 0) return nothing;
 
                     return html`
-                      <clippy-stack size="md">
-                        <wizard-validation-message .issue=${group.representative}></wizard-validation-message>
-                        <details>
-                          <summary>${t('validation.group.affectedTokens', { count: affectedIssues.length })}</summary>
-                          <clippy-stack class="wizard-validation-drawer__details" size="xl">
-                            ${affectedIssues.map(
-                              (issue) => html`<wizard-validation-message .issue=${issue}></wizard-validation-message>`,
-                            )}
-                          </clippy-stack>
-                        </details>
-                      </clippy-stack>
+                      <clippy-card-issue
+                        label="${t(`validation.error.${errorCode}.label`)} (${groups.length})"
+                        purpose="error"
+                      >
+                        <clippy-stack size="4xl" slot="body">
+                          ${groups.map((group) => {
+                            if (group.issues.length === 1) {
+                              return html`<wizard-validation-message
+                                .issue=${group.issues[0]}
+                              ></wizard-validation-message>`;
+                            }
+
+                            // The representative is already rendered above the details, so only the
+                            // remaining issues are listed (and counted) inside the details section
+                            const affectedIssues = group.issues.filter((issue) => issue !== group.representative);
+
+                            return html`
+                              <clippy-stack size="md">
+                                <wizard-validation-message .issue=${group.representative}></wizard-validation-message>
+                                <details>
+                                  <summary>
+                                    ${t('validation.group.affectedTokens', { count: affectedIssues.length })}
+                                  </summary>
+                                  <clippy-stack class="wizard-validation-drawer__details" size="xl">
+                                    ${affectedIssues.map(
+                                      (issue) =>
+                                        html`<wizard-validation-message .issue=${issue}></wizard-validation-message>`,
+                                    )}
+                                  </clippy-stack>
+                                </details>
+                              </clippy-stack>
+                            `;
+                          })}
+                        </clippy-stack>
+                      </clippy-card-issue>
                     `;
                   })}
                 </clippy-stack>
-              </clippy-card-issue>
-            `;
-          })}
-        </clippy-stack>
+              `
+        }
       </clippy-drawer>
     `;
   }

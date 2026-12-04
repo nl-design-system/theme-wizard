@@ -486,7 +486,14 @@ export const en = {
       navigateTo: 'Navigate to ‘{{item}}’',
     },
     validationDrawer: {
-      noIssues: 'Well done! Your theme looks good.',
+      noChanges: {
+        label: 'Nothing changed',
+        message: 'You haven’t changed your theme yet.',
+      },
+      noIssues: {
+        label: 'Well done!',
+        message: 'Your theme looks good.',
+      },
       title: 'Errors, warnings or tips',
       toggle: ({ count }: { count?: number }) =>
         count ? `Show accessibility notifications (${count} notifications)` : 'Show accessibility notifications',
@@ -959,7 +966,14 @@ export const nl = {
       navigateTo: 'Navigeer naar ‘{{item}}’',
     },
     validationDrawer: {
-      noIssues: 'Goed bezig! Je thema ziet er goed uit.',
+      noChanges: {
+        label: 'Niets is veranderd',
+        message: 'Je hebt nog geen wijzigingen aan je thema gedaan',
+      },
+      noIssues: {
+        label: 'Goed bezig!',
+        message: 'Je thema ziet er goed uit.',
+      },
       title: 'Fouten, waarschuwingen of tips',
       toggle: ({ count }: { count?: number }) =>
         count ? `Toon toegankelijkheidsmeldingen (${count} meldingen)` : 'Toon toegankelijkheidsmeldingen',
