@@ -1,4 +1,5 @@
 import { consume } from '@lit/context';
+import dataBadgeCss from '@nl-design-system-candidate/data-badge-css/data-badge.css?inline';
 import linkCss from '@nl-design-system-candidate/link-css/link.css?inline';
 import paragraphCss from '@nl-design-system-candidate/paragraph-css/paragraph.css?inline';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/lib/decorators';
@@ -11,6 +12,7 @@ import Theme from '../../lib/Theme';
 import ValidationIssue from '../../lib/ValidationIssue';
 import { hasChangedProperty } from '../../utils/lit';
 import styles from './styles';
+import '@nl-design-system-community/clippy-components/clippy-stack';
 
 const tag = 'wizard-validation-message';
 
@@ -25,7 +27,7 @@ declare global {
  */
 @safeCustomElement(tag)
 export class WizardValidationMessage extends LitElement {
-  static override readonly styles = [styles, unsafeCSS(linkCss), unsafeCSS(paragraphCss)];
+  static override readonly styles = [styles, unsafeCSS(dataBadgeCss), unsafeCSS(linkCss), unsafeCSS(paragraphCss)];
 
   @consume({ context: themeContext, subscribe: true })
   @state()
@@ -81,11 +83,10 @@ export class WizardValidationMessage extends LitElement {
     }
 
     return html`
-      <p class="nl-paragraph">
-        <strong>${href ? html`<a class="nl-link" href=${href}>${this.#issue.path}</a>` : this.#issue.path}</strong>:
-        <br />
-        ${this.#renderMessage(this.#issue)}
-      </p>
+      <clippy-stack size="xs">
+        <strong>${href ? html`<a class="nl-link" href=${href}>${this.#issue.path}</a>` : this.#issue.path}</strong>
+        <p class="nl-paragraph">${this.#renderMessage(this.#issue)}</p>
+      </clippy-stack>
     `;
   }
 }
