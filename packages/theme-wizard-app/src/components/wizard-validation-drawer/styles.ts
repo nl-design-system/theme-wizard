@@ -39,6 +39,7 @@ export default css`
   }
 
   .wizard-validation-drawer__details {
+    margin-block-start: var(--basis-space-block-md);
     margin-inline-start: var(--basis-space-inline-2xl);
   }
 `;

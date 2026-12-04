@@ -108,7 +108,7 @@ export class WizardValidationDrawer extends LitElement {
                         <wizard-validation-message .issue=${group.representative}></wizard-validation-message>
                         <details>
                           <summary>${t('validation.group.affectedTokens', { count: affectedIssues.length })}</summary>
-                          <clippy-stack class="wizard-validation-drawer__details">
+                          <clippy-stack class="wizard-validation-drawer__details" size="xl">
                             ${affectedIssues.map(
                               (issue) => html`<wizard-validation-message .issue=${issue}></wizard-validation-message>`,
                             )}
