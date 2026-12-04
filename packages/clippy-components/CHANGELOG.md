@@ -1,5 +1,17 @@
 # @nl-design-system-community/clippy-components
 
+## 3.12.0
+
+### Minor Changes
+
+- 799ba59: Add `clippy-card-issue` component
+  `clippy-heading` supports a `heading` part as styling hook
+
+### Patch Changes
+
+- Updated dependencies [e2f7933]
+  - @nl-design-system-community/design-tokens-schema@2.8.2
+
 ## 3.11.2
 
 ### Patch Changes

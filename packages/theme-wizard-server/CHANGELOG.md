@@ -1,5 +1,11 @@
 # @nl-design-system-community/theme-wizard-server
 
+## 1.2.13
+
+### Patch Changes
+
+- @nl-design-system-community/css-scraper@1.2.10
+
 ## 1.2.12
 
 ### Patch Changes

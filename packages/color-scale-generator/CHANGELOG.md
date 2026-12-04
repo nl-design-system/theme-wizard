@@ -1,5 +1,12 @@
 # @nl-design-system-community/color-scale-generator
 
+## 1.0.9
+
+### Patch Changes
+
+- Updated dependencies [e2f7933]
+  - @nl-design-system-community/design-tokens-schema@2.8.2
+
 ## 1.0.8
 
 ### Patch Changes
