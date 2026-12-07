@@ -312,30 +312,35 @@ const pickShouldLighten = (fns: TokenLightnessFns, gap: number): boolean => {
   return fns.ratioAtLightness(1 - gap) >= fns.ratioAtLightness(gap);
 };
 
+/** Keep a passing token's current side; otherwise pick black or white. */
+const resolveDirection = (
+  ramp: RampContext,
+  requirement: ContrastRequirement,
+  gap: number,
+  targets: ContrastTargets,
+): boolean => {
+  const thresholds = resolveThresholds(requirement.kind, targets);
+  const backgroundOklch = ramp.data[requirement.bg];
+  const foregroundOklch = ramp.data[requirement.token];
+  if (!thresholds || meetsThresholds(backgroundOklch, foregroundOklch, thresholds)) {
+    return foregroundOklch.L > backgroundOklch.L;
+  }
+  const tokenIndex = TOKENS.indexOf(requirement.token);
+  return pickShouldLighten(buildTokenLightnessFns(ramp, requirement, tokenIndex, thresholds), gap);
+};
+
 /** One bump direction per family, from the `-default` member, so hover/active don't flip independently. */
 const resolveFamilyDirections = (
   ramp: RampContext,
   gap: number,
   targets: ContrastTargets,
 ): Map<NonNullable<ContrastRequirement['family']>, boolean> => {
-  const { data } = ramp;
   const directions = new Map<NonNullable<ContrastRequirement['family']>, boolean>();
   for (const requirement of CONTRAST_REQUIREMENTS) {
-    if (!requirement.family || directions.has(requirement.family) || !requirement.token.endsWith('-default')) {
-      continue;
+    const { family } = requirement;
+    if (family && requirement.token.endsWith('-default') && !directions.has(family)) {
+      directions.set(family, resolveDirection(ramp, requirement, gap, targets));
     }
-    const thresholds = resolveThresholds(requirement.kind, targets);
-    const backgroundOklch = data[requirement.bg];
-    const foregroundOklch = data[requirement.token];
-
-    let shouldLighten: boolean;
-    if (!thresholds || meetsThresholds(backgroundOklch, foregroundOklch, thresholds)) {
-      shouldLighten = foregroundOklch.L > backgroundOklch.L;
-    } else {
-      const tokenIndex = TOKENS.indexOf(requirement.token);
-      shouldLighten = pickShouldLighten(buildTokenLightnessFns(ramp, requirement, tokenIndex, thresholds), gap);
-    }
-    directions.set(requirement.family, shouldLighten);
   }
   return directions;
 };
@@ -396,6 +401,39 @@ const describeShortfall = (background: OKLCH, foreground: OKLCH, thresholds: Thr
   return `${contrastRatioOfOklch(background, foreground).toFixed(2)}:1 < ${thresholds.wcagRatio}:1`;
 };
 
+/** Whether `foreground` already sits on the `shouldLighten` side of `background`. */
+const isBeyond = (foreground: OKLCH, background: OKLCH, shouldLighten: boolean): boolean => {
+  return shouldLighten ? foreground.L > background.L : foreground.L < background.L;
+};
+
+interface SwitchedSideParams {
+  boundaryLightness: number;
+  fns: TokenLightnessFns;
+  ramp: RampContext;
+  requirement: ContrastRequirement;
+  shouldLighten: boolean;
+  thresholds: Thresholds;
+  tokenIndex: number;
+}
+
+/**
+ * Lightness for a token switching sides: the opposite-polarity mask's designed contrast
+ * (and AAA for text) rather than the bare minimum, or the mask's own lightness if further out.
+ */
+const switchedSideLightness = (params: SwitchedSideParams): number => {
+  const { boundaryLightness, fns, ramp, requirement, shouldLighten, thresholds, tokenIndex } = params;
+  const overrides = {
+    lc: Math.max(thresholds.lc, designedApca(ramp.oppositeMask, requirement)),
+    wcagRatio: thresholds.wcagRatio === null ? null : Math.max(thresholds.wcagRatio, SWITCHED_TEXT_RATIO),
+  };
+  const meets = (lightness: number) => fns.meetsAtLightness(lightness, overrides);
+  const designLightness = meets(boundaryLightness)
+    ? bisectForLightness(meets, ramp.data[requirement.bg].L, boundaryLightness)
+    : boundaryLightness;
+  const maskLightness = ramp.oppositeMask.L[tokenIndex];
+  return shouldLighten ? Math.max(designLightness, maskLightness) : Math.min(designLightness, maskLightness);
+};
+
 /**
  * Check one token/background pair against its target |Lc| and, if it fails,
  * nudge the token's lightness away from the background until it passes (or
@@ -410,7 +448,7 @@ const enforceRequirement = (params: EnforceRequirementParams): EnforceRequiremen
 
   // A passing token can still be on the wrong side of its family's direction.
   const onFamilySide =
-    params.shouldLighten === undefined ? true : params.shouldLighten === foregroundOklch.L > backgroundOklch.L;
+    params.shouldLighten === undefined || params.shouldLighten === foregroundOklch.L > backgroundOklch.L;
 
   if (meetsThresholds(backgroundOklch, foregroundOklch, thresholds) && onFamilySide) {
     return {};
@@ -435,25 +473,9 @@ const enforceRequirement = (params: EnforceRequirementParams): EnforceRequiremen
     return { warning: `${requirementLabel}: ${shortfall} (kept ${gap} off ${boundaryName})` };
   }
 
-  // Switching sides: aim for the opposite-polarity mask's designed contrast (and AAA for text), not the bare minimum.
-  const switchesSide = shouldLighten ? foregroundOklch.L <= backgroundOklch.L : foregroundOklch.L >= backgroundOklch.L;
-  const overrides = switchesSide
-    ? {
-        lc: Math.max(thresholds.lc, designedApca(ramp.oppositeMask, requirement)),
-        wcagRatio: thresholds.wcagRatio === null ? null : Math.max(thresholds.wcagRatio, SWITCHED_TEXT_RATIO),
-      }
-    : undefined;
-  const meets = (lightness: number) => fns.meetsAtLightness(lightness, overrides);
-  const bisectStart = switchesSide ? backgroundOklch.L : foregroundOklch.L;
-  let lightness = meets(boundaryLightness)
-    ? bisectForLightness(meets, bisectStart, boundaryLightness)
-    : boundaryLightness;
-
-  if (switchesSide) {
-    // On near-white/black fills the mask's own lightness sits further out; take whichever is further.
-    const maskLightness = ramp.oppositeMask.L[tokenIndex];
-    lightness = shouldLighten ? Math.max(lightness, maskLightness) : Math.min(lightness, maskLightness);
-  }
+  const lightness = isBeyond(foregroundOklch, backgroundOklch, shouldLighten)
+    ? bisectForLightness(fns.meetsAtLightness, foregroundOklch.L, boundaryLightness)
+    : switchedSideLightness({ boundaryLightness, fns, ramp, requirement, shouldLighten, thresholds, tokenIndex });
   data[requirement.token] = fns.oklchAtLightness(lightness);
 
   return {};
