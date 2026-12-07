@@ -96,6 +96,77 @@ export class WizardStepFormSample extends LitElement {
   @property({ type: String })
   path: string = '';
 
+  private renderHeadingSample(stringified: string, tokenType: BaseDesignToken['$type']) {
+    const color = tokenType === 'color' ? stringified : undefined;
+    const fontFamily = tokenType === 'fontFamily' ? stringified : undefined;
+    return html`
+      <clippy-html-image>
+        <clippy-heading
+          style=${styleMap({
+            '--nl-heading-level-2-color': color,
+            '--nl-heading-level-2-font-family': fontFamily,
+          })}
+          level="2"
+        >
+          ${t('wizard.stepForm.sample.heading')}
+        </clippy-heading>
+      </clippy-html-image>
+      <clippy-token-sample-text>${t('wizard.stepForm.sample.paragraph')}</clippy-token-sample-text>
+    `;
+  }
+
+  private renderButtonSample(stringified: string) {
+    const exampleScale = generateScale(stringified, {
+      anchor: 'bg-default',
+      inverse: true,
+      profile: 'accent',
+    }).data;
+    const style = {
+      '--nl-button-primary-background-color': stringifyColor(exampleScale['bg-default']),
+      '--nl-button-primary-border-color': stringifyColor(exampleScale['border-default']),
+      '--nl-button-primary-color': stringifyColor(exampleScale['color-default']),
+    };
+
+    return html`
+      <clippy-html-image>
+        <clippy-button purpose="primary" style=${styleMap(style)}>
+          ${t('wizard.stepForm.sample.preview.button')}
+        </clippy-button>
+      </clippy-html-image>
+    `;
+  }
+
+  private renderLinkSample(stringified: string) {
+    const exampleScale = generateScale(stringified, {
+      profile: 'accent',
+    }).data;
+    const style = {
+      '--nl-link-color': stringifyColor(exampleScale['color-default']),
+      '--nl-link-text-decoration-color': stringifyColor(exampleScale['color-default']),
+    };
+
+    return html`
+      <clippy-html-image>
+        <p class="nl-paragraph">
+          ${t('wizard.stepForm.sample.preview.link.prefix')}
+          <a href="" class="nl-link" style=${styleMap(style)}>${t('wizard.stepForm.sample.preview.link.linkText')}</a>
+          ${t('wizard.stepForm.sample.preview.link.suffix')}
+        </p>
+      </clippy-html-image>
+    `;
+  }
+
+  private renderTextSample(stringified: string, tokenType: BaseDesignToken['$type']) {
+    return html`
+      <clippy-token-sample-text
+        font-family=${tokenType === 'fontFamily' ? stringified : undefined}
+        color=${tokenType === 'color' ? stringified : undefined}
+      >
+        ${t('wizard.stepForm.sample.paragraph')}
+      </clippy-token-sample-text>
+    `;
+  }
+
   private renderAlertSample(stringified: string, config: AlertPreviewConfig) {
     const exampleScale = generateScale(stringified, { profile: config.profile }).data;
     const style = {
@@ -152,66 +223,16 @@ export class WizardStepFormSample extends LitElement {
     const stringified = stringifyToken(token);
 
     if (this.path.includes('heading')) {
-      const color = tokenType === 'color' ? stringified : undefined;
-      const fontFamily = tokenType === 'fontFamily' ? stringified : undefined;
-      return html`
-        <clippy-html-image>
-          <clippy-heading
-            style=${styleMap({
-              '--nl-heading-level-2-color': color,
-              '--nl-heading-level-2-font-family': fontFamily,
-            })}
-            level="2"
-          >
-            ${t('wizard.stepForm.sample.heading')}
-          </clippy-heading>
-        </clippy-html-image>
-        <clippy-token-sample-text>${t('wizard.stepForm.sample.paragraph')}</clippy-token-sample-text>
-      `;
+      return this.renderHeadingSample(stringified, tokenType);
     }
 
     if (isColorToken(token)) {
       if (this.path.includes('.action-1-inverse')) {
-        const exampleScale = generateScale(stringified, {
-          anchor: 'bg-default',
-          inverse: true,
-          profile: 'accent',
-        }).data;
-        const style = {
-          '--nl-button-primary-background-color': stringifyColor(exampleScale['bg-default']),
-          '--nl-button-primary-border-color': stringifyColor(exampleScale['border-default']),
-          '--nl-button-primary-color': stringifyColor(exampleScale['color-default']),
-        };
-
-        return html`
-          <clippy-html-image>
-            <clippy-button purpose="primary" style=${styleMap(style)}>
-              ${t('wizard.stepForm.sample.preview.button')}
-            </clippy-button>
-          </clippy-html-image>
-        `;
+        return this.renderButtonSample(stringified);
       }
 
       if (this.path.includes('.action-2')) {
-        const exampleScale = generateScale(stringified, {
-          profile: 'accent',
-        }).data;
-        const style = {
-          '--nl-link-color': stringifyColor(exampleScale['color-default']),
-          '--nl-link-text-decoration-color': stringifyColor(exampleScale['color-default']),
-        };
-
-        return html`
-          <clippy-html-image>
-            <p class="nl-paragraph">
-              ${t('wizard.stepForm.sample.preview.link.prefix')}
-              <a href="" class="nl-link" style=${styleMap(style)}
-                >${t('wizard.stepForm.sample.preview.link.linkText')}</a
-              >
-              ${t('wizard.stepForm.sample.preview.link.suffix')}
-            </p>
-          </clippy-html-image>
-        `;
+        return this.renderLinkSample(stringified);
       }
 
       const alertConfig = ALERT_PREVIEW_CONFIGS.find((config) => this.path.includes(config.pathSegment));
@@ -225,13 +246,6 @@ export class WizardStepFormSample extends LitElement {
       }
     }
 
-    return html`
-      <clippy-token-sample-text
-        font-family=${tokenType === 'fontFamily' ? stringified : undefined}
-        color=${tokenType === 'color' ? stringified : undefined}
-      >
-        ${t('wizard.stepForm.sample.paragraph')}
-      </clippy-token-sample-text>
-    `;
+    return this.renderTextSample(stringified, tokenType);
   }
 }
