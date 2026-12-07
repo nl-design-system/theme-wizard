@@ -26,3 +26,7 @@ export const MINIMUM_LINE_HEIGHT = 1.1;
 
 /** @returns true if valid, false if invalid */
 export const validateMinLineHeight = (lineHeight: number) => lineHeight >= MINIMUM_LINE_HEIGHT;
+
+export const validateFontSizeUsesRemUnit = ({ unit }: ModernDimensionValue): boolean => {
+  return unit === 'rem';
+};

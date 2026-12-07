@@ -366,6 +366,13 @@ export const en = {
   unknown: 'Unknown error',
   validation: {
     error: {
+      [ERROR_CODES.FONT_SIZE_NO_REM]: {
+        label: 'Font-size must use `rem` unit',
+        message: (issue: ValidationIssue): TemplateResult => {
+          return html` ${t('validation.issue.fontSizeNoRem', { token: issue.referredToken })}.
+          ${t('validation.issue.unitValue', { value: issue.actual })}.`;
+        },
+      },
       [ERROR_CODES.FONT_SIZE_TOO_SMALL]: {
         label: 'Font size too small',
         message: (issue: ValidationIssue): TemplateResult => {
@@ -374,7 +381,6 @@ export const en = {
           ${t('validation.issue.minimalNeeded', { value: issue.minimum })}.`;
         },
       },
-
       [ERROR_CODES.INSUFFICIENT_CONTRAST]: {
         label: 'Insufficient contrast',
         message: (issue: ValidationIssue): TemplateResult => {
@@ -410,6 +416,19 @@ export const en = {
     },
     issue: {
       contrastValue: 'Contrast: {{value}}',
+      fontSizeNoRem: ({ token }: { token: string }) => {
+        const guidelinesLink = html`<a
+          class="nl-link"
+          href="https://nldesignsystem.nl/richtlijnen/stijl/typografie/voorkeur"
+          target="_blank"
+          >View guidelines</a
+        >`;
+        if (!token) {
+          return html`Font size does not use \`rem\`. ${guidelinesLink}`;
+        }
+
+        return html`Font size does not use \`rem\` in <strong>${token}</strong>. ${guidelinesLink}`;
+      },
       fontSizeTooSmall: ({ token }: { token: string }) => {
         const guidelinesLink = html`
           <a href="https://nldesignsystem.nl/richtlijnen/stijl/typografie/lettergrootte/" target="_blank">
@@ -442,6 +461,7 @@ export const en = {
       },
       minimalNeeded: ({ value }: { value: string }) => html`Required minimum: ${value}`,
       unexpectedUnit: 'Unexpected unit. Use a plain number instead.',
+      unitValue: 'Used unit: `{{value}}`',
     },
   },
   wizard: {
@@ -848,6 +868,13 @@ export const nl = {
   unknown: 'Onbekende fout opgetreden',
   validation: {
     error: {
+      [ERROR_CODES.FONT_SIZE_NO_REM]: {
+        label: 'Lettergrootte moet `rem` gebruiken',
+        message: (issue: ValidationIssue): TemplateResult => {
+          return html` ${t('validation.issue.fontSizeNoRem', { token: issue.referredToken })}.
+          ${t('validation.issue.unitValue', { value: issue.actual })}.`;
+        },
+      },
       [ERROR_CODES.FONT_SIZE_TOO_SMALL]: {
         label: 'Lettergrootte te klein',
         message: (issue: ValidationIssue): TemplateResult => {
@@ -891,6 +918,19 @@ export const nl = {
     },
     issue: {
       contrastValue: 'Contrast: {{value}}',
+      fontSizeNoRem: ({ token }: { token: string }) => {
+        const guidelinesLink = html`<a
+          class="nl-link"
+          href="https://nldesignsystem.nl/richtlijnen/stijl/typografie/voorkeur"
+          target="_blank"
+          >Bekijk richtlijnen</a
+        >`;
+        if (!token) {
+          return html`Lettergrootte gebruikt geen \`rem\`. ${guidelinesLink}`;
+        }
+
+        return html`Lettergrootte gebruikt geen \`rem\` in <strong>${token}</strong>. ${guidelinesLink}`;
+      },
       fontSizeTooSmall: ({ token }: { token: string }) => {
         const guidelinesLink = html`<a
           class="nl-link"
@@ -922,6 +962,7 @@ export const nl = {
       },
       minimalNeeded: ({ value }: { value: string }) => html`Minimaal vereist: ${value}`,
       unexpectedUnit: 'Onverwachte eenheid. Gebruik alleen nummers',
+      unitValue: 'Gebruikte eenheid: `{{value}}`',
     },
   },
   wizard: {

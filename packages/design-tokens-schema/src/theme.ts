@@ -38,6 +38,7 @@ import { TokenReference, createReference, extractRef, isRef, isValueObject } fro
 import { upgradeLegacyTokens } from './upgrade-legacy-tokens';
 import {
   ERROR_CODES,
+  FontSizeRemUnitIssue,
   type InvalidRefIssue,
   LineHeightUnitIssue,
   MinFontSizeIssue,
@@ -45,7 +46,14 @@ import {
   createInvalidTokenSubtypeIssue,
   createMinLineHeightIssue,
 } from './validation-issue';
-import { validateFontSize, MIN_FONT_SIZE_PX, MIN_FONT_SIZE_REM, validateMinLineHeight, remToPx } from './validations';
+import {
+  validateFontSize,
+  MIN_FONT_SIZE_PX,
+  MIN_FONT_SIZE_REM,
+  validateMinLineHeight,
+  remToPx,
+  validateFontSizeUsesRemUnit,
+} from './validations';
 import { isColorToken, walkColors, walkDimensions, walkLineHeights, walkObject, walkTokens, SKIP } from './walker';
 
 export const EXTENSION_CONTRAST_WITH = 'nl.nldesignsystem.contrast-with';
@@ -416,25 +424,47 @@ export const StrictThemeSchema = z
     // Validation 3: font must have minimum size
     walkDimensions(root, (token, path) => {
       // Sub-type must be font-size
-      if (getTokenSubtype(token) !== 'font-size') return;
+      if (getTokenSubtype(token) !== 'font-size') {
+        return;
+      }
+
       // Do not attempt to process refs
-      if (isRef(token.$value)) return;
+      if (isRef(token.$value)) {
+        return;
+      }
+
       if (isLintRuleIgnored(token, LINT_RULES.MIN_FONT_SIZE)) {
         return;
       }
 
-      if (isValueObject(token.$value) && !validateFontSize(token.$value)) {
-        const actual = `${token.$value.value}${token.$value.unit}`;
-        ctx.addIssue({
-          actual,
-          code: 'custom',
-          ERROR_CODE: ERROR_CODES.FONT_SIZE_TOO_SMALL,
-          input: actual,
-          message: `Font-size should be ${MIN_FONT_SIZE_PX}px or ${MIN_FONT_SIZE_REM}rem minimum (got: "${actual}")`,
-          minimum: `${MIN_FONT_SIZE_PX}px / ${MIN_FONT_SIZE_REM}rem`,
-          origin: 'number',
-          path: [...path, '$value'],
-        } satisfies MinFontSizeIssue);
+      if (isValueObject(token.$value)) {
+        // Require minimum font-size
+        if (!validateFontSize(token.$value)) {
+          const actual = `${token.$value.value}${token.$value.unit}`;
+          ctx.addIssue({
+            actual,
+            code: 'custom',
+            ERROR_CODE: ERROR_CODES.FONT_SIZE_TOO_SMALL,
+            input: actual,
+            message: `Font-size should be ${MIN_FONT_SIZE_PX}px or ${MIN_FONT_SIZE_REM}rem minimum (got: "${actual}")`,
+            minimum: `${MIN_FONT_SIZE_PX}px / ${MIN_FONT_SIZE_REM}rem`,
+            origin: 'number',
+            path: [...path, '$value'],
+          } satisfies MinFontSizeIssue);
+        }
+
+        // Require font-size to always use `rem` units
+        if (!validateFontSizeUsesRemUnit(token.$value)) {
+          const actual = token.$value.unit;
+          ctx.addIssue({
+            actual,
+            code: 'custom',
+            ERROR_CODE: ERROR_CODES.FONT_SIZE_NO_REM,
+            input: actual,
+            message: `Font-size should use \`rem\` unit (got: "${actual}")`,
+            path: [...path, '$value'],
+          } satisfies FontSizeRemUnitIssue);
+        }
       }
     });
 
