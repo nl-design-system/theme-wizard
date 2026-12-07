@@ -136,7 +136,8 @@ export const MASKS: Record<ProfileName, ProfileMasks> = {
       seedSlot: 'color-default',
     },
     regular: {
-      C: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+      // bg-document stays near-gray so the page background barely picks up the seed's tint.
+      C: [0.01, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
       H: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       L: [
         0.9911, 0.9731, 0.9581, 0.9401, 0.9219, 0.8203, 0.6201, 0.5863, 0.5521, 0.464, 0.4128, 0.3639, 0.4997, 0.2221,

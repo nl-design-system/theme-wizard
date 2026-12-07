@@ -2,7 +2,7 @@ import { consume } from '@lit/context';
 import buttonCss from '@nl-design-system-candidate/button-css/button.css?inline';
 import paragraphCss from '@nl-design-system-candidate/paragraph-css/paragraph.css?inline';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/src/lib/decorators/index.js';
-import { generateScale, TOKENS } from '@nl-design-system-community/color-scale-generator';
+import { TOKENS } from '@nl-design-system-community/color-scale-generator';
 import '@nl-design-system-community/clippy-components/clippy-button';
 import '@nl-design-system-community/clippy-components/clippy-card-radio-group';
 import '@nl-design-system-community/clippy-components/clippy-card-radio-option';
@@ -28,7 +28,7 @@ import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { scrapedTokensContext } from '../../contexts/scraped-tokens';
 import { themeContext } from '../../contexts/theme';
 import { t } from '../../i18n';
-import { getColorScaleParams } from '../../lib/ColorScale';
+import { generateScalesForPath, getColorScaleParams } from '../../lib/ColorScale';
 import { getRelevantTokens, type RelevantTokensResult } from '../../lib/relevant-tokens';
 import Theme from '../../lib/Theme';
 import { sortTokensForPath } from '../../lib/token-sort-strategies';
@@ -167,19 +167,13 @@ export class WizardStepForm extends LitElement {
         return [{ path, value: token.$value }];
       }
 
-      const scaleParams = getColorScaleParams(path);
-      if (!scaleParams) {
+      const scales = generateScalesForPath(path, stringifyColor(token.$value));
+      if (!scales) {
         return [{ path, value: token.$value }];
       }
 
-      const { inverseAnchor, inverseGroupPath, profile, regularAnchor, regularGroupPath } = scaleParams;
-      const seed = stringifyColor(token.$value);
-      const regular = generateScale(seed, { anchor: regularAnchor, contrast: { enforce: true }, profile }).data;
-      const inverse = generateScale(seed, {
-        anchor: inverseAnchor,
-        inverse: true,
-        profile,
-      }).data;
+      const { inverse, params, regular } = scales;
+      const { inverseGroupPath, regularGroupPath } = params;
 
       groupSeeds.push(
         { groupPath: regularGroupPath, seed: token.$value },

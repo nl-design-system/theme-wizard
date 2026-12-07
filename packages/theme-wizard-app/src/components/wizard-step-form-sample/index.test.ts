@@ -1,7 +1,8 @@
 import '.';
-import { type BaseDesignToken, stringifyToken } from '@nl-design-system-community/design-tokens-schema';
+import { type BaseDesignToken, stringifyColor, stringifyToken } from '@nl-design-system-community/design-tokens-schema';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { WizardStepFormSample } from '.';
+import { generateScalesForPath } from '../../lib/ColorScale';
 
 const tag = 'wizard-step-form-sample';
 
@@ -75,10 +76,25 @@ describe(`<${tag}>`, () => {
     expect(alert?.classList.contains(modifierClass)).toBe(true);
   });
 
-  it('falls back to a color swatch sample for unmatched color paths', async () => {
-    const el = await mount(colorToken, 'basis.color.default.bg-subtle');
+  it('falls back to a color swatch sample for color paths outside a color scale', async () => {
+    const el = await mount(colorToken, 'basis.text.color');
     const sample = el.shadowRoot?.querySelector('clippy-token-sample-text');
     expect(sample?.getAttribute('color')).toBe(stringifyToken(colorToken));
+  });
+
+  it('previews the saved color-scale value instead of the raw candidate', async () => {
+    const lightGrey: BaseDesignToken = {
+      $type: 'color',
+      $value: { alpha: 1, colorSpace: 'srgb', components: [0.87, 0.87, 0.87] },
+    };
+    const path = 'basis.color.default.color-document';
+    const el = await mount(lightGrey, path);
+    const { regular } = generateScalesForPath(path, stringifyToken(lightGrey))!;
+    const sample = el.shadowRoot?.querySelector('clippy-token-sample-text');
+    expect(sample?.getAttribute('color')).toBe(stringifyColor(regular['color-document']));
+    expect(sample?.getAttribute('color')).not.toBe(stringifyToken(lightGrey));
+    const wrapper = el.shadowRoot?.querySelector<HTMLElement>('.scale-sample');
+    expect(wrapper?.style.backgroundColor).toBeTruthy();
   });
 
   it('falls back to a font sample for unmatched fontFamily paths', async () => {

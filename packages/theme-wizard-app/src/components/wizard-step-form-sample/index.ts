@@ -2,7 +2,7 @@ import buttonCss from '@nl-design-system-candidate/button-css/button.css?inline'
 import linkCss from '@nl-design-system-candidate/link-css/link.css?inline';
 import paragraphCss from '@nl-design-system-candidate/paragraph-css/paragraph.css?inline';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/src/lib/decorators/index.js';
-import { generateScale, profileForName } from '@nl-design-system-community/color-scale-generator';
+import { generateScale, profileForName, type TokenName } from '@nl-design-system-community/color-scale-generator';
 import '@nl-design-system-community/clippy-components/clippy-button';
 import '@nl-design-system-community/clippy-components/clippy-heading';
 import '@nl-design-system-community/clippy-components/clippy-html-image';
@@ -23,6 +23,7 @@ import { property } from 'lit/decorators.js';
 import { styleMap } from 'lit/directives/style-map.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { t } from '../../i18n';
+import { generateScalesForPath } from '../../lib/ColorScale';
 import styles from './styles';
 
 const tag = 'wizard-step-form-sample';
@@ -121,6 +122,26 @@ export class WizardStepFormSample extends LitElement {
     `;
   }
 
+  /** Previews the slot as saved: generated value on its paired background (`color-hover` on `bg-hover`). */
+  private renderColorScaleSample(stringified: string) {
+    const scales = generateScalesForPath(this.path, stringified);
+    if (!scales) {
+      return undefined;
+    }
+    const slot = this.path.split('.').at(-1) as TokenName;
+    const scale = this.path.startsWith(`${scales.params.inverseGroupPath}.`) ? scales.inverse : scales.regular;
+    const [, state] = slot.split('-');
+    const style = { 'background-color': stringifyColor(scale[`bg-${state}` as TokenName]) };
+
+    return html`
+      <div class="wizard-step-form-sample__scale-sample" style=${styleMap(style)}>
+        <clippy-token-sample-text color=${stringifyColor(scale[`color-${state}` as TokenName])}>
+          ${t('wizard.stepForm.sample.paragraph')}
+        </clippy-token-sample-text>
+      </div>
+    `;
+  }
+
   override render() {
     if (!this.token) {
       return nothing;
@@ -196,6 +217,11 @@ export class WizardStepFormSample extends LitElement {
       const alertConfig = ALERT_PREVIEW_CONFIGS.find((config) => this.path.includes(config.pathSegment));
       if (alertConfig) {
         return this.renderAlertSample(stringified, alertConfig);
+      }
+
+      const scaleSample = this.renderColorScaleSample(stringified);
+      if (scaleSample) {
+        return scaleSample;
       }
     }
 
