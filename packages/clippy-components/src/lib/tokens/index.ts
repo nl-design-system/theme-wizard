@@ -58,28 +58,30 @@ export const getTokenDimensionSpaceConcept = (token: BaseDesignToken): string =>
   return subType?.startsWith('space-') ? subType.split('-')[1] : '';
 };
 
-// Token order: https://github.com/nl-design-system/documentatie/blob/main/docs/handboek/huisstijl-vastleggen/_design-tokens-volgorde.md
-const USER_ACTION_STATES = new Set(['active', 'focus', 'focus-visible', 'hover']);
-// https://nldesignsystem.nl/handboek/developer/state-conventie/
-const COMPONENT_STATES = new Set([
-  'checked',
-  'current',
-  'disabled',
-  'expanded',
-  'indeterminate',
-  'invalid',
-  'pressed',
-  'read-only',
-  'readonly',
-  'required',
-  'selected',
-  'valid',
-  'visited',
-]);
-
 // States and elements are always English
 // Create a collator only once instead of creating a new one on every `String.localeCompare()`
 const collator = new Intl.Collator('en', { numeric: true });
+
+// Token order: https://github.com/nl-design-system/documentatie/blob/main/docs/handboek/huisstijl-vastleggen/_design-tokens-volgorde.md
+const USER_ACTION_STATES = new Set(['active', 'focus', 'focus-visible', 'hover']);
+// https://nldesignsystem.nl/handboek/developer/state-conventie/
+const COMPONENT_STATES = new Set(
+  [
+    'checked',
+    'current',
+    'disabled',
+    'expanded',
+    'indeterminate',
+    'invalid',
+    'pressed',
+    'read-only',
+    'readonly',
+    'required',
+    'selected',
+    'valid',
+    'visited',
+  ].sort(collator.compare),
+);
 
 // Tokens, elements, user action states, component states, then appearances
 const getSortTier = (name: string, item: unknown): number => {
@@ -99,7 +101,7 @@ const SIZE_PATTERN = /^(\d*)(xs|sm|md|lg|xl)$/;
 const BASE_SIZE_RANKS: Record<string, number> = { lg: 1, md: 0, sm: -1, xl: 2, xs: -2 };
 
 // Rank t-shirt sizes from small to large, e.g. `2xs` < `xs` < `sm` < `md` < `lg` < `xl` < `2xl`
-const getSizeRank = (name: string): number | undefined => {
+export const getSizeRank = (name: string): number | undefined => {
   const match = SIZE_PATTERN.exec(name);
   if (!match) {
     return undefined;

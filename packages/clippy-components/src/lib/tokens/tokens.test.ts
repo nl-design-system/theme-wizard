@@ -10,6 +10,7 @@ import Color from 'colorjs.io';
 import { describe, expect, it } from 'vitest';
 import {
   compareTokenEntries,
+  getSizeRank,
   getTokenColor,
   getTokenDimensionSpaceConcept,
   getTokenPath,
@@ -158,6 +159,31 @@ describe('getTokenDimensionSpaceConcept', () => {
   });
 });
 
+describe('getSizeRank', () => {
+  it('ranks base sizes around md', () => {
+    expect(getSizeRank('xs')).toBe(-2);
+    expect(getSizeRank('sm')).toBe(-1);
+    expect(getSizeRank('md')).toBe(0);
+    expect(getSizeRank('lg')).toBe(1);
+    expect(getSizeRank('xl')).toBe(2);
+  });
+
+  it('ranks multiplied xs and xl beyond the base sizes', () => {
+    expect(getSizeRank('3xs')).toBe(-4);
+    expect(getSizeRank('2xs')).toBe(-3);
+    expect(getSizeRank('2xl')).toBe(3);
+    expect(getSizeRank('3xl')).toBe(4);
+  });
+
+  it('returns undefined for names that are not t-shirt sizes', () => {
+    expect(getSizeRank('')).toBeUndefined();
+    expect(getSizeRank('100')).toBeUndefined();
+    expect(getSizeRank('XL')).toBeUndefined();
+    expect(getSizeRank('xxl')).toBeUndefined();
+    expect(getSizeRank('small')).toBeUndefined();
+  });
+});
+
 describe('compareTokenEntries', () => {
   const token = { $type: 'color', $value: '#000000' };
   const states = { 'background-color': token, color: token };
@@ -194,6 +220,25 @@ describe('compareTokenEntries', () => {
       'primary-action',
       'subtle',
     ]);
+  });
+
+  it('sorts component states after user action states and before appearances', () => {
+    const entries: [string, unknown][] = [
+      ['disabled', states],
+      ['hover', states],
+      ['subtle', states],
+      ['color', token],
+    ];
+    const names = entries.toSorted(compareTokenEntries).map(([name]) => name);
+    expect(names).toEqual(['color', 'hover', 'disabled', 'subtle']);
+  });
+
+  it('sorts component states alphabetically', () => {
+    const names = ['visited', 'read-only', 'checked', 'selected', 'disabled']
+      .map((name): [string, unknown] => [name, states])
+      .toSorted(compareTokenEntries)
+      .map(([name]) => name);
+    expect(names).toEqual(['checked', 'disabled', 'read-only', 'selected', 'visited']);
   });
 
   it('sorts t-shirt sizes from small to large', () => {
