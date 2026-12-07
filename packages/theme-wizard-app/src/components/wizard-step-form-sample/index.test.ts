@@ -93,7 +93,7 @@ describe(`<${tag}>`, () => {
     const sample = el.shadowRoot?.querySelector('clippy-token-sample-text');
     expect(sample?.getAttribute('color')).toBe(stringifyColor(regular['color-document']));
     expect(sample?.getAttribute('color')).not.toBe(stringifyToken(lightGrey));
-    const wrapper = el.shadowRoot?.querySelector<HTMLElement>('.scale-sample');
+    const wrapper = el.shadowRoot?.querySelector<HTMLElement>('.wizard-step-form-sample__scale-sample');
     expect(wrapper?.style.backgroundColor).toBeTruthy();
   });
 

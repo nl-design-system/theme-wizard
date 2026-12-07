@@ -75,10 +75,12 @@ describe('generateScale', () => {
     },
   );
 
-  it('picks dark text for a mid-tone seed where white cannot reach WCAG 4.5:1', () => {
-    const { data } = generateScale('#00a0e0', { anchor: 'bg-default', inverse: true, profile: 'accent' });
-    expect(contrastRatio(hexOf(data, 'bg-default'), '#ffffff')).toBeLessThan(4.5);
-    expect(contrastRatio(hexOf(data, 'bg-default'), hexOf(data, 'color-default'))).toBeGreaterThanOrEqual(4.5);
+  it('picks the text side with the higher APCA contrast, even when the other side wins on WCAG', () => {
+    const { data } = generateScale('#61a41d', { anchor: 'bg-default', inverse: true, profile: 'accent' });
+    expect(Math.abs(apcaContrast(hexOf(data, 'bg-default'), '#ffffff'))).toBeGreaterThan(
+      Math.abs(apcaContrast(hexOf(data, 'bg-default'), '#000000')),
+    );
+    expect(data['color-default'].components[0]).toBeGreaterThan(data['bg-default'].components[0]);
   });
 
   it('does not hold the disabled profile to WCAG 4.5:1', () => {

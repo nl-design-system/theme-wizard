@@ -267,9 +267,10 @@ const resolveContrastTargets = (profile: ProfileName, config: ContrastConfig): C
 
 interface TokenLightnessFns {
   apcaAtLightness: (lightness: number) => number;
-  /** Checks the requirement's thresholds, optionally overridden (e.g. `{ lc: 0 }` for WCAG only). */
+  /** Checks the requirement's thresholds, optionally overridden. */
   meetsAtLightness: (lightness: number, overrides?: Partial<Thresholds>) => boolean;
   oklchAtLightness: (lightness: number) => OKLCH;
+  ratioAtLightness: (lightness: number) => number;
 }
 
 /** Hue/chroma-locked color, |APCA Lc| and threshold check at a given lightness, for one requirement's token. */
@@ -294,22 +295,21 @@ const buildTokenLightnessFns = (
   const meetsAtLightness = (lightness: number, overrides?: Partial<Thresholds>): boolean => {
     return meetsThresholds(background, oklchAtLightness(lightness), { ...thresholds, ...overrides });
   };
+  const ratioAtLightness = (lightness: number): number => {
+    return contrastRatioOfOklch(background, oklchAtLightness(lightness));
+  };
 
-  return { apcaAtLightness, meetsAtLightness, oklchAtLightness };
+  return { apcaAtLightness, meetsAtLightness, oklchAtLightness, ratioAtLightness };
 };
 
-/** Direction (black or white) that meets all thresholds, else the WCAG ratio, else the higher |Lc|. */
+/** Direction (black or white) with the higher |Lc|; on a tie, the higher WCAG ratio. */
 const pickShouldLighten = (fns: TokenLightnessFns, gap: number): boolean => {
-  const lightPasses = fns.meetsAtLightness(1 - gap);
-  const darkPasses = fns.meetsAtLightness(gap);
-  if (lightPasses !== darkPasses) {
-    return lightPasses;
+  const lightApca = fns.apcaAtLightness(1 - gap);
+  const darkApca = fns.apcaAtLightness(gap);
+  if (lightApca !== darkApca) {
+    return lightApca > darkApca;
   }
-  const lightMeetsRatio = fns.meetsAtLightness(1 - gap, { lc: 0 });
-  if (lightMeetsRatio !== fns.meetsAtLightness(gap, { lc: 0 })) {
-    return lightMeetsRatio;
-  }
-  return fns.apcaAtLightness(1 - gap) >= fns.apcaAtLightness(gap);
+  return fns.ratioAtLightness(1 - gap) >= fns.ratioAtLightness(gap);
 };
 
 /** One bump direction per family, from the `-default` member, so hover/active don't flip independently. */

@@ -114,7 +114,7 @@ Requirements, per set ([from the NL Design System handbook](https://nldesignsyst
 | `color-subtle` / `color-document`                   | 65        | 4.5:1     | `bg-subtle`      |
 | `border-subtle`, all `bg-*`                         | —         | —         | (no requirement) |
 
-Text must pass both checks: APCA alone lets mid-tone fills such as `#00a0e0` keep white text at ~3:1. Where no lightness passes both, the side that meets WCAG wins and a warning is emitted.
+Text must pass both checks. Black or white is chosen by the higher APCA |Lc| (WCAG breaks a tie); if that side can't pass both, it stops at the lightness guard and a warning is emitted. Mid-tone fills such as `#00a0e0` keep white text at ~2.8:1 this way.
 
 `disabled` uses a looser target — Lc 35 for text, no WCAG minimum, borders unenforced. Note the handbook does not publish exact numbers for disabled (it defers to [WCAG 1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum), which formally exempts inactive components); these are pragmatic defaults and are configurable.
 
