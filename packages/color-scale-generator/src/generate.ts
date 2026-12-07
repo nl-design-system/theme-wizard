@@ -1,7 +1,7 @@
 import { COLOR_SPACES, type ColorValue } from '@nl-design-system-community/design-tokens-schema';
 import type { ProfileName, TokenName, Mask } from './masks.js';
 import type { OKLCH } from './oklch.js';
-import { apcaContrastOfOklch } from './contrast.js';
+import { apcaContrastOfOklch, contrastRatioOfOklch } from './contrast.js';
 import { MASKS, TOKENS } from './masks.js';
 import { parseToOklch, clampChroma } from './oklch.js';
 
@@ -33,6 +33,8 @@ const CONTRAST_REQUIREMENTS: ContrastRequirement[] = [
 export interface ContrastTargets {
   text: number | null;
   border: number | null;
+  /** Minimum WCAG 2.1 ratio for text, checked on top of the APCA target. `null` disables it. */
+  textRatio: number | null;
 }
 
 export interface ContrastConfig {
@@ -44,13 +46,44 @@ export interface ContrastConfig {
    * it stops at the boundary and emits a warning instead. Default 0.02.
    */
   minLightnessGap?: number;
-  /** Per-profile Lc overrides. Defaults: 60 text / 30 border; disabled 30 text / off border. */
+  /** Per-profile overrides. Defaults: Lc 65 + WCAG 4.5:1 text / Lc 35 border; disabled Lc 35 text / off border. */
   targets?: Partial<Record<ProfileName, Partial<ContrastTargets>>>;
 }
 
-const DEFAULT_TARGETS: ContrastTargets = { border: 30, text: 60 };
+const DEFAULT_TARGETS: ContrastTargets = { border: 35, text: 65, textRatio: 4.5 };
 const PROFILE_TARGETS: Partial<Record<ProfileName, ContrastTargets>> = {
-  disabled: { border: null, text: 30 },
+  disabled: { border: null, text: 35, textRatio: null },
+};
+
+/** Headroom so the ratio still passes after rounding to 8-bit sRGB. */
+const WCAG_ROUNDING_MARGIN = 0.1;
+
+/** WCAG AAA ratio for text that switches sides, so it doesn't settle at the AA minimum. */
+const SWITCHED_TEXT_RATIO = 7;
+
+/** Thresholds one requirement must meet: APCA |Lc| and, optionally, a WCAG 2.1 ratio. */
+interface Thresholds {
+  lc: number;
+  wcagRatio: number | null;
+}
+
+const meetsThresholds = (background: OKLCH, foreground: OKLCH, thresholds: Thresholds): boolean => {
+  if (Math.abs(apcaContrastOfOklch(background, foreground)) < thresholds.lc) {
+    return false;
+  }
+  return (
+    thresholds.wcagRatio === null ||
+    contrastRatioOfOklch(background, foreground) >= thresholds.wcagRatio + WCAG_ROUNDING_MARGIN
+  );
+};
+
+/** Thresholds for a requirement kind, or `undefined` when that kind isn't enforced. */
+const resolveThresholds = (kind: ContrastRequirement['kind'], targets: ContrastTargets): Thresholds | undefined => {
+  const lc = kind === 'text' ? targets.text : targets.border;
+  if (lc === null) {
+    return undefined;
+  }
+  return { lc, wcagRatio: kind === 'text' ? targets.textRatio : null };
 };
 
 /** Lower bound for `minLightnessGap`: 0 means no headroom, bumping is allowed to reach pure black/white. */
@@ -135,6 +168,8 @@ interface RampContext {
   data: OklchScale;
   hueReference: number;
   mask: Mask;
+  /** Opposite-polarity mask (regular ↔ inverse): sets the contrast target for tokens that switch sides. */
+  oppositeMask: Mask;
   seedHue: number;
 }
 
@@ -203,6 +238,7 @@ interface BuildRampTokenParams {
 const buildRamp = (seed: string, options: GenerateOptions): RampContext => {
   const { anchor, chroma = 1, inverse = false, profile } = options;
   const mask: Mask = MASKS[profile][inverse ? 'inverse' : 'regular'];
+  const oppositeMask: Mask = MASKS[profile][inverse ? 'regular' : 'inverse'];
   const { C: seedChroma, H: seedHue, L: seedLightness } = parseToOklch(seed);
 
   const isAnchored = anchor !== undefined;
@@ -218,7 +254,7 @@ const buildRamp = (seed: string, options: GenerateOptions): RampContext => {
     data[TOKENS[tokenIndex]] = buildRampToken(mask, tokenIndex, tokenParams);
   }
 
-  return { chromaScale, data, hueReference, mask, seedHue };
+  return { chromaScale, data, hueReference, mask, oppositeMask, seedHue };
 };
 
 const resolveContrastTargets = (profile: ProfileName, config: ContrastConfig): ContrastTargets => {
@@ -231,14 +267,17 @@ const resolveContrastTargets = (profile: ProfileName, config: ContrastConfig): C
 
 interface TokenLightnessFns {
   apcaAtLightness: (lightness: number) => number;
+  meetsAtLightness: (lightness: number) => boolean;
+  meetsRatioAtLightness: (lightness: number) => boolean;
   oklchAtLightness: (lightness: number) => OKLCH;
 }
 
-/** Hue/chroma-locked color and |APCA Lc| at a given lightness, for one requirement's token. */
+/** Hue/chroma-locked color, |APCA Lc| and threshold check at a given lightness, for one requirement's token. */
 const buildTokenLightnessFns = (
   ramp: RampContext,
   requirement: ContrastRequirement,
   tokenIndex: number,
+  thresholds: Thresholds,
 ): TokenLightnessFns => {
   const { data, mask } = ramp;
   const background = data[requirement.bg];
@@ -252,13 +291,33 @@ const buildTokenLightnessFns = (
   const apcaAtLightness = (lightness: number): number => {
     return Math.abs(apcaContrastOfOklch(background, oklchAtLightness(lightness)));
   };
+  const meetsAtLightness = (lightness: number): boolean => {
+    return meetsThresholds(background, oklchAtLightness(lightness), thresholds);
+  };
 
-  return { apcaAtLightness, oklchAtLightness };
+  const meetsRatioAtLightness = (lightness: number): boolean => {
+    return (
+      thresholds.wcagRatio === null ||
+      contrastRatioOfOklch(background, oklchAtLightness(lightness)) >= thresholds.wcagRatio + WCAG_ROUNDING_MARGIN
+    );
+  };
+
+  return { apcaAtLightness, meetsAtLightness, meetsRatioAtLightness, oklchAtLightness };
 };
 
-/** Which direction (black or white) scores higher |Lc| against the background. */
-const pickShouldLighten = (apcaAtLightness: (lightness: number) => number, gap: number): boolean => {
-  return apcaAtLightness(1 - gap) >= apcaAtLightness(gap);
+/** Direction (black or white) that meets all thresholds, else the WCAG ratio, else the higher |Lc|. */
+const pickShouldLighten = (fns: TokenLightnessFns, gap: number): boolean => {
+  const lightPasses = fns.meetsAtLightness(1 - gap);
+  const darkPasses = fns.meetsAtLightness(gap);
+  if (lightPasses !== darkPasses) {
+    return lightPasses;
+  }
+  const lightMeetsRatio = fns.meetsRatioAtLightness(1 - gap);
+  const darkMeetsRatio = fns.meetsRatioAtLightness(gap);
+  if (!lightPasses && lightMeetsRatio !== darkMeetsRatio) {
+    return lightMeetsRatio;
+  }
+  return fns.apcaAtLightness(1 - gap) >= fns.apcaAtLightness(gap);
 };
 
 /** One bump direction per family, from the `-default` member, so hover/active don't flip independently. */
@@ -273,18 +332,16 @@ const resolveFamilyDirections = (
     if (!requirement.family || directions.has(requirement.family) || !requirement.token.endsWith('-default')) {
       continue;
     }
-    const ratio = requirement.kind === 'text' ? targets.text : targets.border;
+    const thresholds = resolveThresholds(requirement.kind, targets);
     const backgroundOklch = data[requirement.bg];
     const foregroundOklch = data[requirement.token];
-    const currentApca = Math.abs(apcaContrastOfOklch(backgroundOklch, foregroundOklch));
 
     let shouldLighten: boolean;
-    if (ratio === null || currentApca >= ratio) {
+    if (!thresholds || meetsThresholds(backgroundOklch, foregroundOklch, thresholds)) {
       shouldLighten = foregroundOklch.L > backgroundOklch.L;
     } else {
       const tokenIndex = TOKENS.indexOf(requirement.token);
-      const { apcaAtLightness } = buildTokenLightnessFns(ramp, requirement, tokenIndex);
-      shouldLighten = pickShouldLighten(apcaAtLightness, gap);
+      shouldLighten = pickShouldLighten(buildTokenLightnessFns(ramp, requirement, tokenIndex, thresholds), gap);
     }
     directions.set(requirement.family, shouldLighten);
   }
@@ -320,8 +377,8 @@ interface EnforceRequirementParams {
   gap: number;
   profileLabel: string;
   ramp: RampContext;
-  ratio: number;
   requirement: ContrastRequirement;
+  thresholds: Thresholds;
   /** Family-decided direction, if any; per-token choice otherwise. */
   shouldLighten?: boolean;
   tokenIndex: number;
@@ -331,55 +388,84 @@ interface EnforceRequirementResult {
   warning?: string;
 }
 
+/** |APCA Lc| a mask's template lightnesses give a requirement's token on its background (achromatic). */
+const designedApca = (mask: Mask, requirement: ContrastRequirement): number => {
+  const background = { C: 0, H: 0, L: mask.L[TOKENS.indexOf(requirement.bg)] };
+  const foreground = { C: 0, H: 0, L: mask.L[TOKENS.indexOf(requirement.token)] };
+  return Math.abs(apcaContrastOfOklch(background, foreground));
+};
+
+/** Names the first failing threshold, e.g. `Lc 63.2 < Lc 65` or `3.28:1 < 4.5:1`. */
+const describeShortfall = (background: OKLCH, foreground: OKLCH, thresholds: Thresholds): string => {
+  const apca = Math.abs(apcaContrastOfOklch(background, foreground));
+  if (apca < thresholds.lc || thresholds.wcagRatio === null) {
+    return `Lc ${apca.toFixed(1)} < Lc ${thresholds.lc}`;
+  }
+  return `${contrastRatioOfOklch(background, foreground).toFixed(2)}:1 < ${thresholds.wcagRatio}:1`;
+};
+
 /**
  * Check one token/background pair against its target |Lc| and, if it fails,
  * nudge the token's lightness away from the background until it passes (or
  * warn if the lightness guard is hit first). Mutates `ramp.data` in place.
  */
 const enforceRequirement = (params: EnforceRequirementParams): EnforceRequirementResult => {
-  const { enforce, gap, profileLabel, ramp, ratio, requirement, tokenIndex } = params;
+  const { enforce, gap, profileLabel, ramp, requirement, thresholds, tokenIndex } = params;
   const { data } = ramp;
 
   const backgroundOklch = data[requirement.bg];
   const foregroundOklch = data[requirement.token];
-  const currentApca = Math.abs(apcaContrastOfOklch(backgroundOklch, foregroundOklch));
 
   // A passing token can still be on the wrong side of its family's direction.
   const onFamilySide =
     params.shouldLighten === undefined ? true : params.shouldLighten === foregroundOklch.L > backgroundOklch.L;
 
-  if (currentApca >= ratio && onFamilySide) {
+  if (meetsThresholds(backgroundOklch, foregroundOklch, thresholds) && onFamilySide) {
     return {};
   }
 
   const requirementLabel = `${profileLabel} · ${requirement.token} vs ${requirement.bg}`;
 
   if (!enforce) {
-    return { warning: `${requirementLabel}: Lc ${currentApca.toFixed(1)} < Lc ${ratio}` };
+    return { warning: `${requirementLabel}: ${describeShortfall(backgroundOklch, foregroundOklch, thresholds)}` };
   }
 
-  const { apcaAtLightness, oklchAtLightness } = buildTokenLightnessFns(ramp, requirement, tokenIndex);
-  const shouldLighten = params.shouldLighten ?? pickShouldLighten(apcaAtLightness, gap);
+  const fns = buildTokenLightnessFns(ramp, requirement, tokenIndex, thresholds);
+  const shouldLighten = params.shouldLighten ?? pickShouldLighten(fns, gap);
   const boundaryLightness = shouldLighten ? 1 - gap : gap;
-  const apcaAtBoundary = apcaAtLightness(boundaryLightness);
 
-  if (apcaAtBoundary < ratio) {
+  if (!fns.meetsAtLightness(boundaryLightness)) {
     // Target unreachable without crossing the guard: stop at the boundary and warn.
-    data[requirement.token] = oklchAtLightness(boundaryLightness);
+    const boundaryOklch = fns.oklchAtLightness(boundaryLightness);
+    data[requirement.token] = boundaryOklch;
     const boundaryName = shouldLighten ? 'white' : 'black';
-    return {
-      warning: `${requirementLabel}: Lc ${apcaAtBoundary.toFixed(1)} < Lc ${ratio} (kept ${gap} off ${boundaryName})`,
-    };
+    const shortfall = describeShortfall(backgroundOklch, boundaryOklch, thresholds);
+    return { warning: `${requirementLabel}: ${shortfall} (kept ${gap} off ${boundaryName})` };
   }
 
-  // Bisection needs a same-side start; off-side falls back to the background's own lightness.
-  const bisectStart = onFamilySide ? foregroundOklch.L : backgroundOklch.L;
-  const bumpedLightness = bisectForLightness(
-    (lightness) => apcaAtLightness(lightness) >= ratio,
-    bisectStart,
-    boundaryLightness,
-  );
-  data[requirement.token] = oklchAtLightness(bumpedLightness); // silent successful bump
+  // Switching sides: aim for the opposite-polarity mask's designed contrast and lightness, not the bare minimum.
+  const switchesSide = shouldLighten ? foregroundOklch.L <= backgroundOklch.L : foregroundOklch.L >= backgroundOklch.L;
+  if (switchesSide) {
+    const designThresholds = {
+      lc: Math.max(thresholds.lc, designedApca(ramp.oppositeMask, requirement)),
+      wcagRatio: thresholds.wcagRatio === null ? null : Math.max(thresholds.wcagRatio, SWITCHED_TEXT_RATIO),
+    };
+    const meetsDesign = (lightness: number) =>
+      meetsThresholds(backgroundOklch, fns.oklchAtLightness(lightness), designThresholds);
+    const designLightness = meetsDesign(boundaryLightness)
+      ? bisectForLightness(meetsDesign, backgroundOklch.L, boundaryLightness)
+      : boundaryLightness;
+    // On near-white/black fills the mask's own lightness sits further out; take whichever is further.
+    const maskLightness = ramp.oppositeMask.L[tokenIndex];
+    const targetLightness = shouldLighten
+      ? Math.max(designLightness, maskLightness)
+      : Math.min(designLightness, maskLightness);
+    data[requirement.token] = fns.oklchAtLightness(targetLightness);
+    return {};
+  }
+
+  const bumpedLightness = bisectForLightness(fns.meetsAtLightness, foregroundOklch.L, boundaryLightness);
+  data[requirement.token] = fns.oklchAtLightness(bumpedLightness); // silent successful bump
 
   return {};
 };
@@ -407,8 +493,8 @@ export const generateScale = (seed: string, options: GenerateOptions): GenerateR
   const familyDirections = resolveFamilyDirections(ramp, gap, targets);
 
   for (const requirement of CONTRAST_REQUIREMENTS) {
-    const ratio = requirement.kind === 'text' ? targets.text : targets.border;
-    if (ratio === null) {
+    const thresholds = resolveThresholds(requirement.kind, targets);
+    if (!thresholds) {
       continue;
     }
 
@@ -419,9 +505,9 @@ export const generateScale = (seed: string, options: GenerateOptions): GenerateR
       gap,
       profileLabel,
       ramp,
-      ratio,
       requirement,
       shouldLighten,
+      thresholds,
       tokenIndex,
     });
     if (warning) {

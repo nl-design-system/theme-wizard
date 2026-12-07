@@ -99,27 +99,29 @@ interface GenerateResult {
 }
 ```
 
-`warnings` is empty when every enforced token meets its target. Entries look like `accent · color-subtle vs bg-subtle: Lc 58.2 < Lc 60 (kept 0.02 off white)` — the token, the background it's checked against, the |Lc| it reached, and why (it hit the lightness guard).
+`warnings` is empty when every enforced token meets its target. Entries look like `accent · color-subtle vs bg-subtle: Lc 63.2 < Lc 65 (kept 0.02 off white)` — the token, the background it's checked against, the |Lc| it reached, and why (it hit the lightness guard).
 
 ## Contrast enforcement
 
-After generating the ramp, the generator checks each foreground/border token against its reference background and, if it falls short, nudges that token's **lightness away from the background** (darker in the regular set, lighter in the inverse set) until it passes — hue fixed, chroma re-clamped to gamut at the new lightness. The metric is APCA `Lc` (compared as magnitude, since APCA's sign just encodes polarity). Default/hover/active variants of the same token share one bump direction, decided from the `-default` member, so a family never ends up mixing black and white.
+After generating the ramp, the generator checks each foreground/border token against its reference background and, if it falls short, nudges that token's **lightness away from the background** (darker in the regular set, lighter in the inverse set) until it passes — hue fixed, chroma re-clamped to gamut at the new lightness. The metric is APCA `Lc` (compared as magnitude, since APCA's sign just encodes polarity). When a token has to switch sides (e.g. inverse text on a white fill), it aims for the contrast and lightness the opposite-polarity mask designs for that pair (whichever lands further from the background), and text there must reach WCAG AAA 7:1 instead of 4.5:1, so it reads like normal text on that background. Default/hover/active variants of the same token share one bump direction, decided from the `-default` member, so a family never ends up mixing black and white.
 
 Requirements, per set ([from the NL Design System handbook](https://nldesignsystem.nl/handboek/huisstijl/basis-tokens/#as-2-toepassing), targets re-expressed in APCA Lc):
 
-| Token                                               | Target Lc | Against          |
-| --------------------------------------------------- | --------- | ---------------- |
-| `border-default` / `border-hover` / `border-active` | 30        | matching `bg-*`  |
-| `color-default` / `color-hover` / `color-active`    | 60        | matching `bg-*`  |
-| `color-subtle` / `color-document`                   | 60        | `bg-subtle`      |
-| `border-subtle`, all `bg-*`                         | —         | (no requirement) |
+| Token                                               | Target Lc | Also WCAG | Against          |
+| --------------------------------------------------- | --------- | --------- | ---------------- |
+| `border-default` / `border-hover` / `border-active` | 35        | —         | matching `bg-*`  |
+| `color-default` / `color-hover` / `color-active`    | 65        | 4.5:1     | matching `bg-*`  |
+| `color-subtle` / `color-document`                   | 65        | 4.5:1     | `bg-subtle`      |
+| `border-subtle`, all `bg-*`                         | —         | —         | (no requirement) |
 
-`disabled` uses a looser target — Lc 30 for text, borders unenforced. Note the handbook does not publish exact numbers for disabled (it defers to [WCAG 1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum), which formally exempts inactive components); these are pragmatic defaults and are configurable.
+Text must pass both checks: APCA alone lets mid-tone fills such as `#00a0e0` keep white text at ~3:1. Where no lightness passes both, the side that meets WCAG wins and a warning is emitted.
+
+`disabled` uses a looser target — Lc 35 for text, no WCAG minimum, borders unenforced. Note the handbook does not publish exact numbers for disabled (it defers to [WCAG 1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum), which formally exempts inactive components); these are pragmatic defaults and are configurable.
 
 <details>
-<summary>Reference: actual Start theme values, WCAG vs APCA (why 30/60)</summary>
+<summary>Reference: actual Start theme values, WCAG vs APCA (why 35/65)</summary>
 
-WCAG and APCA both measured against the real `@nl-design-system-unstable/start-design-tokens` colors, for every requirement pair above, across all 7 profile source groups (regular + inverse). The 30/60 targets sit comfortably under every row here, so the shipped theme still enforces clean with zero warnings; the spread also shows why a single WCAG ratio doesn't work — e.g. `color-default vs bg-default` needs ~Lc 75 regular but ~Lc 88 inverse to hit the same WCAG 4.5:1, a polarity asymmetry WCAG's symmetric ratio hides.
+WCAG and APCA both measured against the real `@nl-design-system-unstable/start-design-tokens` colors, for every requirement pair above, across all 7 profile source groups (regular + inverse). The 35/65 targets sit comfortably under every row here, so the shipped theme still enforces clean with zero warnings; the spread also shows why a single WCAG ratio doesn't work — e.g. `color-default vs bg-default` needs ~Lc 75 regular but ~Lc 88 inverse to hit the same WCAG 4.5:1, a polarity asymmetry WCAG's symmetric ratio hides.
 
 | group             | kind   | token vs bg                  | fg / bg hex       | WCAG  | APCA Lc |
 | ----------------- | ------ | ---------------------------- | ----------------- | ----- | ------- |
@@ -236,7 +238,7 @@ WCAG and APCA both measured against the real `@nl-design-system-unstable/start-d
 | warning-inverse   | text   | color-subtle vs bg-subtle    | #ffb46b / #27190a | 9.75  | -69.3   |
 | warning-inverse   | text   | color-document vs bg-subtle  | #ffffff / #27190a | 17.08 | -106.3  |
 
-30/60 aren't back-solved from this table — they're APCA's own published minimum tiers (non-text-UI / minimum-fluent-body-text). The table just confirms the real theme clears them with headroom.
+35/65 aren't back-solved from this table — they're APCA's published minimum tiers (non-text UI Lc 30 / fluent body text Lc 60) plus 5 Lc headroom for edge cases. The table just confirms the real theme clears them.
 
 </details>
 
@@ -244,7 +246,7 @@ WCAG and APCA both measured against the real `@nl-design-system-unstable/start-d
 interface ContrastConfig {
   enforce?: boolean; // default true; false = report failures in warnings, don't bump
   minLightnessGap?: number; // default 0.02; headroom kept from pure black/white
-  targets?: Partial<Record<ProfileName, { text?: number | null; border?: number | null }>>;
+  targets?: Partial<Record<ProfileName, { text?: number | null; border?: number | null; textRatio?: number | null }>>;
 }
 ```
 
