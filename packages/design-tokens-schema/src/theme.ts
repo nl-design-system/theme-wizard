@@ -429,7 +429,7 @@ export const StrictThemeSchema = z
       }
 
       // Do not attempt to process refs
-      if (isRef(token.$value)) {
+      if (!isValueObject(token.$value)) {
         return;
       }
 
@@ -437,34 +437,32 @@ export const StrictThemeSchema = z
         return;
       }
 
-      if (isValueObject(token.$value)) {
-        // Require minimum font-size
-        if (!validateFontSize(token.$value)) {
-          const actual = `${token.$value.value}${token.$value.unit}`;
-          ctx.addIssue({
-            actual,
-            code: 'custom',
-            ERROR_CODE: ERROR_CODES.FONT_SIZE_TOO_SMALL,
-            input: actual,
-            message: `Font-size should be ${MIN_FONT_SIZE_PX}px or ${MIN_FONT_SIZE_REM}rem minimum (got: "${actual}")`,
-            minimum: `${MIN_FONT_SIZE_PX}px / ${MIN_FONT_SIZE_REM}rem`,
-            origin: 'number',
-            path: [...path, '$value'],
-          } satisfies MinFontSizeIssue);
-        }
+      // Require minimum font-size
+      if (!validateFontSize(token.$value)) {
+        const actual = `${token.$value.value}${token.$value.unit}`;
+        ctx.addIssue({
+          actual,
+          code: 'custom',
+          ERROR_CODE: ERROR_CODES.FONT_SIZE_TOO_SMALL,
+          input: actual,
+          message: `Font-size should be ${MIN_FONT_SIZE_PX}px or ${MIN_FONT_SIZE_REM}rem minimum (got: "${actual}")`,
+          minimum: `${MIN_FONT_SIZE_PX}px / ${MIN_FONT_SIZE_REM}rem`,
+          origin: 'number',
+          path: [...path, '$value'],
+        } satisfies MinFontSizeIssue);
+      }
 
-        // Require font-size to always use `rem` units
-        if (!validateFontSizeUsesRemUnit(token.$value)) {
-          const actual = token.$value.unit;
-          ctx.addIssue({
-            actual,
-            code: 'custom',
-            ERROR_CODE: ERROR_CODES.FONT_SIZE_NO_REM,
-            input: actual,
-            message: `Font-size should use \`rem\` unit (got: "${actual}")`,
-            path: [...path, '$value'],
-          } satisfies FontSizeRemUnitIssue);
-        }
+      // Require font-size to always use `rem` units
+      if (!validateFontSizeUsesRemUnit(token.$value)) {
+        const actual = token.$value.unit;
+        ctx.addIssue({
+          actual,
+          code: 'custom',
+          ERROR_CODE: ERROR_CODES.FONT_SIZE_NO_REM,
+          input: actual,
+          message: `Font-size should use \`rem\` unit (got: "${actual}")`,
+          path: [...path, '$value'],
+        } satisfies FontSizeRemUnitIssue);
       }
     });
 
