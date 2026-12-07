@@ -267,8 +267,8 @@ const resolveContrastTargets = (profile: ProfileName, config: ContrastConfig): C
 
 interface TokenLightnessFns {
   apcaAtLightness: (lightness: number) => number;
-  meetsAtLightness: (lightness: number) => boolean;
-  meetsRatioAtLightness: (lightness: number) => boolean;
+  /** Checks the requirement's thresholds, optionally overridden (e.g. `{ lc: 0 }` for WCAG only). */
+  meetsAtLightness: (lightness: number, overrides?: Partial<Thresholds>) => boolean;
   oklchAtLightness: (lightness: number) => OKLCH;
 }
 
@@ -291,18 +291,11 @@ const buildTokenLightnessFns = (
   const apcaAtLightness = (lightness: number): number => {
     return Math.abs(apcaContrastOfOklch(background, oklchAtLightness(lightness)));
   };
-  const meetsAtLightness = (lightness: number): boolean => {
-    return meetsThresholds(background, oklchAtLightness(lightness), thresholds);
+  const meetsAtLightness = (lightness: number, overrides?: Partial<Thresholds>): boolean => {
+    return meetsThresholds(background, oklchAtLightness(lightness), { ...thresholds, ...overrides });
   };
 
-  const meetsRatioAtLightness = (lightness: number): boolean => {
-    return (
-      thresholds.wcagRatio === null ||
-      contrastRatioOfOklch(background, oklchAtLightness(lightness)) >= thresholds.wcagRatio + WCAG_ROUNDING_MARGIN
-    );
-  };
-
-  return { apcaAtLightness, meetsAtLightness, meetsRatioAtLightness, oklchAtLightness };
+  return { apcaAtLightness, meetsAtLightness, oklchAtLightness };
 };
 
 /** Direction (black or white) that meets all thresholds, else the WCAG ratio, else the higher |Lc|. */
@@ -312,9 +305,8 @@ const pickShouldLighten = (fns: TokenLightnessFns, gap: number): boolean => {
   if (lightPasses !== darkPasses) {
     return lightPasses;
   }
-  const lightMeetsRatio = fns.meetsRatioAtLightness(1 - gap);
-  const darkMeetsRatio = fns.meetsRatioAtLightness(gap);
-  if (!lightPasses && lightMeetsRatio !== darkMeetsRatio) {
+  const lightMeetsRatio = fns.meetsAtLightness(1 - gap, { lc: 0 });
+  if (lightMeetsRatio !== fns.meetsAtLightness(gap, { lc: 0 })) {
     return lightMeetsRatio;
   }
   return fns.apcaAtLightness(1 - gap) >= fns.apcaAtLightness(gap);
@@ -443,29 +435,26 @@ const enforceRequirement = (params: EnforceRequirementParams): EnforceRequiremen
     return { warning: `${requirementLabel}: ${shortfall} (kept ${gap} off ${boundaryName})` };
   }
 
-  // Switching sides: aim for the opposite-polarity mask's designed contrast and lightness, not the bare minimum.
+  // Switching sides: aim for the opposite-polarity mask's designed contrast (and AAA for text), not the bare minimum.
   const switchesSide = shouldLighten ? foregroundOklch.L <= backgroundOklch.L : foregroundOklch.L >= backgroundOklch.L;
+  const overrides = switchesSide
+    ? {
+        lc: Math.max(thresholds.lc, designedApca(ramp.oppositeMask, requirement)),
+        wcagRatio: thresholds.wcagRatio === null ? null : Math.max(thresholds.wcagRatio, SWITCHED_TEXT_RATIO),
+      }
+    : undefined;
+  const meets = (lightness: number) => fns.meetsAtLightness(lightness, overrides);
+  const bisectStart = switchesSide ? backgroundOklch.L : foregroundOklch.L;
+  let lightness = meets(boundaryLightness)
+    ? bisectForLightness(meets, bisectStart, boundaryLightness)
+    : boundaryLightness;
+
   if (switchesSide) {
-    const designThresholds = {
-      lc: Math.max(thresholds.lc, designedApca(ramp.oppositeMask, requirement)),
-      wcagRatio: thresholds.wcagRatio === null ? null : Math.max(thresholds.wcagRatio, SWITCHED_TEXT_RATIO),
-    };
-    const meetsDesign = (lightness: number) =>
-      meetsThresholds(backgroundOklch, fns.oklchAtLightness(lightness), designThresholds);
-    const designLightness = meetsDesign(boundaryLightness)
-      ? bisectForLightness(meetsDesign, backgroundOklch.L, boundaryLightness)
-      : boundaryLightness;
     // On near-white/black fills the mask's own lightness sits further out; take whichever is further.
     const maskLightness = ramp.oppositeMask.L[tokenIndex];
-    const targetLightness = shouldLighten
-      ? Math.max(designLightness, maskLightness)
-      : Math.min(designLightness, maskLightness);
-    data[requirement.token] = fns.oklchAtLightness(targetLightness);
-    return {};
+    lightness = shouldLighten ? Math.max(lightness, maskLightness) : Math.min(lightness, maskLightness);
   }
-
-  const bumpedLightness = bisectForLightness(fns.meetsAtLightness, foregroundOklch.L, boundaryLightness);
-  data[requirement.token] = fns.oklchAtLightness(bumpedLightness); // silent successful bump
+  data[requirement.token] = fns.oklchAtLightness(lightness);
 
   return {};
 };
