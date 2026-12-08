@@ -21,7 +21,7 @@ const namespace = getTokenNamespace(Astro.props.namespace);
           .filter((item) => !item.href.includes('-inverse') && item.metaData.tokenPath)
           .map((item) => (
             <li>
-              <wizard-link-to-token path={`${namespace.id}.${item.metaData.tokenPath.join('.')}`}>
+              <wizard-link-to-token path={namespace.nav.tokenPathFor(item.metaData.tokenPath)}>
                 <a slot="link" href={item.href}>
                   Navigeer naar {item.label}
                 </a>
@@ -41,7 +41,7 @@ const namespace = getTokenNamespace(Astro.props.namespace);
           label={pageData.label}
           paths={pageData.items
             .filter((item) => item.metaData?.tokenPath)
-            .map((item) => `${namespace.id}.${item.metaData.tokenPath.join('.')}`)}
+            .map((item) => namespace.nav.tokenPathFor(item.metaData.tokenPath))}
         />
       </clippy-stack>
     </>

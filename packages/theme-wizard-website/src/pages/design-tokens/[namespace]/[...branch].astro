@@ -19,7 +19,7 @@ const namespace = getTokenNamespace(Astro.props.namespace);
         <clippy-heading level="2">Component</clippy-heading>
       </clippy-stack>
 
-      <PresetMatches label={pageData.label} paths={[`${namespace.id}.${pageData.metaData.tokenPath.join('.')}`]} />
+      <PresetMatches label={pageData.label} paths={[namespace.nav.tokenPathFor(pageData.metaData.tokenPath)]} />
     </clippy-stack>
   ) : null}
 
@@ -33,7 +33,7 @@ const namespace = getTokenNamespace(Astro.props.namespace);
           .filter((item) => item.metaData?.tokenPath)
           .map((item) => (
             <li>
-              <wizard-link-to-token path={`${namespace.id}.${item.metaData.tokenPath.join('.')}`}>
+              <wizard-link-to-token path={namespace.nav.tokenPathFor(item.metaData.tokenPath)}>
                 <a slot="link" href={item.href}>
                   Navigeer naar {item.label}
                 </a>
@@ -48,7 +48,7 @@ const namespace = getTokenNamespace(Astro.props.namespace);
             Alle tokens
           </clippy-heading>
           <wizard-token-group-table
-            path={`${namespace.id}.${pageData.metaData.tokenPath.join('.')}`}
+            path={namespace.nav.tokenPathFor(pageData.metaData.tokenPath)}
           ></wizard-token-group-table>
         </clippy-stack>
       )}
