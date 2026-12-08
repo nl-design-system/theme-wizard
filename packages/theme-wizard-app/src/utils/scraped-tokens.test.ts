@@ -12,11 +12,11 @@ import {
   isSmallFontSize,
 } from './scraped-tokens';
 
-const extensions = (id: string): TokenExtensions => ({
+const extensions = (id: string, usageCount = 1): TokenExtensions => ({
   'nl.nldesignsystem.theme-wizard.css-authored-as': id,
   'nl.nldesignsystem.theme-wizard.css-properties': [],
   'nl.nldesignsystem.theme-wizard.token-id': id,
-  'nl.nldesignsystem.theme-wizard.usage-count': 1,
+  'nl.nldesignsystem.theme-wizard.usage-count': usageCount,
 });
 
 const color = (alpha?: number): ScrapedColorToken => ({
@@ -31,8 +31,8 @@ const dimension = (value: number, unit: 'px' | 'rem'): ScrapedDimensionToken => 
   $value: { unit, value },
 });
 
-const fontFamily = (id: string, value: string[]): ScrapedFontFamilyToken => ({
-  $extensions: extensions(id),
+const fontFamily = (id: string, value: string[], usageCount = 1): ScrapedFontFamilyToken => ({
+  $extensions: extensions(id, usageCount),
   $type: 'fontFamily',
   $value: value,
 });
@@ -90,21 +90,42 @@ describe('deduplicateFontFamilies', () => {
   it('keeps the longest stack when first names match', () => {
     const short = fontFamily('short', ['Arial', 'sans-serif']);
     const long = fontFamily('long', ['Arial', 'Helvetica', 'sans-serif']);
-    expect(deduplicateFontFamilies([short, long])).toEqual([long]);
-    expect(deduplicateFontFamilies([long, short])).toEqual([long]);
+    const merged = fontFamily('long', ['Arial', 'Helvetica', 'sans-serif'], 2);
+    expect(deduplicateFontFamilies([short, long])).toEqual([merged]);
+    expect(deduplicateFontFamilies([long, short])).toEqual([merged]);
   });
 
   it('keeps the first token when stacks have equal length', () => {
     const first = fontFamily('first', ['Arial', 'sans-serif']);
     const second = fontFamily('second', ['Arial', 'serif']);
-    expect(deduplicateFontFamilies([first, second])).toEqual([first]);
+    expect(deduplicateFontFamilies([first, second])).toEqual([fontFamily('first', ['Arial', 'sans-serif'], 2)]);
+  });
+
+  it('sums the usage count of merged tokens', () => {
+    const tokens = [
+      fontFamily('a', ['Arial'], 3),
+      fontFamily('b', ['Arial', 'sans-serif'], 5),
+      fontFamily('c', ['Arial', 'serif'], 2),
+    ];
+    expect(deduplicateFontFamilies(tokens)).toEqual([fontFamily('b', ['Arial', 'sans-serif'], 10)]);
+  });
+
+  it('does not mutate the input tokens', () => {
+    const short = fontFamily('short', ['Arial']);
+    const long = fontFamily('long', ['Arial', 'sans-serif']);
+    deduplicateFontFamilies([short, long]);
+    expect(short).toEqual(fontFamily('short', ['Arial']));
+    expect(long).toEqual(fontFamily('long', ['Arial', 'sans-serif']));
   });
 
   it('keeps the position of the first occurrence when replacing', () => {
     const short = fontFamily('short', ['Arial']);
     const other = fontFamily('other', ['Georgia']);
     const long = fontFamily('long', ['Arial', 'sans-serif']);
-    expect(deduplicateFontFamilies([short, other, long])).toEqual([long, other]);
+    expect(deduplicateFontFamilies([short, other, long])).toEqual([
+      fontFamily('long', ['Arial', 'sans-serif'], 2),
+      other,
+    ]);
   });
 
   it('leaves non-font-family tokens untouched', () => {
@@ -126,6 +147,13 @@ describe('isIrrelevantFontFamily', () => {
   it('returns true for Font Awesome', () => {
     expect(isIrrelevantFontFamily(fontFamily('fa', ['Font Awesome 6 Free']))).toBe(true);
     expect(isIrrelevantFontFamily(fontFamily('fa', ['FontAwesome']))).toBe(true);
+  });
+
+  it('returns true for icon fonts', () => {
+    expect(isIrrelevantFontFamily(fontFamily('icons', ['icons']))).toBe(true);
+    expect(isIrrelevantFontFamily(fontFamily('hl-icons', ['hl-icons']))).toBe(true);
+    expect(isIrrelevantFontFamily(fontFamily('material', ['Material Icons']))).toBe(true);
+    expect(isIrrelevantFontFamily(fontFamily('icomoon', ['IconFont']))).toBe(true);
   });
 
   it('returns false for regular font-families', () => {

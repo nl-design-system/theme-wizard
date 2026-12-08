@@ -1,5 +1,6 @@
-import type { ScrapedDesignToken } from '@nl-design-system-community/css-scraper';
-import { dimensionToPx, MIN_FONT_SIZE_PX } from '@nl-design-system-community/design-tokens-schema';
+import { EXTENSION_USAGE_COUNT, type ScrapedDesignToken } from '@nl-design-system-community/css-scraper';
+import { dimensionToPx, getExtension, MIN_FONT_SIZE_PX } from '@nl-design-system-community/design-tokens-schema';
+import { dset } from 'dset';
 
 export const isSemiTransparentColor = (token: ScrapedDesignToken): boolean =>
   token.$type === 'color' && token.$value.alpha !== undefined && token.$value.alpha < 1;
@@ -19,13 +20,20 @@ export const deduplicateFontFamilies = (tokens: ScrapedDesignToken[]): ScrapedDe
       (existing) => existing.$type === 'fontFamily' && existing.$value[0] === token.$value[0],
     );
     const existing = result[index];
-    if (index === -1) {
+    if (index === -1 || existing.$type !== 'fontFamily') {
       result.push(token);
-    } else if (existing.$type === 'fontFamily' && token.$value.length > existing.$value.length) {
-      result[index] = token;
+      return result;
     }
+    const merged = structuredClone(token.$value.length > existing.$value.length ? token : existing);
+    const usageCount =
+      (getExtension(existing, EXTENSION_USAGE_COUNT) ?? 0) + (getExtension(token, EXTENSION_USAGE_COUNT) ?? 0);
+    dset(merged, ['$extensions', EXTENSION_USAGE_COUNT], usageCount);
+    result[index] = merged;
     return result;
   }, []);
+
+// Icon fonts are never useful as a theme font-family
+const IGNORED_FONT_FAMILY_SUBSTRINGS = ['font awesome', 'fontawesome', 'icon'];
 
 export const isIrrelevantFontFamily = (token: ScrapedDesignToken): boolean => {
   if (token.$type !== 'fontFamily') {
@@ -36,6 +44,5 @@ export const isIrrelevantFontFamily = (token: ScrapedDesignToken): boolean => {
   if (first === 'a') {
     return true;
   }
-  // Avoid suggesting Font Awesome
-  return Boolean(first?.includes('font awesome') || first?.includes('fontawesome'));
+  return IGNORED_FONT_FAMILY_SUBSTRINGS.some((substring) => first?.includes(substring));
 };
