@@ -5,9 +5,10 @@ import { dset } from 'dset';
 export const isSemiTransparentColor = (token: ScrapedDesignToken): boolean =>
   token.$type === 'color' && token.$value.alpha !== undefined && token.$value.alpha < 1;
 
-// Font-sizes below 75% of the minimum font-size are obviously too small
+// Font-sizes below MIN_FONT_SIZE_REQUIREMENT of the minimum font-size are obviously too small
+const MIN_FONT_SIZE_REQUIREMENT = 0.875;
 export const isSmallFontSize = (token: ScrapedDesignToken): boolean =>
-  token.$type === 'dimension' && dimensionToPx(token.$value).value < MIN_FONT_SIZE_PX * 0.875;
+  token.$type === 'dimension' && dimensionToPx(token.$value).value < MIN_FONT_SIZE_PX * MIN_FONT_SIZE_REQUIREMENT;
 
 // Keeps the token with the longest stack when font-family tokens start with the same name
 export const deduplicateFontFamilies = (tokens: ScrapedDesignToken[]): ScrapedDesignToken[] =>
