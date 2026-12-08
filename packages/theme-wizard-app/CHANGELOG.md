@@ -1,5 +1,24 @@
 # @nl-design-system-community/theme-wizard-app
 
+## 2.5.0
+
+### Minor Changes
+
+- cb8dc1f: Styled `wizard-validation-drawer`
+
+### Patch Changes
+
+- Updated dependencies [666423f]
+- Updated dependencies [060e0aa]
+- Updated dependencies [e2f7933]
+- Updated dependencies [20010fe]
+- Updated dependencies [799ba59]
+- Updated dependencies [6a0a2af]
+  - @nl-design-system-community/design-tokens-schema@2.9.0
+  - @nl-design-system-community/clippy-components@3.12.0
+  - @nl-design-system-community/color-scale-generator@1.0.9
+  - @nl-design-system-community/css-scraper@1.2.10
+
 ## 2.4.2
 
 ### Patch Changes
