@@ -13,6 +13,11 @@ export const relativeLuminanceOfOklch = ({ C, H, L }: OKLCH): number => {
 /** WCAG contrast ratio between two hex colors (1..21). Order-independent. */
 export const contrastRatio = (a: string, b: string): number => contrastWCAG21(a, b);
 
+/** WCAG 2.1 contrast ratio between two OKLCH colors (1..21). Order-independent. */
+export const contrastRatioOfOklch = (a: OKLCH, b: OKLCH): number => {
+  return contrastWCAG21({ coords: [a.L, a.C, a.H], space: 'oklch' }, { coords: [b.L, b.C, b.H], space: 'oklch' });
+};
+
 /** APCA Lc (signed, ~-108..106) of an OKLCH foreground on an OKLCH background. Order matters, unlike WCAG. */
 export const apcaContrastOfOklch = (background: OKLCH, foreground: OKLCH): number => {
   return contrastAPCA(

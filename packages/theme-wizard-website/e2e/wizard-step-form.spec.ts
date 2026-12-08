@@ -89,7 +89,10 @@ test.describe('basis color', () => {
     expect(changedPaths.every((path) => generatedGroupPaths.has(path))).toBe(true);
     // Inverse `color-*` tokens sit at max lightness (chroma always clamps to 0), so they can
     // coincidentally land back on the same white — only the regular side is asserted in full.
-    const expectedRegularPaths = COLOR_SCALE_SLOTS.map((slot) => `basis.color.default.${slot}`).sort(localeCompare);
+    // Regular `bg-document` is kept near-gray by design, so it can round back to the same hex too.
+    const expectedRegularPaths = COLOR_SCALE_SLOTS.filter((slot) => slot !== 'bg-document')
+      .map((slot) => `basis.color.default.${slot}`)
+      .sort(localeCompare);
     expect(changedPaths).toEqual(expect.arrayContaining(expectedRegularPaths));
   });
 

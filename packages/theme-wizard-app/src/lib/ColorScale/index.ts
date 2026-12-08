@@ -1,6 +1,8 @@
 import {
+  generateScale,
   profileForName,
   TOKENS,
+  type ColorScale,
   type TokenName,
   type ProfileName,
 } from '@nl-design-system-community/color-scale-generator';
@@ -50,4 +52,24 @@ export const getColorScaleParams = (path: string): ColorScaleParams | undefined 
     regularAnchor,
     regularGroupPath: [...prefix, groupBase].join('.'),
   };
+};
+
+/** Regular + inverse scales a color-scale slot path saves for `seed`, or `undefined` for other paths. */
+export const generateScalesForPath = (
+  path: string,
+  seed: string,
+): { params: ColorScaleParams; regular: ColorScale; inverse: ColorScale } | undefined => {
+  const params = getColorScaleParams(path);
+  if (!params) {
+    return undefined;
+  }
+  const { inverseAnchor, profile, regularAnchor } = params;
+  const regular = generateScale(seed, { anchor: regularAnchor, contrast: { enforce: true }, profile }).data;
+  const inverse = generateScale(seed, {
+    anchor: inverseAnchor,
+    contrast: { enforce: true },
+    inverse: true,
+    profile,
+  }).data;
+  return { inverse, params, regular };
 };

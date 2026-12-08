@@ -20,4 +20,9 @@ export default css`
       border-width: var(--basis-border-width-sm);
     }
   }
+
+  .wizard-step-form-sample__scale-sample {
+    padding-block: var(--basis-space-block-md);
+    padding-inline: var(--basis-space-inline-md);
+  }
 `;

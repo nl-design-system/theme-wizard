@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ColorScale } from './generate.js';
 import type { ProfileName, TokenName } from './masks.js';
-import { apcaContrast } from './contrast.js';
+import { apcaContrast, contrastRatio } from './contrast.js';
 import { generateScale } from './generate.js';
 import { TOKENS } from './masks.js';
 import { oklchToHex } from './oklch.js';
@@ -16,19 +16,19 @@ const hexOf = (scale: ColorScale, token: TokenName): string => {
 
 // Mirrors the README's documented contrast requirements table (APCA Lc targets).
 const REQUIREMENTS: { token: TokenName; bg: TokenName; ratio: number }[] = [
-  { bg: 'bg-default', ratio: 30, token: 'border-default' },
-  { bg: 'bg-hover', ratio: 30, token: 'border-hover' },
-  { bg: 'bg-active', ratio: 30, token: 'border-active' },
-  { bg: 'bg-default', ratio: 60, token: 'color-default' },
-  { bg: 'bg-hover', ratio: 60, token: 'color-hover' },
-  { bg: 'bg-active', ratio: 60, token: 'color-active' },
-  { bg: 'bg-subtle', ratio: 60, token: 'color-subtle' },
-  { bg: 'bg-subtle', ratio: 60, token: 'color-document' },
+  { bg: 'bg-default', ratio: 35, token: 'border-default' },
+  { bg: 'bg-hover', ratio: 35, token: 'border-hover' },
+  { bg: 'bg-active', ratio: 35, token: 'border-active' },
+  { bg: 'bg-default', ratio: 65, token: 'color-default' },
+  { bg: 'bg-hover', ratio: 65, token: 'color-hover' },
+  { bg: 'bg-active', ratio: 65, token: 'color-active' },
+  { bg: 'bg-subtle', ratio: 65, token: 'color-subtle' },
+  { bg: 'bg-subtle', ratio: 65, token: 'color-document' },
 ];
 // disabled uses a looser text target and disables border enforcement entirely.
 const DISABLED_REQUIREMENTS = REQUIREMENTS.filter((r) => r.token.startsWith('color-')).map((r) => ({
   ...r,
-  ratio: 30,
+  ratio: 35,
 }));
 
 describe('generateScale', () => {
@@ -48,6 +48,45 @@ describe('generateScale', () => {
     for (const { bg, ratio, token } of reqs) {
       expect(Math.abs(apcaContrast(hexOf(data, bg), hexOf(data, token)))).toBeGreaterThanOrEqual(ratio - 0.1);
     }
+  });
+
+  it.each(['#ffffff', '#f5f5f5', '#ffe600', '#a0d8ef'])(
+    'inverse text meets WCAG 4.5:1 on light seed %s anchored at bg-default',
+    (seed) => {
+      const { data, warnings } = generateScale(seed, { anchor: 'bg-default', inverse: true, profile: 'accent' });
+      expect(warnings.filter((warning) => warning.includes(':1 <'))).toEqual([]);
+      for (const { bg, token } of REQUIREMENTS.filter((requirement) => requirement.token.startsWith('color-'))) {
+        expect(contrastRatio(hexOf(data, bg), hexOf(data, token))).toBeGreaterThanOrEqual(4.5);
+      }
+    },
+  );
+
+  it.each([
+    ['#ffffff', 7],
+    ['#f2f7fb', 7],
+    ['#dddddd', 7.5],
+  ])(
+    'gives inverse text on light fill %s regular-text contrast (>= %s:1) when it switches to dark',
+    (seed, minimum) => {
+      const { data } = generateScale(seed as string, { anchor: 'bg-default', inverse: true, profile: 'accent' });
+      expect(contrastRatio(hexOf(data, 'bg-default'), hexOf(data, 'color-default'))).toBeGreaterThanOrEqual(
+        minimum as number,
+      );
+    },
+  );
+
+  it('picks the text side with the higher APCA contrast, even when the other side wins on WCAG', () => {
+    const { data } = generateScale('#61a41d', { anchor: 'bg-default', inverse: true, profile: 'accent' });
+    expect(Math.abs(apcaContrast(hexOf(data, 'bg-default'), '#ffffff'))).toBeGreaterThan(
+      Math.abs(apcaContrast(hexOf(data, 'bg-default'), '#000000')),
+    );
+    expect(data['color-default'].components[0]).toBeGreaterThan(data['bg-default'].components[0]);
+  });
+
+  it('does not hold the disabled profile to WCAG 4.5:1', () => {
+    const { data, warnings } = generateScale('#ffffff', { inverse: true, profile: 'disabled' });
+    expect(warnings).toEqual([]);
+    expect(contrastRatio(hexOf(data, 'bg-default'), hexOf(data, 'color-default'))).toBeLessThan(4.5);
   });
 
   it('generates a valid scale for both regular and inverse', () => {
