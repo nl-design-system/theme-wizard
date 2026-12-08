@@ -14,6 +14,7 @@ import {
   type TokenGroup,
 } from '@nl-design-system-community/design-tokens-schema';
 import { safeCustomElement } from '@src/lib/decorators';
+import { compareTokenEntries } from '@src/lib/tokens';
 import ClipboardCopyIcon from '@tabler/icons/outline/clipboard-copy.svg?raw';
 import dlv from 'dlv';
 import { LitElement, type TemplateResult, html, nothing, unsafeCSS } from 'lit';
@@ -103,10 +104,9 @@ export class ClippyTokenGroupTable extends LitElement {
     `;
   }
 
-  // TODO: Sort sub-groups and properties as per https://github.com/nl-design-system/documentatie/blob/main/docs/handboek/huisstijl-vastleggen/_design-tokens-volgorde.md
   // Tables can't nest tbody, so every (nested) group becomes a sibling tbody: own tokens first, then sub-groups
   readonly #renderTokenGroup = (path: string[], group: TokenGroup, isRoot = false): TemplateResult => {
-    const entries = Object.entries(group);
+    const entries = Object.entries(group).toSorted(compareTokenEntries);
     const tokens = entries.filter((entry): entry is [string, BaseDesignToken] => isTokenLike(entry[1]));
     const groups = entries.filter(
       (entry): entry is [string, TokenGroup] => !isTokenLike(entry[1]) && isTokenGroup(entry[1]),

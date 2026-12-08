@@ -1,5 +1,6 @@
 import {
   BaseDesignToken,
+  COLOR_KEYS,
   EXTENSION_REFERENCE_COUNT,
   EXTENSION_REFERENCED_AT,
   EXTENSION_TOKEN_PATH,
@@ -8,6 +9,8 @@ import {
 import Color from 'colorjs.io';
 import { describe, expect, it } from 'vitest';
 import {
+  compareTokenEntries,
+  getSizeRank,
   getTokenColor,
   getTokenDimensionSpaceConcept,
   getTokenPath,
@@ -153,5 +156,113 @@ describe('getTokenDimensionSpaceConcept', () => {
       },
     });
     expect(result).toBe('');
+  });
+});
+
+describe('getSizeRank', () => {
+  it('ranks base sizes around md', () => {
+    expect(getSizeRank('xs')).toBe(-2);
+    expect(getSizeRank('sm')).toBe(-1);
+    expect(getSizeRank('md')).toBe(0);
+    expect(getSizeRank('lg')).toBe(1);
+    expect(getSizeRank('xl')).toBe(2);
+  });
+
+  it('ranks multiplied xs and xl beyond the base sizes', () => {
+    expect(getSizeRank('3xs')).toBe(-4);
+    expect(getSizeRank('2xs')).toBe(-3);
+    expect(getSizeRank('2xl')).toBe(3);
+    expect(getSizeRank('3xl')).toBe(4);
+  });
+
+  it('returns undefined for names that are not t-shirt sizes', () => {
+    expect(getSizeRank('')).toBeUndefined();
+    expect(getSizeRank('100')).toBeUndefined();
+    expect(getSizeRank('XL')).toBeUndefined();
+    expect(getSizeRank('xxl')).toBeUndefined();
+    expect(getSizeRank('small')).toBeUndefined();
+  });
+});
+
+describe('compareTokenEntries', () => {
+  const token = { $type: 'color', $value: '#000000' };
+  const states = { 'background-color': token, color: token };
+
+  // Shuffled on purpose
+  /* eslint-disable perfectionist/sort-objects */
+  const button = {
+    subtle: { hover: states, color: token },
+    hover: states,
+    disabled: states,
+    color: token,
+    'primary-action': { hover: states, color: token },
+    icon: { size: token },
+    'focus-visible': states,
+    focus: states,
+    active: states,
+    'background-color': token,
+  };
+  /* eslint-enable perfectionist/sort-objects */
+
+  it('sorts tokens, elements, user action states, component states, then appearances', () => {
+    const names = Object.entries(button)
+      .toSorted(compareTokenEntries)
+      .map(([name]) => name);
+    expect(names).toEqual([
+      'background-color',
+      'color',
+      'active',
+      'focus',
+      'focus-visible',
+      'hover',
+      'disabled',
+      'icon',
+      'primary-action',
+      'subtle',
+    ]);
+  });
+
+  it('sorts component states after user action states and before appearances', () => {
+    const entries: [string, unknown][] = [
+      ['disabled', states],
+      ['hover', states],
+      ['subtle', states],
+      ['color', token],
+    ];
+    const names = entries.toSorted(compareTokenEntries).map(([name]) => name);
+    expect(names).toEqual(['color', 'hover', 'disabled', 'subtle']);
+  });
+
+  it('sorts component states alphabetically', () => {
+    const names = ['visited', 'read-only', 'checked', 'selected', 'disabled']
+      .map((name): [string, unknown] => [name, states])
+      .toSorted(compareTokenEntries)
+      .map(([name]) => name);
+    expect(names).toEqual(['checked', 'disabled', 'read-only', 'selected', 'visited']);
+  });
+
+  it('sorts t-shirt sizes from small to large', () => {
+    const token = { $type: 'dimension', $value: '1px' };
+    const names = ['xl', 'sm', '2xs', 'md', '3xl', 'lg', 'xs']
+      .map((name): [string, unknown] => [name, token])
+      .toSorted(compareTokenEntries)
+      .map(([name]) => name);
+    expect(names).toEqual(['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '3xl']);
+  });
+
+  it('sorts numeric names numerically', () => {
+    const names = ['900', '50', '500', '100']
+      .map((name): [string, unknown] => [name, token])
+      .toSorted(compareTokenEntries)
+      .map(([name]) => name);
+    expect(names).toEqual(['50', '100', '500', '900']);
+  });
+
+  it('sorts color scale steps in schema order', () => {
+    const names = COLOR_KEYS.toReversed()
+      .map((name): [string, unknown] => [name, token])
+      .toSorted(compareTokenEntries)
+      .map(([name]) => name);
+    expect(names).toEqual([...COLOR_KEYS]);
   });
 });
