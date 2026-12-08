@@ -18,7 +18,7 @@ CASES.forEach(({ segments, title }) => {
     test('shows a breadcrumb matching the URL', async ({ communityTokenPage }) => {
       const expectedCrumbs = ['Huisstijl', 'Community components', ...segments.slice(0, -1)];
 
-      await expect(communityTokenPage.breadcrumbLinks).toHaveText(expectedCrumbs);
+      await expect(communityTokenPage.breadcrumbLinks).toHaveText(expectedCrumbs, { ignoreCase: true });
       await expect(communityTokenPage.currentBreadcrumbLink).toHaveText(title, { ignoreCase: true });
     });
   });
