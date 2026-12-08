@@ -4,6 +4,7 @@ import { type ColorValue, stringifyColor } from './tokens/color-token';
 import { MINIMUM_LINE_HEIGHT } from './validations';
 
 export const ERROR_CODES = {
+  FONT_SIZE_NO_REM: 'font_size_no_rem',
   FONT_SIZE_TOO_SMALL: 'font_size_too_small',
   INSUFFICIENT_CONTRAST: 'insufficient_contrast',
   INVALID_REF: 'invalid_ref',
@@ -74,6 +75,14 @@ export type MinFontSizeIssue = z.core.$ZodSuperRefineIssue & {
   actual: string;
   path: TokenPath;
   minimum: string;
+};
+
+export type FontSizeRemUnitIssue = z.core.$ZodSuperRefineIssue & {
+  ERROR_CODE: typeof ERROR_CODES.FONT_SIZE_NO_REM;
+  code: 'custom';
+  message: string;
+  actual: string;
+  path: TokenPath;
 };
 
 export type InvalidTokenSubtypeIssue = z.core.$ZodSuperRefineIssue & {

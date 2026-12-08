@@ -838,7 +838,7 @@ describe('color scale position extension', () => {
 describe('validate minimum font-size', () => {
   it('passes refs', () => {
     const config = { basis: getBasis(), brand: brandConfig };
-    dset(config, 'basis.text.font-size.md', { $type: 'dimension', $value: { unit: 'px', value: 18 } });
+    dset(config, 'basis.text.font-size.md', { $type: 'dimension', $value: { unit: 'rem', value: 1.25 } });
     dset(config, 'nl.button.font-size', { $type: 'dimension', $value: '{basis.text.font-size.md}' });
     const result = StrictThemeSchema.safeParse(config);
     expect(result.success).toEqual(true);
@@ -855,13 +855,6 @@ describe('validate minimum font-size', () => {
               $value: {
                 unit: 'rem',
                 value: 2,
-              },
-            },
-            md: {
-              $type: 'dimension',
-              $value: {
-                unit: 'px',
-                value: 18,
               },
             },
           },
@@ -882,10 +875,6 @@ describe('validate minimum font-size', () => {
               $type: 'dimension',
               $value: '2rem',
             },
-            md: {
-              $type: 'dimension',
-              $value: '18px',
-            },
           },
         },
       },
@@ -905,21 +894,11 @@ describe('validate minimum font-size', () => {
         origin: 'number',
         path: ['basis', 'text', 'font-size', 'sm', '$value'],
       },
-      {
-        actual: '10px',
-        code: 'custom',
-        ERROR_CODE: ERROR_CODES.FONT_SIZE_TOO_SMALL,
-        message: 'Font-size should be 14px or 0.875rem minimum (got: "10px")',
-        minimum: '14px / 0.875rem',
-        origin: 'number',
-        path: ['basis', 'text', 'font-size', 'md', '$value'],
-      },
     ];
 
     it('flags modern syntax', () => {
       const config = { basis: getBasis(), brand: brandConfig };
       dset(config, 'basis.text.font-size.sm', { $type: 'dimension', $value: { unit: 'rem', value: 0.8 } });
-      dset(config, 'basis.text.font-size.md', { $type: 'dimension', $value: { unit: 'px', value: 10 } });
       const result = StrictThemeSchema.safeParse(config);
       expect(result.success).toEqual(false);
       expect(result.error?.issues).toEqual(expectedErrors);
@@ -928,7 +907,6 @@ describe('validate minimum font-size', () => {
     it('flags legacy syntax ($type=dimension, $value=string)', () => {
       const config = { basis: getBasis(), brand: brandConfig };
       dset(config, 'basis.text.font-size.sm', { $type: 'dimension', $value: '0.8rem' });
-      dset(config, 'basis.text.font-size.md', { $type: 'dimension', $value: '10px' });
       const result = StrictThemeSchema.safeParse(config);
       expect(result.success).toEqual(false);
       expect(result.error?.issues).toEqual(expectedErrors);
@@ -937,7 +915,6 @@ describe('validate minimum font-size', () => {
     it('flags legacy syntax ($type=fontSize, $value=string)', () => {
       const config = { basis: getBasis(), brand: brandConfig };
       dset(config, 'basis.text.font-size.sm', { $type: 'fontSize', $value: '0.8rem' });
-      dset(config, 'basis.text.font-size.md', { $type: 'fontSize', $value: '10px' });
       const result = StrictThemeSchema.safeParse(config);
       expect(result.success).toEqual(false);
       expect(result.error?.issues).toEqual(expectedErrors);
@@ -946,7 +923,6 @@ describe('validate minimum font-size', () => {
     it('allows legacy syntax ($type=fontSize, $value=string)', () => {
       const config = { basis: getBasis(), brand: brandConfig };
       dset(config, 'basis.text.font-size.sm', { $type: 'fontSize', $value: '1rem' });
-      dset(config, 'basis.text.font-size.md', { $type: 'fontSize', $value: '16px' });
       const result = StrictThemeSchema.safeParse(config);
       expect(result.success).toEqual(true);
     });
@@ -1280,9 +1256,9 @@ describe('line-height validations', () => {
       ERROR_CODE: ERROR_CODES.LINE_HEIGHT_TOO_SMALL,
     };
 
-    it('valid; font-size: px; line-height: px;', () => {
+    it('valid; font-size: rem; line-height: px;', () => {
       const config = {};
-      dset(config, 'nl.button.default.font-size', createDimension(16, 'px'));
+      dset(config, 'nl.button.default.font-size', createDimension(1, 'rem'));
       dset(config, 'nl.button.default.line-height', createDimension(24, 'px'));
       const result = StrictThemeSchema.safeParse(config);
       expect(result.success).toBe(false);
@@ -1290,9 +1266,9 @@ describe('line-height validations', () => {
       expect(result.error?.issues[0]).toMatchObject(unexpectedUnitError);
     });
 
-    it('invalid; font-size: px; line-height: px;', () => {
+    it('invalid; font-size: rem; line-height: px;', () => {
       const config = {};
-      dset(config, 'nl.paragraph.lead.font-size', createDimension(16, 'px'));
+      dset(config, 'nl.paragraph.lead.font-size', createDimension(1, 'rem'));
       dset(config, 'nl.paragraph.lead.line-height', createDimension(16, 'px'));
       const result = StrictThemeSchema.safeParse(config);
       expect(result.success).toBe(false);
@@ -1301,17 +1277,17 @@ describe('line-height validations', () => {
       expect(result.error?.issues[1]).toMatchObject(lineHeightTooSmallError);
     });
 
-    it('valid; font-size: px; line-height: number;', () => {
+    it('valid; font-size: rem; line-height: number;', () => {
       const config = {};
-      dset(config, 'nl.paragraph.font-size', createDimension(16, 'px'));
+      dset(config, 'nl.paragraph.font-size', createDimension(1, 'rem'));
       dset(config, 'nl.paragraph.line-height', createToken('number', 1.5));
       const result = StrictThemeSchema.safeParse(config);
       expect(result.success).toBe(true);
     });
 
-    it('invalid; font-size: px; line-height: number;', () => {
+    it('invalid; font-size: rem; line-height: number;', () => {
       const config = {};
-      dset(config, 'nl.data-badge.font-size', createDimension(16, 'px'));
+      dset(config, 'nl.data-badge.font-size', createDimension(1, 'rem'));
       dset(config, 'nl.data-badge.line-height', createToken('number', 1));
       const result = StrictThemeSchema.safeParse(config);
       expect(result.success).toBe(false);
@@ -1319,9 +1295,9 @@ describe('line-height validations', () => {
       expect(result.error?.issues[0]).toMatchObject(lineHeightTooSmallError);
     });
 
-    it('valid; font-size: px; line-height: not set;', () => {
+    it('valid; font-size: rem; line-height: not set;', () => {
       const config = {};
-      dset(config, 'nl.button.default.font-size', createDimension(16, 'px'));
+      dset(config, 'nl.button.default.font-size', createDimension(1, 'rem'));
       const result = StrictThemeSchema.safeParse(config);
       expect(result.success).toBe(true);
     });
@@ -1383,7 +1359,7 @@ describe('lint-ignore extension', () => {
   };
 
   const smallFontSize = (extensions?: Record<string, unknown>) =>
-    createToken('dimension', { unit: 'px', value: 12 }, extensions);
+    createToken('dimension', { unit: 'rem', value: 0.75 }, extensions);
 
   it('does not report a token when the extension is `true`', () => {
     const config = {
@@ -1557,7 +1533,7 @@ describe('lint-ignore extension', () => {
 
   it('only suppresses the ignored rule when a token has multiple issues', () => {
     const config = {};
-    dset(config, 'nl.paragraph.lead.font-size', createDimension(16, 'px'));
+    dset(config, 'nl.paragraph.lead.font-size', createDimension(1, 'rem'));
     dset(
       config,
       'nl.paragraph.lead.line-height',
@@ -1639,7 +1615,7 @@ describe('preprocessThemeStrict adds path-based sub-type extensions', () => {
 
   it('sets a sub-type on a dimension token that was upgraded from a legacy fontSize $type', () => {
     const config = { basis: getBasis(), brand: brandConfig };
-    dset(config, 'nl.card.font-size', createToken('fontSize', '16px'));
+    dset(config, 'nl.card.font-size', createToken('fontSize', '1rem'));
 
     const result = StrictThemeSchema.safeParse(config);
 
