@@ -65,19 +65,17 @@ export class WizardColorSystemPreview extends LitElement {
   }
 
   override render() {
-    return html`<wizard-table-scroller>
-      <clippy-token-table-color
-        .collection=${this.#visibleTokenCollection}
-        example-label="${t('styleGuide.sample')}"
-        value-label="${t('styleGuide.value')}"
-        reference-to-label="${t('styleGuide.referenceTo')}"
-        reference-title-label="${t('styleGuide.detailsDialog.tokenReferenceList.title')}"
-        reference-empty-label="${t('styleGuide.detailsDialog.tokenReferenceList.empty')}"
-        copy-to-clipboard-label="${t('styleGuide.detailsDialog.copyToClipboard')}"
-        background-label="${t('styleGuide.colorSystem.background')}"
-        border-label="${t('styleGuide.colorSystem.border')}"
-        foreground-label="${t('styleGuide.colorSystem.foreground')}"
-      ></clippy-token-table-color>
-    </wizard-table-scroller>`;
+    return html`<clippy-token-table-color
+      .collection=${this.#visibleTokenCollection}
+      example-label="${t('styleGuide.sample')}"
+      value-label="${t('styleGuide.value')}"
+      reference-to-label="${t('styleGuide.referenceTo')}"
+      reference-title-label="${t('styleGuide.detailsDialog.tokenReferenceList.title')}"
+      reference-empty-label="${t('styleGuide.detailsDialog.tokenReferenceList.empty')}"
+      copy-to-clipboard-label="${t('styleGuide.detailsDialog.copyToClipboard')}"
+      background-label="${t('styleGuide.colorSystem.background')}"
+      border-label="${t('styleGuide.colorSystem.border')}"
+      foreground-label="${t('styleGuide.colorSystem.foreground')}"
+    ></clippy-token-table-color>`;
   }
 }
