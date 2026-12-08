@@ -11,7 +11,7 @@ import {
   EXTENSION_TOKEN_ID,
   EXTENSION_USAGE_COUNT,
 } from '@nl-design-system-community/css-scraper';
-import { getExtension, EXTENSION_TOKEN_STAGED } from '@nl-design-system-community/design-tokens-schema';
+import { getExtension, EXTENSION_TOKEN_STAGED, dimensionToPx } from '@nl-design-system-community/design-tokens-schema';
 import { color_group as colorGroupName, convert as convertColor } from '@projectwallace/color-sorter';
 import tableCss from '@utrecht/table-css/dist/index.css?inline';
 import Color from 'colorjs.io';
@@ -21,7 +21,6 @@ import type { StagedDesignToken } from '../../utils';
 import { scrapedTokensContext } from '../../contexts/scraped-tokens';
 import { t } from '../../i18n';
 import { STAGE_SCRAPED_TOKEN_EVENT, type StageScrapedTokenDetail } from '../../utils/events';
-import { dimensionToPx } from '../../utils/token-utils';
 import '../wizard-table-scroller';
 import styles from './styles';
 

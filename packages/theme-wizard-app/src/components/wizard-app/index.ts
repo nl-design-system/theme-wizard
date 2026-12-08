@@ -5,6 +5,8 @@ import {
   EXTENSION_COLORSCALE_SEED,
   EXTENSION_TOKEN_STAGED,
   getExtension,
+  dimensionToPx,
+  MIN_FONT_SIZE_PX,
 } from '@nl-design-system-community/design-tokens-schema';
 import { defineCustomElements } from '@utrecht/web-component-library-stencil/loader/index.js';
 import { dequal } from 'dequal';
@@ -163,13 +165,21 @@ export class WizardApp extends LitElement {
     const { result } = (event as CustomEvent<{ result: ScrapedDesignToken[] }>).detail;
 
     this.scrapedTokens = result
+      // Skip colors with transparency
       .filter((token) => {
-        // Skip colors with transparency
         if (token.$type === 'color' && token.$value.alpha !== undefined && token.$value.alpha < 1) {
           return false;
         }
         return true;
       })
+      // Skip font-sizes that are abviously too small (below 75% of minimum font-size)
+      .filter((token) => {
+        if (token.$type === 'dimension' && dimensionToPx(token.$value).value < MIN_FONT_SIZE_PX * 0.75) {
+          return false;
+        }
+        return true;
+      })
+      // Add $extension to mark token as scraped
       .map((token) => ({
         ...token,
         $extensions: {
