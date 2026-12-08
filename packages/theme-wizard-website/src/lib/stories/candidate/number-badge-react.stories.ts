@@ -8,6 +8,7 @@ const meta = {
   component: NumberBadge,
   parameters: {
     css: [css],
+    presets: 'nl.number-badge',
     tokens,
   },
   title: 'Number Badge',
