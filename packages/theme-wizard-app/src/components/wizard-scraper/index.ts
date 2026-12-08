@@ -113,74 +113,72 @@ export class WizardScraper extends LitElement {
       : nothing;
 
     return html`
-      ${
-        isIdle || isError
-          ? html`
-              <clippy-stack size="xl">
-                <clippy-story-preview size="lg">
-                  <clippy-stack size="3xl">
-                    <p class="nl-paragraph nl-paragraph--lead">${t('scraper.intro')}</p>
-                    <form @submit=${this.#handleSubmit}>
-                      <clippy-stack size="3xl">
-                        <div
-                          class="utrecht-form-field utrecht-form-field--text ${classMap({
-                            'utrecht-form-field--invalid': isError,
-                          })}"
-                        >
-                          <div class="utrecht-form-field__label">
-                            <label for="scraper-url" class="utrecht-form-label">${t('scraper.input.label')}</label>
-                          </div>
-                          <div class="utrecht-form-field__description">${t('scraper.input.description')}</div>
-                          ${errorMessage}
-                          <div class="utrecht-form-field__input">
-                            <input
-                              aria-errormessage=${ariaErrorMessage}
-                              aria-invalid=${ariaInvalid}
-                              class="utrecht-textbox utrecht-textbox--html-input"
-                              id="scraper-url"
-                              inputmode="url"
-                              name="url"
-                              type="text"
-                              value=${submittedUrl ?? ''}
-                            />
-                          </div>
+      <clippy-story-preview size="lg">
+        ${
+          isIdle || isError
+            ? html`
+                <clippy-stack size="3xl">
+                  <p class="nl-paragraph nl-paragraph--lead">${t('scraper.intro')}</p>
+                  <form @submit=${this.#handleSubmit}>
+                    <clippy-stack size="3xl">
+                      <div
+                        class="utrecht-form-field utrecht-form-field--text ${classMap({
+                          'utrecht-form-field--invalid': isError,
+                        })}"
+                      >
+                        <div class="utrecht-form-field__label">
+                          <label for="scraper-url" class="utrecht-form-label">${t('scraper.input.label')}</label>
                         </div>
+                        <div class="utrecht-form-field__description">${t('scraper.input.description')}</div>
+                        ${errorMessage}
+                        <div class="utrecht-form-field__input">
+                          <input
+                            aria-errormessage=${ariaErrorMessage}
+                            aria-invalid=${ariaInvalid}
+                            class="utrecht-textbox utrecht-textbox--html-input"
+                            id="scraper-url"
+                            inputmode="url"
+                            name="url"
+                            type="text"
+                            value=${submittedUrl ?? ''}
+                          />
+                        </div>
+                      </div>
 
-                        <button class="nl-button nl-button--primary" type="submit">${t('scraper.submit')}</button>
+                      <button class="nl-button nl-button--primary" type="submit">${t('scraper.submit')}</button>
 
-                        <a class="nl-link wizard-forward-link" href="/wizard">
-                          ${t('scraper.proceedWithoutScrape')} ${unsafeSVG(ArrowRight)}
-                        </a>
-                      </clippy-stack>
-                    </form>
-                  </clippy-stack>
-                </clippy-story-preview>
-              </clippy-stack>
-            `
-          : nothing
-      }
-      ${
-        isLoading
-          ? html`
-              <div class="wizard-scraper__loaders">
-                <wizard-scraper-loader
-                  aria-hidden=${loader1AriaHidden}
-                  class=${classMap({ 'wizard-scraper__loader--active': this.#timerState === 'loader1' })}
-                  emoji="🧙"
-                  heading=${t('scraper.loaders.loader1.heading')}
-                  text=${t('scraper.loaders.loader1.text', { url: submittedUrl })}
-                ></wizard-scraper-loader>
-                <wizard-scraper-loader
-                  aria-hidden=${loader2AriaHidden}
-                  class=${classMap({ 'wizard-scraper__loader--active': this.#timerState === 'loader2' })}
-                  emoji="🎨"
-                  heading=${t('scraper.loaders.loader2.heading')}
-                  text=${t('scraper.loaders.loader2.text', { url: submittedUrl })}
-                ></wizard-scraper-loader>
-              </div>
-            `
-          : nothing
-      }
+                      <a class="nl-link wizard-forward-link" href="/wizard">
+                        ${t('scraper.proceedWithoutScrape')} ${unsafeSVG(ArrowRight)}
+                      </a>
+                    </clippy-stack>
+                  </form>
+                </clippy-stack>
+              `
+            : nothing
+        }
+        ${
+          isLoading
+            ? html`
+                <div class="wizard-scraper__loaders">
+                  <wizard-scraper-loader
+                    aria-hidden=${loader1AriaHidden}
+                    class=${classMap({ 'wizard-scraper__loader--active': this.#timerState === 'loader1' })}
+                    emoji="🧙"
+                    heading=${t('scraper.loaders.loader1.heading')}
+                    text=${t('scraper.loaders.loader1.text', { url: submittedUrl })}
+                  ></wizard-scraper-loader>
+                  <wizard-scraper-loader
+                    aria-hidden=${loader2AriaHidden}
+                    class=${classMap({ 'wizard-scraper__loader--active': this.#timerState === 'loader2' })}
+                    emoji="🎨"
+                    heading=${t('scraper.loaders.loader2.heading')}
+                    text=${t('scraper.loaders.loader2.text', { url: submittedUrl })}
+                  ></wizard-scraper-loader>
+                </div>
+              `
+            : nothing
+        }
+      </clippy-story-preview>
     `;
   }
 }
