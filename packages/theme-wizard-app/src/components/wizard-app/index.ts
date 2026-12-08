@@ -179,6 +179,37 @@ export class WizardApp extends LitElement {
         }
         return true;
       })
+      // Deduplicate font-family tokens that start with the same name, keeping the token with the longest stack
+      .reduce<ScrapedDesignToken[]>((tokens, token) => {
+        if (token.$type !== 'fontFamily') {
+          tokens.push(token);
+          return tokens;
+        }
+        const index = tokens.findIndex(
+          (existing) => existing.$type === 'fontFamily' && existing.$value[0] === token.$value[0],
+        );
+        const existing = tokens[index];
+        if (index === -1) {
+          tokens.push(token);
+        } else if (existing.$type === 'fontFamily' && token.$value.length > existing.$value.length) {
+          tokens[index] = token;
+        }
+        return tokens;
+      }, [])
+      .filter((token) => {
+        if (token.$type === 'fontFamily') {
+          const first = token.$value.at(0)?.toLowerCase();
+          // Don't try to suggest a comon artefact of `font: 0/0 a;`
+          if (first === 'a') {
+            return false;
+          }
+          // Avoid suggesting Font Awesome
+          if (first?.includes('font awesome') || first?.includes('fontawesome')) {
+            return false;
+          }
+        }
+        return true;
+      })
       // Add $extension to mark token as scraped
       .map((token) => ({
         ...token,
