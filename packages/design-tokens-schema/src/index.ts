@@ -23,4 +23,5 @@ export * from './token-subtype';
 export * from './token-tree';
 export * from './token-usage';
 export * from './upgrade-legacy-tokens';
+export * from './validations';
 export * from './walker';

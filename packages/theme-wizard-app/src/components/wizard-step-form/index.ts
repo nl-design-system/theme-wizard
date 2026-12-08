@@ -244,9 +244,12 @@ export class WizardStepForm extends LitElement {
 
   private renderRadioCardOption(token: BaseDesignToken, index: number, tokenType: BaseDesignToken['$type']) {
     const stringified = stringifyToken(token);
+    // Only show the first family name for a fontFamily
+    const displayValue = token.$type === 'fontFamily' && Array.isArray(token.$value) ? token.$value[0] : stringified;
+
     return html`
       <clippy-card-radio-option value=${String(index)}>
-        ${this.renderIconStart(tokenType, stringified)} ${stringified}
+        ${this.renderIconStart(tokenType, stringified)} ${displayValue}
         ${
           tokenType === 'color'
             ? html`<wizard-color-description color=${stringified} slot="description"></wizard-color-description>`

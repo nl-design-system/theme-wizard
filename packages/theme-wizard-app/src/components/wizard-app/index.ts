@@ -28,6 +28,12 @@ import {
   type StepsCompletedEvent,
   type SubmitSaveTokenFormEvent,
 } from '../../utils/events';
+import {
+  deduplicateFontFamilies,
+  isIrrelevantFontFamily,
+  isSemiTransparentColor,
+  isSmallFontSize,
+} from '../../utils/scraped-tokens';
 import { WizardScraper } from '../wizard-scraper';
 import componentStyles from './styles';
 
@@ -162,14 +168,11 @@ export class WizardApp extends LitElement {
     if (!(event.target instanceof WizardScraper)) return;
     const { result } = (event as CustomEvent<{ result: ScrapedDesignToken[] }>).detail;
 
-    this.scrapedTokens = result
-      .filter((token) => {
-        // Skip colors with transparency
-        if (token.$type === 'color' && token.$value.alpha !== undefined && token.$value.alpha < 1) {
-          return false;
-        }
-        return true;
-      })
+    const relevantTokens = result.filter(
+      (token) => !isSemiTransparentColor(token) && !isSmallFontSize(token) && !isIrrelevantFontFamily(token),
+    );
+    this.scrapedTokens = deduplicateFontFamilies(relevantTokens)
+      // Add $extension to mark token as scraped
       .map((token) => ({
         ...token,
         $extensions: {

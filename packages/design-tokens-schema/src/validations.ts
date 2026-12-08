@@ -13,6 +13,16 @@ export const remToPx = (rem: number): number => {
   return rem * PX_PER_REM;
 };
 
+/** Convert a `rem` based dimension to `px` */
+export const dimensionToPx = (value: ModernDimensionValue): ModernDimensionValue & { unit: 'px' } => {
+  const pxValue = value.unit === 'rem' ? remToPx(value.value) : value.value;
+  return {
+    ...value,
+    unit: 'px',
+    value: pxValue,
+  };
+};
+
 /**
  * @returns True if valid, false if invalid
  */
