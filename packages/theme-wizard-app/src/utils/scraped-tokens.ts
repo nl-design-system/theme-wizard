@@ -7,7 +7,7 @@ export const isSemiTransparentColor = (token: ScrapedDesignToken): boolean =>
 
 // Font-sizes below 75% of the minimum font-size are obviously too small
 export const isSmallFontSize = (token: ScrapedDesignToken): boolean =>
-  token.$type === 'dimension' && dimensionToPx(token.$value).value < MIN_FONT_SIZE_PX * 0.75;
+  token.$type === 'dimension' && dimensionToPx(token.$value).value < MIN_FONT_SIZE_PX * 0.875;
 
 // Keeps the token with the longest stack when font-family tokens start with the same name
 export const deduplicateFontFamilies = (tokens: ScrapedDesignToken[]): ScrapedDesignToken[] =>
