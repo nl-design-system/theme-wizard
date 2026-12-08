@@ -5,8 +5,6 @@ import {
   EXTENSION_COLORSCALE_SEED,
   EXTENSION_TOKEN_STAGED,
   getExtension,
-  dimensionToPx,
-  MIN_FONT_SIZE_PX,
 } from '@nl-design-system-community/design-tokens-schema';
 import { defineCustomElements } from '@utrecht/web-component-library-stencil/loader/index.js';
 import { dequal } from 'dequal';
@@ -30,6 +28,12 @@ import {
   type StepsCompletedEvent,
   type SubmitSaveTokenFormEvent,
 } from '../../utils/events';
+import {
+  deduplicateFontFamilies,
+  isIrrelevantFontFamily,
+  isSemiTransparentColor,
+  isSmallFontSize,
+} from '../../utils/scraped-tokens';
 import { WizardScraper } from '../wizard-scraper';
 import componentStyles from './styles';
 
@@ -164,52 +168,10 @@ export class WizardApp extends LitElement {
     if (!(event.target instanceof WizardScraper)) return;
     const { result } = (event as CustomEvent<{ result: ScrapedDesignToken[] }>).detail;
 
-    this.scrapedTokens = result
-      // Skip colors with transparency
-      .filter((token) => {
-        if (token.$type === 'color' && token.$value.alpha !== undefined && token.$value.alpha < 1) {
-          return false;
-        }
-        return true;
-      })
-      // Skip font-sizes that are abviously too small (below 75% of minimum font-size)
-      .filter((token) => {
-        if (token.$type === 'dimension' && dimensionToPx(token.$value).value < MIN_FONT_SIZE_PX * 0.75) {
-          return false;
-        }
-        return true;
-      })
-      // Deduplicate font-family tokens that start with the same name, keeping the token with the longest stack
-      .reduce<ScrapedDesignToken[]>((tokens, token) => {
-        if (token.$type !== 'fontFamily') {
-          tokens.push(token);
-          return tokens;
-        }
-        const index = tokens.findIndex(
-          (existing) => existing.$type === 'fontFamily' && existing.$value[0] === token.$value[0],
-        );
-        const existing = tokens[index];
-        if (index === -1) {
-          tokens.push(token);
-        } else if (existing.$type === 'fontFamily' && token.$value.length > existing.$value.length) {
-          tokens[index] = token;
-        }
-        return tokens;
-      }, [])
-      .filter((token) => {
-        if (token.$type === 'fontFamily') {
-          const first = token.$value.at(0)?.toLowerCase();
-          // Don't try to suggest a comon artefact of `font: 0/0 a;`
-          if (first === 'a') {
-            return false;
-          }
-          // Avoid suggesting Font Awesome
-          if (first?.includes('font awesome') || first?.includes('fontawesome')) {
-            return false;
-          }
-        }
-        return true;
-      })
+    const relevantTokens = result.filter(
+      (token) => !isSemiTransparentColor(token) && !isSmallFontSize(token) && !isIrrelevantFontFamily(token),
+    );
+    this.scrapedTokens = deduplicateFontFamilies(relevantTokens)
       // Add $extension to mark token as scraped
       .map((token) => ({
         ...token,
