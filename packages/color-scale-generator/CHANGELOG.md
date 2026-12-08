@@ -1,5 +1,15 @@
 # @nl-design-system-community/color-scale-generator
 
+## 1.0.9
+
+### Patch Changes
+
+- 20010fe: ensure enough text color contrast for light and medium colors
+- Updated dependencies [666423f]
+- Updated dependencies [e2f7933]
+- Updated dependencies [6a0a2af]
+  - @nl-design-system-community/design-tokens-schema@2.9.0
+
 ## 1.0.8
 
 ### Patch Changes

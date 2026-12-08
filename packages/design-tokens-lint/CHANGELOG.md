@@ -1,5 +1,18 @@
 # @nl-design-system-community/design-tokens-lint
 
+## 1.2.0
+
+### Minor Changes
+
+- 6a0a2af: require all fontSize tokens to use `rem` units
+
+### Patch Changes
+
+- Updated dependencies [666423f]
+- Updated dependencies [e2f7933]
+- Updated dependencies [6a0a2af]
+  - @nl-design-system-community/design-tokens-schema@2.9.0
+
 ## 1.1.5
 
 ### Patch Changes

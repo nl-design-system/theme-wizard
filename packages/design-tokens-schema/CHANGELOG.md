@@ -1,5 +1,16 @@
 # @nl-design-system-community/design-tokens-schema
 
+## 2.9.0
+
+### Minor Changes
+
+- 666423f: expose validation functions and constants like `MIN_FONT_SIZE` and `validateFontSize`
+- 6a0a2af: require all fontSize tokens to use `rem` units
+
+### Patch Changes
+
+- e2f7933: sort FOREGROUND_COLOR_KEYS color-subtle correctly before color-default
+
 ## 2.8.1
 
 ### Patch Changes

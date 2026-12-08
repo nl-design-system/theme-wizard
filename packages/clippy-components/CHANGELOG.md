@@ -1,5 +1,20 @@
 # @nl-design-system-community/clippy-components
 
+## 3.12.0
+
+### Minor Changes
+
+- 060e0aa: add default sorting to `<clippy-token-group-table>` per NLDS conventions
+- 799ba59: Add `clippy-card-issue` component
+  `clippy-heading` supports a `heading` part as styling hook
+
+### Patch Changes
+
+- Updated dependencies [666423f]
+- Updated dependencies [e2f7933]
+- Updated dependencies [6a0a2af]
+  - @nl-design-system-community/design-tokens-schema@2.9.0
+
 ## 3.11.2
 
 ### Patch Changes
