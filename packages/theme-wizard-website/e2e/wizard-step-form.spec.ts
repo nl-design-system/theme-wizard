@@ -19,9 +19,7 @@ test.describe('basis text font family (theme values)', () => {
     // This legend text is only shown when using theme fallback values
     await expect(wizardStepFormPage.legend).toHaveText('Voorgestelde waardes');
     await expect(wizardStepFormPage.options).toHaveCount(2);
-    await expect(
-      wizardStepFormPage.page.getByRole('radio', { name: '"IBM Plex Sans",sans-serif', exact: true }),
-    ).toBeChecked();
+    await expect(wizardStepFormPage.page.getByRole('radio', { name: 'IBM Plex Sans', exact: true })).toBeChecked();
   });
 
   test('can select an option, save it, and keep the selection after reload', async ({ wizardStepFormPage }) => {
