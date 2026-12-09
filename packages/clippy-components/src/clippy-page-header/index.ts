@@ -74,8 +74,8 @@ export class ClippyPageHeader extends LitElement {
     this.drawerElement.addEventListener('close', this.#onDrawerClose);
   }
 
-  override updated() {
-    this.#linkDrawerToggle();
+  override async updated() {
+    await this.#linkDrawerToggle();
   }
 
   // aria-controls is an IDREF and cannot cross shadow boundaries, so link the toggle's
