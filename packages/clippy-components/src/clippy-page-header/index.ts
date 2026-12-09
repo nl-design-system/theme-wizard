@@ -86,7 +86,7 @@ export class ClippyPageHeader extends LitElement {
   async #linkDrawerToggle() {
     if (!('ariaControlsElements' in Element.prototype)) return;
     if (!this.drawerToggleElement) return;
-    await Promise.all([this.drawerToggleElement.updateComplete]);
+    await this.drawerToggleElement.updateComplete;
     const button = this.drawerToggleElement.buttonElement;
 
     if (button) {
