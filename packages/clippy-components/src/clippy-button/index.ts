@@ -1,8 +1,9 @@
 import { safeCustomElement } from '@lib/decorators';
 import buttonCss from '@nl-design-system-candidate/button-css/button.css?inline';
 import { html, unsafeCSS, nothing } from 'lit';
-import { property } from 'lit/decorators.js';
+import { property, query } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import { FormElement } from './../lib/FormElement';
 import buttonStyles from './styles';
 
@@ -82,6 +83,9 @@ export class ClippyButton<T = unknown> extends FormElement<T> {
   })
   type: ButtonType = 'button';
 
+  @query('button')
+  readonly buttonElement!: HTMLButtonElement;
+
   static override readonly styles = [unsafeCSS(buttonCss), buttonStyles];
 
   override render() {
@@ -91,7 +95,7 @@ export class ClippyButton<T = unknown> extends FormElement<T> {
         aria-pressed=${this.toggle ? this.pressed : nothing}
         aria-disabled=${this.disabled || nothing}
         aria-expanded=${this.expanded || nothing}
-        aria-controls=${this.controls || nothing}
+        aria-controls=${ifDefined(this.controls)}
         class=${classMap({
           [`clippy-button--${this.size}`]: this.size !== defaultSize,
           [`nl-button--${this.hint}`]: !!this.hint,
