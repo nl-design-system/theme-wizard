@@ -1,7 +1,7 @@
 import { safeCustomElement } from '@lib/decorators';
 import buttonCss from '@nl-design-system-candidate/button-css/button.css?inline';
 import { html, unsafeCSS, nothing } from 'lit';
-import { property } from 'lit/decorators.js';
+import { property, query } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { FormElement } from './../lib/FormElement';
 import buttonStyles from './styles';
@@ -81,6 +81,9 @@ export class ClippyButton<T = unknown> extends FormElement<T> {
     type: String,
   })
   type: ButtonType = 'button';
+
+  @query('button')
+  readonly buttonElement!: HTMLButtonElement;
 
   static override readonly styles = [unsafeCSS(buttonCss), buttonStyles];
 

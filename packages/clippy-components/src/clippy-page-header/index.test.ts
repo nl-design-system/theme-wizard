@@ -275,4 +275,51 @@ describe(`<${tag}>`, () => {
       expect(assignedElements?.[0].textContent).toBe('Drawer nav content');
     });
   });
+
+  describe('Toggle-to-drawer aria link', () => {
+    const supportsAriaControlsElements = 'ariaControlsElements' in Element.prototype;
+
+    async function renderWithDrawerNavigation() {
+      component.innerHTML = '<span slot="navigation-drawer">Drawer content</span>';
+      await component.updateComplete;
+      await component.drawerElement?.updateComplete;
+      await component.drawerToggleElement?.updateComplete;
+      // let the async #linkDrawerToggle continuation run
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+
+    it.skipIf(!supportsAriaControlsElements)(
+      'links the toggle inner button to the drawer host via ariaControlsElements',
+      async () => {
+        await renderWithDrawerNavigation();
+
+        const button = component.drawerToggleElement?.buttonElement;
+        expect(button).toBeTruthy();
+        expect(button?.ariaControlsElements?.[0]).toBe(component.drawerElement);
+
+        // the link must survive re-renders of the button (e.g. aria-expanded toggling)
+        component.drawerToggleElement?.click();
+        await component.updateComplete;
+        await component.drawerToggleElement?.updateComplete;
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(button?.ariaControlsElements?.[0]).toBe(component.drawerElement);
+      },
+    );
+
+    it('reflects drawer open state as aria-expanded on the toggle inner button', async () => {
+      await renderWithDrawerNavigation();
+
+      const button = component.drawerToggleElement?.buttonElement;
+      const drawer = component.shadowRoot?.querySelector('clippy-drawer');
+      expect(button?.getAttribute('aria-expanded')).toBeNull();
+
+      component.drawerToggleElement?.click();
+      await component.updateComplete;
+      expect(button?.getAttribute('aria-expanded')).toBe('true');
+
+      drawer?.dispatchEvent(new Event('close', { bubbles: true, composed: true }));
+      await component.updateComplete;
+      expect(button?.getAttribute('aria-expanded')).toBeNull();
+    });
+  });
 });
