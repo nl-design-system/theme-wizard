@@ -9,7 +9,7 @@ test('page allows to go back to the wizard overview', async ({ baseURL, page, wi
   const link = page.getByRole('link', { name: 'Naar overzicht' });
   await expect(link).toBeVisible();
   await link.click();
-  expect(page.url()).toBe(new URL('/wizard/', baseURL).toString());
+  expect(page.url()).toBe(new URL('/wizard', baseURL).toString());
 });
 
 test.describe('basis text font family (theme values)', () => {

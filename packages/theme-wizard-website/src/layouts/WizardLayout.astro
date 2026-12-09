@@ -11,7 +11,7 @@ interface Props {
   };
 }
 
-const { title = 'Wizard - Theme Wizard', backLink = { label: 'Naar overzicht', href: './' } } = Astro.props;
+const { title = 'Wizard - Theme Wizard', backLink = { label: 'Naar overzicht', href: '/wizard' } } = Astro.props;
 ---
 
 <script>
@@ -27,6 +27,8 @@ const { title = 'Wizard - Theme Wizard', backLink = { label: 'Naar overzicht', h
   backLink={backLink}
   mainPath="/wizard"
 >
+  <slot name="header" slot="header" />
+
   <clippy-story-preview size="lg">
     <clippy-stack size="4xl">
       <slot />
