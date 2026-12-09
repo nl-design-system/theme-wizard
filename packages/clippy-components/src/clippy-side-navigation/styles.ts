@@ -9,6 +9,10 @@ export default css`
     --denhaag-side-navigation-mobile-display: block;
   }
 
+  .denhaag-side-navigation {
+    contain: content;
+  }
+
   /* ============================================
    Den Haag overrides
    Same as the new NLDS website: https://github.com/nl-design-system/documentatie/blob/5f1e57f4d601fd3926ada8f968d137366e263825/packages/website/src/styles/missing-tokens.css#L160
