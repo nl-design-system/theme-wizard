@@ -1,3 +1,4 @@
+import type { ClippyButton } from '@src/clippy-button';
 import type { ClippyDrawer } from '@src/clippy-drawer';
 import { safeCustomElement } from '@src/lib/decorators';
 import { isSlotEmpty } from '@src/lib/slot';
@@ -33,6 +34,9 @@ export class ClippyPageHeader extends LitElement {
 
   @query('clippy-drawer')
   readonly drawerElement!: ClippyDrawer;
+
+  @query('#drawer-toggle')
+  readonly drawerToggleElement!: ClippyButton;
 
   @state() private hasDrawerNavigation: boolean = false;
   @state() private isDrawerOpen: boolean = false;
@@ -70,6 +74,26 @@ export class ClippyPageHeader extends LitElement {
     this.drawerElement.addEventListener('close', this.#onDrawerClose);
   }
 
+  override updated() {
+    this.#linkDrawerToggle();
+  }
+
+  // aria-controls is an IDREF and cannot cross shadow boundaries, so link the toggle's
+  // inner button to the drawer host via element reflection where supported. The drawer
+  // host (not its inner <dialog>) must be the target: element reflection only retains
+  // references to elements in an ancestor tree of the button's shadow root.
+  // see: https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Reflected_attributes#reflected_element_reference_scope
+  async #linkDrawerToggle() {
+    if (!('ariaControlsElements' in Element.prototype)) return;
+    if (!this.drawerToggleElement) return;
+    await Promise.all([this.drawerToggleElement.updateComplete]);
+    const button = this.drawerToggleElement.buttonElement;
+
+    if (button) {
+      button.ariaControlsElements = [this.drawerElement];
+    }
+  }
+
   override disconnectedCallback() {
     super.disconnectedCallback();
     this.drawerElement.removeEventListener('close', this.#onDrawerClose);
@@ -85,9 +109,9 @@ export class ClippyPageHeader extends LitElement {
                 this.hasDrawerNavigation
                   ? html`
                       <clippy-button
+                        id="drawer-toggle"
                         purpose=${this.variant === 'compact' ? 'subtle-inverse' : 'subtle'}
                         .expanded=${this.isDrawerOpen}
-                        controls="clippy-mobile-menu-drawer"
                         @click=${() => {
                           this.#openDrawer();
                         }}
