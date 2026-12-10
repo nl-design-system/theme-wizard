@@ -7,7 +7,6 @@ import AccessibleIcon from '@tabler/icons/outline/accessible.svg?raw';
 import '@nl-design-system-community/clippy-components/clippy-button';
 import '@nl-design-system-community/clippy-components/clippy-drawer';
 import '@nl-design-system-community/clippy-components/clippy-card-issue';
-import '../wizard-validation-list';
 import ChevronDownIcon from '@tabler/icons/outline/chevron-down.svg?raw';
 import { html, LitElement, nothing, unsafeCSS } from 'lit';
 import { query, state } from 'lit/decorators.js';
