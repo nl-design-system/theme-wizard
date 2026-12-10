@@ -69,10 +69,12 @@ export default css`
 
   /**
    * Fix for the table overflowing the page
-   * 1. This will place the table-container on a new composite layer
+   * 1. The inline size of the element can be computed in isolation, ignoring the child elements
+   * 2. This will place the table-container on a new composite layer
    *    so it will not interfere with the rest of the page
    */
   .utrecht-table-container {
-    will-change: transform; /* [1] */
+    contain: inline-size; /* [1] */
+    will-change: transform; /* [2] */
   }
 `;
