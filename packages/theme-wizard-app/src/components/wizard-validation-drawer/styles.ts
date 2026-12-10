@@ -2,7 +2,7 @@ import { css } from 'lit';
 
 export default css`
   :host(:not([hidden])) {
-    display: contents;
+    display: block;
   }
 
   :host {
