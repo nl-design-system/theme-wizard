@@ -75,6 +75,7 @@
     "@tabler/icons-react": "3.55.0",
     "@utrecht/body-css": "4.0.1",
     "@utrecht/root-css": "4.1.2",
+    "@utrecht/unordered-list-css": "4.0.0",
     "@vercel/related-projects": "1.1.1",
     "astro": "7.4.13",
     "dequal": "2.0.3",
