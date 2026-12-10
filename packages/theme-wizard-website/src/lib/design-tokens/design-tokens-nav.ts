@@ -126,7 +126,7 @@ const customNavigationConfigBasis: NavigationConfigItem[] = [
     },
   },
   {
-    groups: ['basis.form-control', 'basis.focus', 'basis.action', 'basis.action'],
+    groups: ['basis.form-control', 'basis.focus', 'basis.action'],
     href: `${DESIGN_TOKENS_BASE_URL}/basis/misc`,
     label: 'Overig',
     metaData: {
