@@ -31,19 +31,17 @@ const namespace = getTokenNamespace(Astro.props.namespace);
           ))}
       </wizard-unstyled-list>
 
-      <clippy-stack size="2xl">
+      <PresetMatches
+        label={pageData.label}
+        paths={pageData.items
+          .filter((item) => item.metaData?.tokenPath)
+          .map((item) => `${namespace.id}.${item.metaData.tokenPath.join('.')}`)}
+      >
         <clippy-stack>
           <clippy-heading level="2">Componenten</clippy-heading>
           <p class="nl-paragraph">Voorbeelden van componenten met een {pageData.label} kleur.</p>
         </clippy-stack>
-
-        <PresetMatches
-          label={pageData.label}
-          paths={pageData.items
-            .filter((item) => item.metaData?.tokenPath)
-            .map((item) => `${namespace.id}.${item.metaData.tokenPath.join('.')}`)}
-        />
-      </clippy-stack>
+      </PresetMatches>
     </>
   ) : null}
 </DesignTokensLayout>

@@ -6,7 +6,9 @@ interface Props {
 const { paths } = Astro.props;
 ---
 
-<wizard-tokens-presets paths={paths.join(' ')}></wizard-tokens-presets>
+<wizard-tokens-presets paths={paths.join(' ')}>
+  <slot />
+</wizard-tokens-presets>
 
 <script>
   import type { WizardTokensPresets } from '@nl-design-system-community/theme-wizard-app';
