@@ -1,5 +1,20 @@
 # @nl-design-system-community/theme-wizard-app
 
+## 2.6.0
+
+### Minor Changes
+
+- b9dcb05: Added a new `wizard-validation-list` component
+  `wizard-validation-drawer` uses `wizard-validation-list`
+  `wizard-download-confirmation` uses `wizard-validation-list`
+
+### Patch Changes
+
+- Updated dependencies [361f7c7]
+- Updated dependencies [8d28820]
+- Updated dependencies [f9d5d79]
+  - @nl-design-system-community/clippy-components@3.13.0
+
 ## 2.5.0
 
 ### Minor Changes
