@@ -4,6 +4,7 @@ import dlv from 'dlv';
 import { components, isCandidateComponent } from '@/lib/components';
 import { Traverse } from 'neotraverse/modern';
 import { getStories } from '@nl-design-system-community/theme-wizard-app/utils';
+import PresetMatches from '@/components/PresetMatches.astro';
 
 type StoryObject = {
   name?: string;
@@ -88,6 +89,10 @@ const storiesWithTokens = stories.map(([id, story]) => {
 
   <clippy-story-preview size="lg">
     <clippy-stack size="5xl">
+      <PresetMatches paths={[`nl.${slug}`]}>
+        <clippy-heading level="2">Vooringestelde keuzes</clippy-heading>
+        <p class="nl-paragraph">Kies uit een voorselectie van ontwerpkeuzes voor dit component.</p>
+      </PresetMatches>
       {storiesWithTokens.map(({ id, story, tokens }) => (
         <section id={id} class="wizard-anchor">
           <clippy-stack size="2xl">
