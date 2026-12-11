@@ -515,8 +515,7 @@ export const en = {
         message: 'Your theme looks good.',
       },
       title: 'Errors, warnings or tips',
-      toggle: ({ count }: { count?: number }) =>
-        count ? `Show accessibility notifications (${count} notifications)` : 'Show accessibility notifications',
+      toggle: 'Show accessibility notifications',
     },
   },
 };
@@ -1016,8 +1015,7 @@ export const nl = {
         message: 'Je thema ziet er goed uit.',
       },
       title: 'Fouten, waarschuwingen of tips',
-      toggle: ({ count }: { count?: number }) =>
-        count ? `Toon toegankelijkheidsmeldingen (${count} meldingen)` : 'Toon toegankelijkheidsmeldingen',
+      toggle: 'Toon toegankelijkheidsmeldingen',
     },
   },
 } satisfies typeof en;

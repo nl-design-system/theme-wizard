@@ -216,10 +216,10 @@ describe('default feature toggles', () => {
   });
 
   it('changes toggles through the function exports and the window global', () => {
-    setFeature('validation-drawer', true);
-    expect(window.wizardFeatureToggles?.isEnabled('validation-drawer')).toBe(true);
+    setFeature('scraper-minimum-loading-time', true);
+    expect(window.wizardFeatureToggles?.isEnabled('scraper-minimum-loading-time')).toBe(true);
 
-    window.wizardFeatureToggles?.set('validation-drawer', false);
-    expect(isFeatureEnabled('validation-drawer')).toBe(false);
+    window.wizardFeatureToggles?.set('scraper-minimum-loading-time', false);
+    expect(isFeatureEnabled('scraper-minimum-loading-time')).toBe(false);
   });
 });

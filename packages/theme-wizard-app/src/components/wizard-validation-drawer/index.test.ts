@@ -111,7 +111,7 @@ describe(`<${tag}>`, () => {
       );
 
       // Two groups: one unexpected_unit group and one font_size_too_small group with both issues merged
-      expect(getToggleText(el)).toBe('Toon toegankelijkheidsmeldingen (2 meldingen)');
+      expect(getToggleText(el)).toBe('Toon toegankelijkheidsmeldingen (2)');
     });
 
     it('does not show the notification indicator when there are no errors', async () => {
@@ -206,7 +206,7 @@ describe(`<${tag}>`, () => {
 
       expect(getNoIssuesParagraph(el)).toBeNull();
       expect(getList(el)).not.toBeNull();
-      expect(getToggleText(el)).toBe('Toon toegankelijkheidsmeldingen (1 meldingen)');
+      expect(getToggleText(el)).toBe('Toon toegankelijkheidsmeldingen (1)');
       expect(hasNotificationClass(el)).toBe(true);
     });
 
@@ -249,7 +249,7 @@ describe(`<${tag}>`, () => {
         ]),
       );
 
-      expect(getToggleText(el)).toBe('Show accessibility notifications (2 notifications)');
+      expect(getToggleText(el)).toBe('Show accessibility notifications (2)');
       expect(getDrawerTitle(el)).toBe('Errors, warnings or tips');
       expect(getList(el)).not.toBeNull();
     });
