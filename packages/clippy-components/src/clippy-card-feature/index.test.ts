@@ -1,12 +1,12 @@
 import './index';
 import { ClippyCardAsLink } from '@src/clippy-card-as-link';
 import { describe, expect, it, afterEach } from 'vitest';
-import { ClippyCardComponent } from './index';
+import { ClippyCardFeature } from './index';
 
-const tag = 'clippy-card-component';
+const tag = 'clippy-card-feature';
 
 describe(`<${tag}>`, () => {
-  let component: ClippyCardComponent;
+  let component: ClippyCardFeature;
 
   afterEach(() => {
     document.body.innerHTML = '';
@@ -16,7 +16,7 @@ describe(`<${tag}>`, () => {
     document.body.innerHTML = `
       <${tag}></${tag}>
     `;
-    component = document.querySelector(tag) as ClippyCardComponent;
+    component = document.querySelector(tag) as ClippyCardFeature;
     await component.updateComplete;
     await expect.element(component).toBeInTheDocument();
   });
@@ -25,20 +25,20 @@ describe(`<${tag}>`, () => {
     document.body.innerHTML = `
       <${tag}></${tag}>
     `;
-    component = document.querySelector(tag) as ClippyCardComponent;
+    component = document.querySelector(tag) as ClippyCardFeature;
     expect(component).toBeInstanceOf(ClippyCardAsLink);
   });
 
   it('projects the link slot', async () => {
     document.body.innerHTML = `
       <${tag}>
-        <a slot="link" href="/components/button">Button</a>
+        <a slot="link" href="/features/thema">Thema</a>
       </${tag}>
     `;
-    component = document.querySelector(tag) as ClippyCardComponent;
+    component = document.querySelector(tag) as ClippyCardFeature;
     await component.updateComplete;
     const slot = component.shadowRoot?.querySelector('slot[name="link"]') as HTMLSlotElement;
     const [assigned] = slot.assignedElements();
-    expect(assigned?.getAttribute('href')).toBe('/components/button');
+    expect(assigned?.getAttribute('href')).toBe('/features/thema');
   });
 });

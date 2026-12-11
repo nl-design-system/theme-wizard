@@ -1,20 +1,20 @@
-# `<clippy-card-component>`
+# `<clippy-card-feature>`
 
-- A list item representing a single component — extends [`clippy-card-as-link`](../clippy-card-as-link/README.md), so the whole item is clickable via a single `<a slot="link">`.
+- A list item representing a single feature — extends [`clippy-card-as-link`](../clippy-card-as-link/README.md), so the whole item is clickable via a single `<a slot="link">`.
 - Barebones for now; this component will be developed further.
 
 ```html
-<clippy-card-component>
-  <h2 slot="header">Button</h2>
-  <p slot="body">A button for actions.</p>
-  <a slot="link" href="/components/button">Ga naar <q>Button</q></a>
-</clippy-card-component>
+<clippy-card-feature>
+  <h2 slot="header">Thema</h2>
+  <p slot="body">Pas kleuren en typografie aan.</p>
+  <a slot="link" href="/features/thema">Ga naar <q>Thema</q></a>
+</clippy-card-feature>
 ```
 
 ## Usage
 
 ```js
-import '@nl-design-system-community/clippy-components/clippy-card-component';
+import '@nl-design-system-community/clippy-components/clippy-card-feature';
 ```
 
 ## Features

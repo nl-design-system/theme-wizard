@@ -2,16 +2,16 @@ import { safeCustomElement } from '@lib/decorators';
 import { ClippyCardAsLink } from '@src/clippy-card-as-link';
 import styles from './styles';
 
-const tag = 'clippy-card-component';
+const tag = 'clippy-card-feature';
 
 declare global {
   interface HTMLElementTagNameMap {
-    [tag]: ClippyCardComponent;
+    [tag]: ClippyCardFeature;
   }
 }
 
 /**
- * A `clippy-card-as-link` representing a single component, e.g. in a list of available components.
+ * A `clippy-card-as-link` representing a single feature, e.g. in a list of available features.
  * Barebones for now — to be developed further.
  *
  * @slot link - The item's link — a direct-child `<a href>`; its text content is the accessible name
@@ -21,6 +21,6 @@ declare global {
  * @slot footer - Footer content, e.g. actions or metadata
  */
 @safeCustomElement(tag)
-export class ClippyCardComponent extends ClippyCardAsLink {
+export class ClippyCardFeature extends ClippyCardAsLink {
   static override readonly styles = [...ClippyCardAsLink.styles, styles];
 }
