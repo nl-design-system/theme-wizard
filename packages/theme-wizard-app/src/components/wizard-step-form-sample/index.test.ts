@@ -50,19 +50,27 @@ describe(`<${tag}>`, () => {
     expect(el.shadowRoot?.querySelector('clippy-heading')).toBeTruthy();
   });
 
-  it('renders a button preview for action-1-inverse color paths', async () => {
-    const el = await mount(colorToken, 'basis.color.accent-1-inverse.action-1-inverse');
-    expect(el.shadowRoot?.querySelector('clippy-button')).toBeTruthy();
+  it('renders a button preview from the saved inverse scale', async () => {
+    const path = 'basis.color.action-1-inverse.bg-default';
+    const el = await mount(colorToken, path);
+    const { inverse } = generateScalesForPath(path, stringifyToken(colorToken))!;
+    const button = el.shadowRoot?.querySelector<HTMLElement>('clippy-button');
+    expect(button?.style.getPropertyValue('--nl-button-primary-background-color')).toBe(
+      stringifyColor(inverse['bg-default']),
+    );
   });
 
   it('does not render a button preview for a non-color token on an action-1-inverse path', async () => {
-    const el = await mount(fontFamilyToken, 'basis.color.accent-1-inverse.action-1-inverse');
+    const el = await mount(fontFamilyToken, 'basis.color.action-1-inverse.bg-default');
     expect(el.shadowRoot?.querySelector('clippy-button')).toBeFalsy();
   });
 
-  it('renders a link preview for action-2 color paths', async () => {
-    const el = await mount(colorToken, 'basis.color.accent-2.action-2.color-default');
-    expect(el.shadowRoot?.querySelector('a.nl-link')).toBeTruthy();
+  it('renders a link preview from the saved regular scale', async () => {
+    const path = 'basis.color.action-2.color-default';
+    const el = await mount(colorToken, path);
+    const { regular } = generateScalesForPath(path, stringifyToken(colorToken))!;
+    const link = el.shadowRoot?.querySelector<HTMLElement>('a.nl-link');
+    expect(link?.style.getPropertyValue('--nl-link-color')).toBe(stringifyColor(regular['color-default']));
   });
 
   it.each([
@@ -72,8 +80,12 @@ describe(`<${tag}>`, () => {
     ['info-inverse', 'utrecht-alert--info'],
   ])('renders a %s alert preview for its matching path segment', async (segment, modifierClass) => {
     const el = await mount(colorToken, `basis.color.${segment}.bg-default`);
-    const alert = el.shadowRoot?.querySelector('.utrecht-alert');
+    const alert = el.shadowRoot?.querySelector<HTMLElement>('.utrecht-alert');
     expect(alert?.classList.contains(modifierClass)).toBe(true);
+
+    // Make sure the rendered preview color matches the color scale
+    const { regular } = generateScalesForPath(`basis.color.${segment}.bg-default`, stringifyToken(colorToken))!;
+    expect(alert?.style.getPropertyValue('--utrecht-alert-icon-color')).toBe(stringifyColor(regular['color-default']));
   });
 
   it('falls back to a color swatch sample for color paths outside a color scale', async () => {

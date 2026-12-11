@@ -1,8 +1,8 @@
+import type { ColorScale, TokenName } from '@nl-design-system-community/color-scale-generator';
 import buttonCss from '@nl-design-system-candidate/button-css/button.css?inline';
 import linkCss from '@nl-design-system-candidate/link-css/link.css?inline';
 import paragraphCss from '@nl-design-system-candidate/paragraph-css/paragraph.css?inline';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/src/lib/decorators/index.js';
-import { generateScale, profileForName, type TokenName } from '@nl-design-system-community/color-scale-generator';
 import '@nl-design-system-community/clippy-components/clippy-button';
 import '@nl-design-system-community/clippy-components/clippy-heading';
 import '@nl-design-system-community/clippy-components/clippy-html-image';
@@ -39,7 +39,6 @@ interface AlertPreviewConfig {
   pathSegment: string;
   /** Utrecht alert modifier, e.g. `error` in `.utrecht-alert--error`. */
   modifier: string;
-  profile: ReturnType<typeof profileForName>;
   /** i18n key for the alert heading, e.g. `wizard.stepForm.sample.preview.alert.error.heading`. */
   headingKey: string;
   icon: string;
@@ -51,28 +50,24 @@ const ALERT_PREVIEW_CONFIGS: AlertPreviewConfig[] = [
     icon: IconAlertCircle,
     modifier: 'error',
     pathSegment: 'negative-inverse',
-    profile: 'negative',
   },
   {
     headingKey: 'wizard.stepForm.sample.preview.alert.warning.heading',
     icon: IconAlertTriangle,
     modifier: 'warning',
     pathSegment: 'warning-inverse',
-    profile: 'warning',
   },
   {
     headingKey: 'wizard.stepForm.sample.preview.alert.positive.heading',
     icon: IconCircleCheck,
     modifier: 'ok',
     pathSegment: 'positive-inverse',
-    profile: 'positive',
   },
   {
     headingKey: 'wizard.stepForm.sample.preview.alert.info.heading',
     icon: IconInfoCircle,
     modifier: 'info',
     pathSegment: 'info-inverse',
-    profile: 'accent',
   },
 ];
 
@@ -115,12 +110,7 @@ export class WizardStepFormSample extends LitElement {
     `;
   }
 
-  private renderButtonSample(stringified: string) {
-    const exampleScale = generateScale(stringified, {
-      anchor: 'bg-default',
-      inverse: true,
-      profile: 'accent',
-    }).data;
+  private renderButtonSample(exampleScale: ColorScale) {
     const style = {
       '--nl-button-primary-background-color': stringifyColor(exampleScale['bg-default']),
       '--nl-button-primary-border-color': stringifyColor(exampleScale['border-default']),
@@ -136,10 +126,7 @@ export class WizardStepFormSample extends LitElement {
     `;
   }
 
-  private renderLinkSample(stringified: string) {
-    const exampleScale = generateScale(stringified, {
-      profile: 'accent',
-    }).data;
+  private renderLinkSample(exampleScale: ColorScale) {
     const style = {
       '--nl-link-color': stringifyColor(exampleScale['color-default']),
       '--nl-link-text-decoration-color': stringifyColor(exampleScale['color-default']),
@@ -167,8 +154,7 @@ export class WizardStepFormSample extends LitElement {
     `;
   }
 
-  private renderAlertSample(stringified: string, config: AlertPreviewConfig) {
-    const exampleScale = generateScale(stringified, { profile: config.profile }).data;
+  private renderAlertSample(exampleScale: ColorScale, config: AlertPreviewConfig) {
     const style = {
       ['--nl-heading-level-3-color']: stringifyColor(exampleScale['color-document']),
       ['--nl-paragraph-color']: stringifyColor(exampleScale['color-document']),
@@ -194,11 +180,7 @@ export class WizardStepFormSample extends LitElement {
   }
 
   /** Previews the slot as saved: generated value on its paired background (`color-hover` on `bg-hover`). */
-  private renderColorScaleSample(stringified: string) {
-    const scales = generateScalesForPath(this.path, stringified);
-    if (!scales) {
-      return undefined;
-    }
+  private renderColorScaleSample(scales: NonNullable<ReturnType<typeof generateScalesForPath>>) {
     const slot = this.path.split('.').at(-1) as TokenName;
     const scale = this.path.startsWith(`${scales.params.inverseGroupPath}.`) ? scales.inverse : scales.regular;
     const [, state] = slot.split('-');
@@ -226,24 +208,23 @@ export class WizardStepFormSample extends LitElement {
       return this.renderHeadingSample(stringified, tokenType);
     }
 
-    if (isColorToken(token)) {
+    // Previews use the scales the step form saves, so they match the result
+    const scales = isColorToken(token) ? generateScalesForPath(this.path, stringified) : undefined;
+    if (scales) {
       if (this.path.includes('.action-1-inverse')) {
-        return this.renderButtonSample(stringified);
+        return this.renderButtonSample(scales.inverse);
       }
 
       if (this.path.includes('.action-2')) {
-        return this.renderLinkSample(stringified);
+        return this.renderLinkSample(scales.regular);
       }
 
       const alertConfig = ALERT_PREVIEW_CONFIGS.find((config) => this.path.includes(config.pathSegment));
       if (alertConfig) {
-        return this.renderAlertSample(stringified, alertConfig);
+        return this.renderAlertSample(scales.regular, alertConfig);
       }
 
-      const scaleSample = this.renderColorScaleSample(stringified);
-      if (scaleSample) {
-        return scaleSample;
-      }
+      return this.renderColorScaleSample(scales);
     }
 
     return this.renderTextSample(stringified, tokenType);
