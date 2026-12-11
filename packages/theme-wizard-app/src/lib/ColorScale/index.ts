@@ -17,7 +17,7 @@ export interface ColorScaleParams {
   /** Anchor for generating the regular scale. */
   regularAnchor: TokenName | undefined;
   /** Anchor for generating the inverse scale. */
-  inverseAnchor: TokenName | undefined;
+  inverseAnchor: TokenName | 'auto' | undefined;
 }
 
 /** Qualifies only when path's last segment is one of the 14 canonical slot names. */
@@ -35,7 +35,7 @@ export const getColorScaleParams = (path: string): ColorScaleParams | undefined 
   const groupBase = isInverse ? group.slice(0, -INVERSE_SUFFIX.length) : group;
   const profile = profileForName(groupBase);
 
-  // Anchor both scales to the picked slot so the seed reproduces exactly there.
+  // Anchor to the picked slot so the seed reproduces exactly there.
   // Exception: picking the inverse group's bg-default (a vivid fill) shouldn't force
   // that color onto regular's bg-default (a pale background) — leave regular
   // unanchored there instead. Neutral's template can't anchor at all.
@@ -43,7 +43,11 @@ export const getColorScaleParams = (path: string): ColorScaleParams | undefined 
   if (profile !== 'neutral') {
     regularAnchor = isInverse && slot === 'bg-default' ? undefined : (slot as TokenName);
   }
-  const inverseAnchor = profile === 'neutral' ? undefined : (slot as TokenName);
+  // Regular slots can be pinned white in the inverse mask, so let the generator pick
+  let inverseAnchor: TokenName | 'auto' | undefined;
+  if (profile !== 'neutral') {
+    inverseAnchor = isInverse ? (slot as TokenName) : 'auto';
+  }
 
   return {
     inverseAnchor,
