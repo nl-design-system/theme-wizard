@@ -78,8 +78,8 @@ const getNoIssuesParagraph = (el: WizardValidationDrawer): HTMLParagraphElement 
 const getList = (el: WizardValidationDrawer): WizardValidationList | null =>
   el.shadowRoot?.querySelector<WizardValidationList>('wizard-validation-list') ?? null;
 
-const hasNotificationClass = (el: WizardValidationDrawer): boolean =>
-  getToggle(el).classList.contains('wizard-validation-drawer__toggle--has-notification');
+const getNumberBadge = (el: WizardValidationDrawer): HTMLElement | null =>
+  getToggle(el).querySelector<HTMLElement>('.nl-number-badge');
 
 describe(`<${tag}>`, () => {
   beforeEach(() => {
@@ -114,14 +114,21 @@ describe(`<${tag}>`, () => {
       expect(getToggleText(el)).toBe('Toon toegankelijkheidsmeldingen (2)');
     });
 
-    it('does not show the notification indicator when there are no errors', async () => {
+    it('does not show the number badge when there are no errors', async () => {
       const el = await mount(makeTheme([]));
-      expect(hasNotificationClass(el)).toBe(false);
+      expect(getNumberBadge(el)).toBeNull();
     });
 
-    it('shows the notification indicator when there are errors', async () => {
-      const el = await mount(makeTheme([makeIssue('basis.line-height.md', ERROR_CODES.UNEXPECTED_UNIT)]));
-      expect(hasNotificationClass(el)).toBe(true);
+    it('shows the number badge with the group count when there are errors', async () => {
+      const el = await mount(
+        makeTheme([
+          makeIssue('basis.line-height.md', ERROR_CODES.UNEXPECTED_UNIT),
+          makeIssue('basis.text.font-size.sm', ERROR_CODES.FONT_SIZE_TOO_SMALL, { actual: '0.5rem', minimum: '1rem' }),
+        ]),
+      );
+      const badge = getNumberBadge(el);
+      expect(badge).not.toBeNull();
+      expect(badge?.textContent?.replace(/[()]/g, '').trim()).toBe('2');
     });
 
     it('is not expanded initially', async () => {
@@ -199,7 +206,7 @@ describe(`<${tag}>`, () => {
       expect(getNoIssuesParagraph(el)).not.toBeNull();
       expect(getList(el)).toBeNull();
       expect(getToggleText(el)).toBe('Toon toegankelijkheidsmeldingen');
-      expect(hasNotificationClass(el)).toBe(false);
+      expect(getNumberBadge(el)).toBeNull();
 
       setTheme(el, makeTheme([makeIssue('basis.line-height.md', ERROR_CODES.UNEXPECTED_UNIT)]));
       await el.updateComplete;
@@ -207,7 +214,7 @@ describe(`<${tag}>`, () => {
       expect(getNoIssuesParagraph(el)).toBeNull();
       expect(getList(el)).not.toBeNull();
       expect(getToggleText(el)).toBe('Toon toegankelijkheidsmeldingen (1)');
-      expect(hasNotificationClass(el)).toBe(true);
+      expect(getNumberBadge(el)).not.toBeNull();
     });
 
     it('switches back to the no-issues state when the errors are resolved', async () => {
@@ -223,7 +230,7 @@ describe(`<${tag}>`, () => {
       expect(normalizeWhitespace(getNoIssuesParagraph(el)?.textContent ?? '')).toBe('Je thema ziet er goed uit.');
       expect(getList(el)).toBeNull();
       expect(getToggleText(el)).toBe('Toon toegankelijkheidsmeldingen');
-      expect(hasNotificationClass(el)).toBe(false);
+      expect(getNumberBadge(el)).toBeNull();
     });
   });
 

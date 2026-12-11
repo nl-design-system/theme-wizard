@@ -25,39 +25,40 @@ describe(`<${tag}>`, () => {
   });
 
   it('shows its children when the feature is enabled', async () => {
-    setFeature('validation-drawer', true);
-    await mount('validation-drawer');
+    setFeature('scraper-minimum-loading-time', true);
+    await mount('scraper-minimum-loading-time');
     await expect.element(page.getByText('Feature content')).toBeVisible();
   });
 
   it('hides its children when the feature is disabled', async () => {
-    await mount('validation-drawer');
+    setFeature('scraper-minimum-loading-time', false);
+    await mount('scraper-minimum-loading-time');
     await expect.element(page.getByText('Feature content')).not.toBeVisible();
   });
 
   it('updates live when the toggle changes', async () => {
-    const element = await mount('validation-drawer');
+    const element = await mount('scraper-minimum-loading-time');
 
-    setFeature('validation-drawer', true);
+    setFeature('scraper-minimum-loading-time', true);
     await element.updateComplete;
     await expect.element(page.getByText('Feature content')).toBeVisible();
 
-    setFeature('validation-drawer', false);
+    setFeature('scraper-minimum-loading-time', false);
     await element.updateComplete;
     await expect.element(page.getByText('Feature content')).not.toBeVisible();
   });
 
   it('re-evaluates when feature-id changes', async () => {
-    const element = await mount('validation-drawer');
+    const element = await mount('scraper-minimum-loading-time');
     element.setAttribute('feature-id', 'scraper-minimum-loading-time');
     await element.updateComplete;
     await expect.element(page.getByText('Feature content')).toBeVisible();
   });
 
   it('stops listening once removed from the DOM', async () => {
-    const element = await mount('validation-drawer');
+    const element = await mount('scraper-minimum-loading-time');
     element.remove();
-    setFeature('validation-drawer', true);
+    setFeature('scraper-minimum-loading-time', true);
     expect(element.isUpdatePending).toBe(false);
   });
 
