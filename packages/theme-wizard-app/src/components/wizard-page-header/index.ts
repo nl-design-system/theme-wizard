@@ -69,9 +69,7 @@ export class WizardPageHeader extends LitElement {
         <a class="wizard-page-header__logo" href="/" slot="logo">
           <wizard-logo></wizard-logo>
         </a>
-        <wizard-feature-toggle feature-id="validation-drawer" slot="end">
-          <wizard-validation-drawer></wizard-validation-drawer>
-        </wizard-feature-toggle>
+        <wizard-validation-drawer slot="end"></wizard-validation-drawer>
       </clippy-page-header>
     `;
   }
