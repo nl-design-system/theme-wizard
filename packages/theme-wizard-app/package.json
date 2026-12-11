@@ -62,6 +62,7 @@
     "@nl-design-system-candidate/data-badge-css": "1.0.5",
     "@nl-design-system-candidate/form-field-error-message-css": "1.0.0",
     "@nl-design-system-candidate/link-css": "3.0.0",
+    "@nl-design-system-candidate/number-badge-css": "1.1.6",
     "@nl-design-system-candidate/paragraph-css": "3.0.0",
     "@nl-design-system-community/clippy-components": "workspace:*",
     "@nl-design-system-community/color-scale-generator": "workspace:*",

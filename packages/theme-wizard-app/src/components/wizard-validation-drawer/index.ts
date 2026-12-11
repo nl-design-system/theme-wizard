@@ -1,16 +1,17 @@
 import { consume } from '@lit/context';
 import linkCss from '@nl-design-system-candidate/link-css/link.css?inline';
+import numberBadgeCss from '@nl-design-system-candidate/number-badge-css/number-badge.css?inline';
 import paragraphCss from '@nl-design-system-candidate/paragraph-css/paragraph.css?inline';
 import { type ClippyDrawer } from '@nl-design-system-community/clippy-components/clippy-drawer';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/lib/decorators';
-import AccessibleIcon from '@tabler/icons/outline/accessible.svg?raw';
+import srOnly from '@nl-design-system-community/clippy-components/lib/sr-only';
 import '@nl-design-system-community/clippy-components/clippy-button';
 import '@nl-design-system-community/clippy-components/clippy-drawer';
 import '@nl-design-system-community/clippy-components/clippy-card-issue';
+import AccessibleIcon from '@tabler/icons/outline/accessible.svg?raw';
 import ChevronDownIcon from '@tabler/icons/outline/chevron-down.svg?raw';
 import { html, LitElement, nothing, unsafeCSS } from 'lit';
 import { query, state } from 'lit/decorators.js';
-import { classMap } from 'lit/directives/class-map.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { themeContext } from '../../contexts/theme';
 import { t } from '../../i18n';
@@ -30,7 +31,13 @@ declare global {
  */
 @safeCustomElement(tag)
 export class WizardValidationDrawer extends LitElement {
-  static override readonly styles = [styles, unsafeCSS(linkCss), unsafeCSS(paragraphCss)];
+  static override readonly styles = [
+    unsafeCSS(numberBadgeCss),
+    unsafeCSS(linkCss),
+    unsafeCSS(paragraphCss),
+    styles,
+    srOnly,
+  ];
 
   @consume({ context: themeContext, subscribe: true })
   @state()
@@ -83,10 +90,7 @@ export class WizardValidationDrawer extends LitElement {
     return html`
       <clippy-button
         icon-only
-        class=${classMap({
-          'wizard-validation-drawer__toggle': true,
-          'wizard-validation-drawer__toggle--has-notification': this.theme.errorCount,
-        })}
+        class="wizard-validation-drawer__toggle"
         purpose="subtle-inverse"
         .expanded=${this.isDrawerOpen}
         slot="end"
@@ -96,8 +100,15 @@ export class WizardValidationDrawer extends LitElement {
         }}
       >
         <clippy-icon slot="iconStart">${unsafeSVG(AccessibleIcon)}</clippy-icon>
-        ${t('wizard.validationDrawer.toggle', { count: groupCount })}
+        ${t('wizard.validationDrawer.toggle')}
         <clippy-icon slot="iconEnd">${unsafeSVG(ChevronDownIcon)}</clippy-icon>
+        ${
+          this.theme.errorCount
+            ? html`<span class="wizard-validation-drawer__number-badge | nl-number-badge" aria-hidden slot="iconEnd">
+                <span class="sr-only">(</span>${groupCount}<span class="sr-only">)</span>
+              </span>`
+            : nothing
+        }
       </clippy-button>
 
       <clippy-drawer

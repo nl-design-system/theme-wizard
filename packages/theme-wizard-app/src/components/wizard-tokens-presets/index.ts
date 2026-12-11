@@ -205,11 +205,10 @@ export class WizardTokensPresets extends LitElement {
     }
 
     return html`
+      <slot></slot>
       ${this.presetMatches.map(
         (match) => html`
-          <slot></slot>
           <clippy-content-select
-            hidden-label=${match.meta.title ?? match.folder}
             .options=${[
               { label: t('tokensPresets.placeholder'), value: PLACEHOLDER_VALUE },
               ...match.presets.map(({ name }) => ({ label: name, value: name })),
@@ -217,6 +216,7 @@ export class WizardTokensPresets extends LitElement {
             .value=${this.selectedPresets[match.folder] ?? PLACEHOLDER_VALUE}
             @change=${(event: Event) => this.#handlePresetChange(event, match)}
           >
+            <span slot="label">${match.meta.title ?? match.folder}</span>
             <wizard-story-example
               .componentMeta=${match.meta}
               .story=${match.story}

@@ -9,8 +9,8 @@ export default css`
     --nl-color-sample-block-size: var(--basis-pointer-target-min-block-size, 44px);
     --nl-color-sample-inline-size: 4rem;
     --nl-color-sample-border-radius: var(--basis-border-radius-md);
-    --utrecht-table-cell-padding-inline-end: 0.25rem;
-    --utrecht-table-cell-padding-inline-start: 0.25rem;
+    --utrecht-table-cell-padding-inline-end: 0.125rem;
+    --utrecht-table-cell-padding-inline-start: 0.125rem;
   }
 
   .clippy-token-table-color__header-cell {
