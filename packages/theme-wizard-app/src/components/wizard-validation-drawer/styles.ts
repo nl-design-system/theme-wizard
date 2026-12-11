@@ -22,19 +22,25 @@ export default css`
     --nl-heading-level-2-color: var(--nl-heading-level-4-color);
   }
 
-  .wizard-validation-drawer__toggle--has-notification {
+  .wizard-validation-drawer__toggle {
+    display: block;
     position: relative;
+  }
 
-    &::after {
-      background-color: var(--basis-color-warning-border-subtle);
-      block-size: var(--basis-space-inline-md);
-      border-radius: var(--basis-border-radius-round);
-      content: '';
-      inline-size: var(--basis-space-inline-md);
-      inset-block-start: var(--basis-space-inline-lg);
-      inset-inline-start: var(--basis-space-inline-2xl);
-      pointer-events: none;
-      position: absolute;
-    }
+  /**
+   * Overrides for .nl-number-badge
+   */
+  .wizard-validation-drawer__number-badge {
+    --nl-number-badge-font-size: var(--basis-text-font-size-sm);
+    --nl-number-badge-min-block-size: auto;
+    --nl-number-badge-padding-block: var(--basis-space-block-xs);
+    --nl-number-badge-padding-inline: var(--basis-space-inline-xs);
+    --nl-number-badge-min-inline-size: calc(1lh + var(--nl-number-badge-padding-block) * 2);
+
+    block-size: calc(1lh + var(--nl-number-badge-padding-block) * 2);
+    font-size: var(--nl-number-badge-font-size);
+    inset-block-start: var(--basis-space-inline-sm);
+    inset-inline-start: var(--basis-space-inline-xl);
+    position: absolute;
   }
 `;
