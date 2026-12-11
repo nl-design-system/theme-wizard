@@ -14,13 +14,9 @@ const namespace = getTokenNamespace(Astro.props.namespace);
 
 <DesignTokensLayout title={pageData.label} metaTitle={`${pageData.label} - ${namespace.pageTitle}`}>
   {pageData.metaData?.tokenPath ? (
-    <clippy-stack size="2xl">
-      <clippy-stack>
-        <clippy-heading level="2">Component</clippy-heading>
-      </clippy-stack>
-
-      <PresetMatches label={pageData.label} paths={[`${namespace.id}.${pageData.metaData.tokenPath.join('.')}`]} />
-    </clippy-stack>
+    <PresetMatches label={pageData.label} paths={[`${namespace.id}.${pageData.metaData.tokenPath.join('.')}`]}>
+      <clippy-heading level="2">Component</clippy-heading>
+    </PresetMatches>
   ) : null}
 
   {pageData.items ? (

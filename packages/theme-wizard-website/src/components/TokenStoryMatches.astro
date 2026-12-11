@@ -7,7 +7,7 @@ const { groups } = Astro.props;
 ---
 
 <section class="wizard-story-samples">
-  <clippy-heading level="3">Voorbeelden</clippy-heading>
+  <clippy-heading level="3">{groups.split(' ').length > 1 ? 'Voorbeelden' : 'Voorbeeld'}</clippy-heading>
   <wizard-story-matches groups={groups}></wizard-story-matches>
 </section>
 

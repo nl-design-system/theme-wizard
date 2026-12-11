@@ -207,6 +207,7 @@ export class WizardTokensPresets extends LitElement {
     return html`
       ${this.presetMatches.map(
         (match) => html`
+          <slot></slot>
           <clippy-content-select
             hidden-label=${match.meta.title ?? match.folder}
             .options=${[
