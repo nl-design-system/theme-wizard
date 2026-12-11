@@ -6,10 +6,11 @@ import React from 'react';
 import { templateToHtml } from '../utils/templateToHtml';
 
 const createDefaultTemplate = () => html`
-  <clippy-card-feature style="--clippy-card-max-inline-size: 20rem;">
-    <h2 slot="header">Thema</h2>
-    <p slot="body">Pas kleuren en typografie aan.</p>
-    <a slot="link" href="#">Ga naar <q>Thema</q></a>
+  <clippy-card-feature style="--clippy-card-max-inline-size: 40rem;">
+    <h2 slot="header">Accordion</h2>
+    <p slot="body">Secties met de mogelijkheid om gerelateerde content te tonen en weer te verbergen.</p>
+    <a slot="link" href="#">Bekijk Accordion component</a>
+    <img slot="pre-header" src="//via.placeholder.com/960x540" />
   </clippy-card-feature>
 `;
 
