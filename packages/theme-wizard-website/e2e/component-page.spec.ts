@@ -14,7 +14,7 @@ test('page has accessibility basics', async ({ page }) => {
   await expect.soft(page.locator('html')).toHaveAttribute('lang', 'nl-NL');
 
   // Has a title
-  await expect.soft(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
 
 test.describe('shows sidebar with all components', () => {
@@ -29,13 +29,18 @@ test('page shows an on-page navigation with links to each of the pages sections'
   await expect(page.locator('clippy-table-of-contents').getByRole('link')).not.toHaveCount(0);
 });
 
+test('page shows presets', async ({ page }) => {
+  await expect(page.locator('clippy-content-select')).toBeVisible();
+});
+
 test.describe('stories', () => {
   test('shows 1 or more story sections', async ({ page }) => {
     expect(await page.locator('section:has(clippy-story-preview)').count()).toBeGreaterThanOrEqual(1);
   });
 
   test('story renders example component', async ({ page }) => {
-    const preview = page.locator('clippy-story-preview').first();
+    // Make sure to test the preview in the section, otherwise you're potentially testing the presets
+    const preview = page.locator('section.wizard-anchor clippy-story-preview').first();
     const component = preview.locator('clippy-react-element').first();
     await expect(component).toBeVisible();
   });
@@ -43,7 +48,7 @@ test.describe('stories', () => {
   test('most stories show input for design tokens', async ({ page }) => {
     const story = page.locator('section#DesignCodeBlockColor');
     const inputs = story.locator('wizard-token-field');
-    expect(inputs).toHaveCount(2);
+    await expect(inputs).toHaveCount(2);
   });
 
   test.describe('inputs show only relevant tokens', () => {

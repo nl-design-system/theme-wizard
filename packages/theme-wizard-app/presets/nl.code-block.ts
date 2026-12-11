@@ -12,7 +12,7 @@ const createPreset = (group: BasisColorName): TokenPreset => ({
     nl: {
       'code-block': {
         'background-color': colorRef(group, 'bg-default'),
-        color: colorRef(group, 'color-default'),
+        color: colorRef(group, 'color-document'),
       },
     },
   },

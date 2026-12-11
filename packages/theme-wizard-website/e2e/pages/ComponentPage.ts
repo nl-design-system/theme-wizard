@@ -14,7 +14,9 @@ export class ComponentPage {
   async getInputOptions(label: string, value = '') {
     const input = this.page.getByLabel(label);
     await input.fill(value); // trigger the dropdown with options
-    return this.page.getByRole('option');
+    // Scope to this combobox's own listbox, not every option on the page
+    const listboxId = await input.getAttribute('aria-controls');
+    return this.page.locator(`[id="${listboxId}"]`).getByRole('option');
   }
 
   getComputedProperty(element: Locator, property: string) {
