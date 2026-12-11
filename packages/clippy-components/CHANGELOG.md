@@ -1,5 +1,17 @@
 # @nl-design-system-community/clippy-components
 
+## 3.13.0
+
+### Minor Changes
+
+- 361f7c7: `clippy-button` exposes it's nested button
+  `clippy-page-header` now correctly connects the button to the drawer with `ariaControlsElements`
+
+### Patch Changes
+
+- 8d28820: `clippy-token-table-color` now correctly contains it's table within parent pages
+- f9d5d79: `clippy-side-navigation` now properly contains it’s contents in chromium browsers
+
 ## 3.12.0
 
 ### Minor Changes
