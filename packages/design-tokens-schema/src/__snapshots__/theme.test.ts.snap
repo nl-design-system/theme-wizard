@@ -55947,7 +55947,14 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "shadow",
-          "$value": "inset 0 0 0 0.125rem #7c7c7c",
+          "$value": {
+            "blur": "0",
+            "color": "{basis.form-control.hover.border-color}",
+            "offsetX": "0",
+            "offsetY": "0",
+            "spread": "{basis.form-control.hover.border-width}",
+            "type": "innerShadow",
+          },
         },
         "calendar-picker-indicator": {
           "background-image": {
@@ -55998,7 +56005,14 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
               },
             },
             "$type": "shadow",
-            "$value": "inset 0 0 0 0.125rem #ef2929",
+            "$value": {
+              "blur": "0",
+              "color": "{basis.color.negative.border-hover}",
+              "offsetX": "0",
+              "offsetY": "0",
+              "spread": "{basis.form-control.hover.border-width}",
+              "type": "innerShadow",
+            },
           },
         },
       },
@@ -58292,7 +58306,14 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "shadow",
-          "$value": "inset 0 0 0 0.125rem #7c7c7c",
+          "$value": {
+            "blur": "0",
+            "color": "{basis.form-control.hover.border-color}",
+            "offsetX": "0",
+            "offsetY": "0",
+            "spread": "{basis.form-control.hover.border-width}",
+            "type": "innerShadow",
+          },
         },
       },
       "invalid": {
@@ -58336,7 +58357,14 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
               },
             },
             "$type": "shadow",
-            "$value": "inset 0 0 0 0.125rem #ef2929",
+            "$value": {
+              "blur": "0",
+              "color": "{basis.color.negative.border-hover}",
+              "offsetX": "0",
+              "offsetY": "0",
+              "spread": "{basis.form-control.hover.border-width}",
+              "type": "innerShadow",
+            },
           },
         },
       },
@@ -58489,7 +58517,14 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
               },
             },
             "$type": "shadow",
-            "$value": "inset 0 -0.25rem 0 0 #1b59a4",
+            "$value": {
+              "blur": "0",
+              "color": "{ams.tabs.button.color}",
+              "offsetX": "0",
+              "offsetY": "-{basis.border-width.lg}",
+              "spread": "0",
+              "type": "innerShadow",
+            },
           },
           "color": {
             "$extensions": {
@@ -58554,7 +58589,14 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
               },
             },
             "$type": "shadow",
-            "$value": "inset 0 -0.25rem 0 0 #1b59a4",
+            "$value": {
+              "blur": "0",
+              "color": "{ams.tabs.button.color}",
+              "offsetX": "0",
+              "offsetY": "-{basis.border-width.lg}",
+              "spread": "0",
+              "type": "innerShadow",
+            },
           },
           "font-weight": {
             "$extensions": {
@@ -58587,7 +58629,14 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "shadow",
-          "$value": "inset 0 -0.0625rem 0 0 #c4c4c4",
+          "$value": {
+            "blur": "0",
+            "color": "{basis.color.default.border-subtle}",
+            "offsetX": "0",
+            "offsetY": "-{basis.border-width.sm}",
+            "spread": "0",
+            "type": "innerShadow",
+          },
         },
       },
     },
@@ -61811,7 +61860,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1.bg-active}",
+          "$value": "{basis.color.action-1.bg-active}",
         },
         "bg-default": {
           "$extensions": {
@@ -61828,7 +61877,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1.bg-default}",
+          "$value": "{basis.color.action-1.bg-default}",
         },
         "bg-document": {
           "$extensions": {
@@ -61845,7 +61894,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1.bg-document}",
+          "$value": "{basis.color.action-1.bg-document}",
         },
         "bg-hover": {
           "$extensions": {
@@ -61862,7 +61911,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1.bg-hover}",
+          "$value": "{basis.color.action-1.bg-hover}",
         },
         "bg-subtle": {
           "$extensions": {
@@ -61879,7 +61928,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1.bg-subtle}",
+          "$value": "{basis.color.action-1.bg-subtle}",
         },
         "border-active": {
           "$extensions": {
@@ -61900,7 +61949,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
                     "nl.nldesignsystem.value-resolved-from": "{basis.color.action-2.bg-active}",
                   },
                   "$type": "color",
-                  "$value": "{basis.color.accent-1.bg-active}",
+                  "$value": "{basis.color.action-1.bg-active}",
                 },
                 "expectedRatio": 3,
               },
@@ -61917,7 +61966,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1.border-active}",
+          "$value": "{basis.color.action-1.border-active}",
         },
         "border-default": {
           "$extensions": {
@@ -61938,7 +61987,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
                     "nl.nldesignsystem.value-resolved-from": "{basis.color.action-2.bg-default}",
                   },
                   "$type": "color",
-                  "$value": "{basis.color.accent-1.bg-default}",
+                  "$value": "{basis.color.action-1.bg-default}",
                 },
                 "expectedRatio": 3,
               },
@@ -61955,7 +62004,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1.border-default}",
+          "$value": "{basis.color.action-1.border-default}",
         },
         "border-hover": {
           "$extensions": {
@@ -61976,7 +62025,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
                     "nl.nldesignsystem.value-resolved-from": "{basis.color.action-2.bg-hover}",
                   },
                   "$type": "color",
-                  "$value": "{basis.color.accent-1.bg-hover}",
+                  "$value": "{basis.color.action-1.bg-hover}",
                 },
                 "expectedRatio": 3,
               },
@@ -61993,7 +62042,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1.border-hover}",
+          "$value": "{basis.color.action-1.border-hover}",
         },
         "border-subtle": {
           "$extensions": {
@@ -62010,7 +62059,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1.border-subtle}",
+          "$value": "{basis.color.action-1.border-subtle}",
         },
         "color-active": {
           "$extensions": {
@@ -62031,7 +62080,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
                     "nl.nldesignsystem.value-resolved-from": "{basis.color.action-2.bg-active}",
                   },
                   "$type": "color",
-                  "$value": "{basis.color.accent-1.bg-active}",
+                  "$value": "{basis.color.action-1.bg-active}",
                 },
                 "expectedRatio": 4.5,
               },
@@ -62048,7 +62097,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1.color-active}",
+          "$value": "{basis.color.action-1.color-active}",
         },
         "color-default": {
           "$extensions": {
@@ -62069,7 +62118,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
                     "nl.nldesignsystem.value-resolved-from": "{basis.color.action-2.bg-default}",
                   },
                   "$type": "color",
-                  "$value": "{basis.color.accent-1.bg-default}",
+                  "$value": "{basis.color.action-1.bg-default}",
                 },
                 "expectedRatio": 4.5,
               },
@@ -62086,7 +62135,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1.color-default}",
+          "$value": "{basis.color.action-1.color-default}",
         },
         "color-document": {
           "$extensions": {
@@ -62107,7 +62156,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
                     "nl.nldesignsystem.value-resolved-from": "{basis.color.action-2.bg-subtle}",
                   },
                   "$type": "color",
-                  "$value": "{basis.color.accent-1.bg-subtle}",
+                  "$value": "{basis.color.action-1.bg-subtle}",
                 },
                 "expectedRatio": 4.5,
               },
@@ -62124,7 +62173,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1.color-document}",
+          "$value": "{basis.color.action-1.color-document}",
         },
         "color-hover": {
           "$extensions": {
@@ -62145,7 +62194,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
                     "nl.nldesignsystem.value-resolved-from": "{basis.color.action-2.bg-hover}",
                   },
                   "$type": "color",
-                  "$value": "{basis.color.accent-1.bg-hover}",
+                  "$value": "{basis.color.action-1.bg-hover}",
                 },
                 "expectedRatio": 4.5,
               },
@@ -62162,7 +62211,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1.color-hover}",
+          "$value": "{basis.color.action-1.color-hover}",
         },
         "color-subtle": {
           "$extensions": {
@@ -62179,7 +62228,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1.color-subtle}",
+          "$value": "{basis.color.action-1.color-subtle}",
         },
       },
       "action-2-inverse": {
@@ -62198,7 +62247,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1-inverse.bg-active}",
+          "$value": "{basis.color.action-1-inverse.bg-active}",
         },
         "bg-default": {
           "$extensions": {
@@ -62215,7 +62264,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1-inverse.bg-default}",
+          "$value": "{basis.color.action-1-inverse.bg-default}",
         },
         "bg-document": {
           "$extensions": {
@@ -62232,7 +62281,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1-inverse.bg-document}",
+          "$value": "{basis.color.action-1-inverse.bg-document}",
         },
         "bg-hover": {
           "$extensions": {
@@ -62249,7 +62298,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1-inverse.bg-hover}",
+          "$value": "{basis.color.action-1-inverse.bg-hover}",
         },
         "bg-subtle": {
           "$extensions": {
@@ -62266,7 +62315,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1-inverse.bg-subtle}",
+          "$value": "{basis.color.action-1-inverse.bg-subtle}",
         },
         "border-active": {
           "$extensions": {
@@ -62287,7 +62336,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
                     "nl.nldesignsystem.value-resolved-from": "{basis.color.action-2-inverse.bg-active}",
                   },
                   "$type": "color",
-                  "$value": "{basis.color.accent-1-inverse.bg-active}",
+                  "$value": "{basis.color.action-1-inverse.bg-active}",
                 },
                 "expectedRatio": 3,
               },
@@ -62304,7 +62353,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1-inverse.border-active}",
+          "$value": "{basis.color.action-1-inverse.border-active}",
         },
         "border-default": {
           "$extensions": {
@@ -62325,7 +62374,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
                     "nl.nldesignsystem.value-resolved-from": "{basis.color.action-2-inverse.bg-default}",
                   },
                   "$type": "color",
-                  "$value": "{basis.color.accent-1-inverse.bg-default}",
+                  "$value": "{basis.color.action-1-inverse.bg-default}",
                 },
                 "expectedRatio": 3,
               },
@@ -62342,7 +62391,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1-inverse.border-default}",
+          "$value": "{basis.color.action-1-inverse.border-default}",
         },
         "border-hover": {
           "$extensions": {
@@ -62363,7 +62412,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
                     "nl.nldesignsystem.value-resolved-from": "{basis.color.action-2-inverse.bg-hover}",
                   },
                   "$type": "color",
-                  "$value": "{basis.color.accent-1-inverse.bg-hover}",
+                  "$value": "{basis.color.action-1-inverse.bg-hover}",
                 },
                 "expectedRatio": 3,
               },
@@ -62380,7 +62429,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1-inverse.border-hover}",
+          "$value": "{basis.color.action-1-inverse.border-hover}",
         },
         "border-subtle": {
           "$extensions": {
@@ -62397,7 +62446,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1-inverse.border-subtle}",
+          "$value": "{basis.color.action-1-inverse.border-subtle}",
         },
         "color-active": {
           "$extensions": {
@@ -62418,7 +62467,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
                     "nl.nldesignsystem.value-resolved-from": "{basis.color.action-2-inverse.bg-active}",
                   },
                   "$type": "color",
-                  "$value": "{basis.color.accent-1-inverse.bg-active}",
+                  "$value": "{basis.color.action-1-inverse.bg-active}",
                 },
                 "expectedRatio": 4.5,
               },
@@ -62435,7 +62484,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1-inverse.color-active}",
+          "$value": "{basis.color.action-1-inverse.color-active}",
         },
         "color-default": {
           "$extensions": {
@@ -62456,7 +62505,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
                     "nl.nldesignsystem.value-resolved-from": "{basis.color.action-2-inverse.bg-default}",
                   },
                   "$type": "color",
-                  "$value": "{basis.color.accent-1-inverse.bg-default}",
+                  "$value": "{basis.color.action-1-inverse.bg-default}",
                 },
                 "expectedRatio": 4.5,
               },
@@ -62473,7 +62522,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1-inverse.color-default}",
+          "$value": "{basis.color.action-1-inverse.color-default}",
         },
         "color-document": {
           "$extensions": {
@@ -62494,7 +62543,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
                     "nl.nldesignsystem.value-resolved-from": "{basis.color.action-2-inverse.bg-subtle}",
                   },
                   "$type": "color",
-                  "$value": "{basis.color.accent-1-inverse.bg-subtle}",
+                  "$value": "{basis.color.action-1-inverse.bg-subtle}",
                 },
                 "expectedRatio": 4.5,
               },
@@ -62511,7 +62560,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1-inverse.color-document}",
+          "$value": "{basis.color.action-1-inverse.color-document}",
         },
         "color-hover": {
           "$extensions": {
@@ -62532,7 +62581,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
                     "nl.nldesignsystem.value-resolved-from": "{basis.color.action-2-inverse.bg-hover}",
                   },
                   "$type": "color",
-                  "$value": "{basis.color.accent-1-inverse.bg-hover}",
+                  "$value": "{basis.color.action-1-inverse.bg-hover}",
                 },
                 "expectedRatio": 4.5,
               },
@@ -62549,7 +62598,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1-inverse.color-hover}",
+          "$value": "{basis.color.action-1-inverse.color-hover}",
         },
         "color-subtle": {
           "$extensions": {
@@ -62566,7 +62615,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
           },
           "$type": "color",
-          "$value": "{basis.color.accent-1-inverse.color-subtle}",
+          "$value": "{basis.color.action-1-inverse.color-subtle}",
         },
       },
       "default": {
@@ -89597,120 +89646,6 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
       },
     },
   },
-  "tokenSetOrder": [
-    "brand",
-    "common",
-    "components/accordion",
-    "components/action-group",
-    "components/alert",
-    "components/avatar",
-    "components/backdrop",
-    "components/blockquote",
-    "components/breadcrumb-nav/amsterdam",
-    "components/breadcrumb-nav/utrecht",
-    "components/breadcrumb-nav/todo",
-    "components/button/nl",
-    "components/button/utrecht",
-    "components/calendar",
-    "components/card-as-link/amsterdam",
-    "components/card-as-link/todo",
-    "components/checkbox",
-    "components/code/nl",
-    "components/code/utrecht",
-    "components/code-block/nl",
-    "components/code-block/utrecht",
-    "components/color-sample/nl",
-    "components/color-sample/utrecht",
-    "components/contact-timeline",
-    "components/data-badge/nl",
-    "components/data-badge/utrecht",
-    "components/data-summary",
-    "components/date-input",
-    "components/description-list",
-    "components/drawer/utrecht",
-    "components/drawer/todo",
-    "components/document",
-    "components/dot-badge",
-    "components/fieldset",
-    "components/figure/amsterdam",
-    "components/figure/utrecht",
-    "components/file",
-    "components/file-input",
-    "components/form-field",
-    "components/form-field-description/nl",
-    "components/form-field-description/utrecht",
-    "components/form-field-error-message/nl",
-    "components/form-field-error-message/utrecht",
-    "components/form-field-label",
-    "components/form-field-label-suffix",
-    "components/form-summary",
-    "components/grid",
-    "components/heading/nl",
-    "components/heading/amsterdam",
-    "components/heading-1",
-    "components/heading-2",
-    "components/heading-3",
-    "components/heading-4",
-    "components/heading-5",
-    "components/heading-6",
-    "components/icon",
-    "components/icon-button/amsterdam",
-    "components/icon-button/denhaag",
-    "components/image",
-    "components/link/nl",
-    "components/link/utrecht",
-    "components/link-list",
-    "components/login-link",
-    "components/logo",
-    "components/mark/nl",
-    "components/mark/utrecht",
-    "components/modal-dialog",
-    "components/navigation-bar",
-    "components/navigation-list",
-    "components/note",
-    "components/number-badge/nl",
-    "components/number-badge/utrecht",
-    "components/ordered-list",
-    "components/page-body",
-    "components/page-number-navigation/utrecht",
-    "components/page-number-navigation/todo",
-    "components/paragraph/nl",
-    "components/paragraph/utrecht",
-    "components/password-input",
-    "components/pre-heading",
-    "components/progress-list/den-haag",
-    "components/progress-list/todo",
-    "components/radio-button",
-    "components/root",
-    "components/select",
-    "components/separator",
-    "components/side-navigation",
-    "components/skip-link/nl",
-    "components/skip-link/utrecht",
-    "components/status-badge/utrecht",
-    "components/status-badge/todo",
-    "components/step-marker",
-    "components/switch",
-    "components/table",
-    "components/tabs/amsterdam",
-    "components/tabs/den-haag",
-    "components/task-card",
-    "components/task-list",
-    "components/task-navigation",
-    "components/text-area",
-    "components/text-input",
-    "components/toolbar-button",
-    "components/unordered-list",
-    "components/body",
-    "components/page-header/amsterdam",
-    "components/page-header/utrecht",
-    "components/page-footer/amsterdam",
-    "components/page-footer/utrecht",
-    "components/article",
-    "components/listbox",
-    "color-scheme-dark/common",
-    "color-scheme-dark/components/progress-list/todo",
-  ],
   "utrecht": {
     "accordion": {
       "button": {
