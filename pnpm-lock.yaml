@@ -310,8 +310,8 @@ importers:
         specifier: 2.2.3
         version: 2.2.3(@babel/runtime@7.29.10)(react@19.3.1)
       '@nl-design-system-unstable/start-design-tokens':
-        specifier: 9.2.0
-        version: 9.2.0
+        specifier: 10.0.0
+        version: 10.0.0
       '@utrecht/fieldset-react':
         specifier: 1.0.13
         version: 1.0.13(@babel/runtime@7.29.10)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -494,8 +494,8 @@ importers:
         specifier: 0.1.2
         version: 0.1.2
       '@nl-design-system-unstable/start-design-tokens':
-        specifier: 9.2.0
-        version: 9.2.0
+        specifier: 10.0.0
+        version: 10.0.0
       '@types/dlv':
         specifier: 1.1.5
         version: 1.1.5
@@ -594,8 +594,8 @@ importers:
         specifier: 3.1.1
         version: 3.1.1
       '@nl-design-system-unstable/start-design-tokens':
-        specifier: 9.2.0
-        version: 9.2.0
+        specifier: 10.0.0
+        version: 10.0.0
       '@nl-design-system-unstable/voorbeeld-design-tokens':
         specifier: 15.0.0
         version: 15.0.0
@@ -664,10 +664,10 @@ importers:
         version: 9.1.0
       '@nl-design-system-unstable/documentation':
         specifier: 2.2.1
-        version: 2.2.1(@babel/runtime@7.29.10)(@types/react@19.3.3)(@vitest/browser@5.1.2)(date-fns@2.30.0)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+        version: 2.2.1(@babel/runtime@7.29.10)(@types/react@19.3.3)(@vitest/browser@5.1.2(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2))(date-fns@2.30.0)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
       '@nl-design-system-unstable/start-design-tokens':
-        specifier: 9.2.0
-        version: 9.2.0
+        specifier: 10.0.0
+        version: 10.0.0
       '@projectwallace/color-sorter':
         specifier: 9.0.0
         version: 9.0.0
@@ -899,8 +899,8 @@ importers:
         specifier: workspace:*
         version: link:../theme-wizard-app
       '@nl-design-system-unstable/start-design-tokens':
-        specifier: 9.2.0
-        version: 9.2.0
+        specifier: 10.0.0
+        version: 10.0.0
       '@tabler/icons-react':
         specifier: 3.55.0
         version: 3.55.0(react@19.3.1)
@@ -1153,8 +1153,8 @@ importers:
         specifier: 0.9.12
         version: 0.9.12(@emnapi/runtime@1.11.3)(prettier-plugin-astro@1.1.2(prettier@3.10.1))(prettier@3.10.1)(typescript@6.0.3)
       '@nl-design-system-unstable/start-design-tokens':
-        specifier: 9.2.0
-        version: 9.2.0
+        specifier: 10.0.0
+        version: 10.0.0
       '@playwright/test':
         specifier: 1.65.1
         version: 1.65.1
@@ -2935,8 +2935,8 @@ packages:
   '@nl-design-system-unstable/leiden-design-tokens@3.1.1':
     resolution: {integrity: sha512-4+iBybj9VgnBkepCJq3oG0Z9jOPAbps5VrdKMihk+V3+hNefkButxUaFD9X05ulk3X6Y2FoyPRomoQIGsft7cA==}
 
-  '@nl-design-system-unstable/start-design-tokens@9.2.0':
-    resolution: {integrity: sha512-fau9qn6Hracy8mGa2Jhntgw1ul4WqgW/OBYZZ0Q1mY6RwhAXQrBzqxgF2TCy6OM33I49+LcOmuCAbJ30QqUjKA==}
+  '@nl-design-system-unstable/start-design-tokens@10.0.0':
+    resolution: {integrity: sha512-oYHN6jRuWEXVh0JFlDjN/kyrjNuOHcfvHZOPq+GcHk4MuLPGNbFSAjaV/CR/rxZO2A7rVTZjG4++yNlWQZxZmw==}
 
   '@nl-design-system-unstable/voorbeeld-design-tokens@15.0.0':
     resolution: {integrity: sha512-ch2u509e4Sih88MM1PqWw0DZ/NYAjiCsIFE9OutBCOhZ1A12sHni9tdB7TGIiJujTUjJfjWwC++Ym8jhBcHQJQ==}
@@ -11440,7 +11440,7 @@ snapshots:
       dlv: 1.1.3
       zod: 4.3.6
 
-  '@nl-design-system-community/documentation-components@2.0.0(@babel/runtime@7.29.10)(@types/react@19.3.3)(@vitest/browser@5.1.2)(date-fns@2.30.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)':
+  '@nl-design-system-community/documentation-components@2.0.0(@babel/runtime@7.29.10)(@types/react@19.3.3)(@vitest/browser@5.1.2(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2))(date-fns@2.30.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
       '@amsterdam/design-system-css': 4.4.0
       '@amsterdam/design-system-react': 4.4.0(@amsterdam/design-system-css@4.4.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -11472,7 +11472,7 @@ snapshots:
       '@nl-design-system-community/ma-task-list-css': 0.1.0
       '@nl-design-system-community/ma-task-list-react': 0.1.0(@babel/runtime@7.29.10)(react@18.3.1)
       '@rijkshuisstijl-community/card-css': 1.0.0
-      '@rijkshuisstijl-community/card-react': 1.0.0(@babel/runtime@7.29.10)(@vitest/browser@5.1.2)(date-fns@2.30.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      '@rijkshuisstijl-community/card-react': 1.0.0(@babel/runtime@7.29.10)(@vitest/browser@5.1.2(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2))(date-fns@2.30.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
       '@tabler/icons-react': 3.36.1(react@18.3.1)
       '@utrecht/accordion-css': 4.0.1
       '@utrecht/action-group-css': 4.0.1
@@ -11614,7 +11614,7 @@ snapshots:
 
   '@nl-design-system-unstable/basis-design-tokens@3.1.1': {}
 
-  '@nl-design-system-unstable/documentation@2.2.1(@babel/runtime@7.29.10)(@types/react@19.3.3)(@vitest/browser@5.1.2)(date-fns@2.30.0)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)':
+  '@nl-design-system-unstable/documentation@2.2.1(@babel/runtime@7.29.10)(@types/react@19.3.3)(@vitest/browser@5.1.2(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2))(date-fns@2.30.0)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
       '@nl-design-system-candidate/button-docs': 1.0.2
       '@nl-design-system-candidate/button-tokens': 1.0.0
@@ -11641,7 +11641,7 @@ snapshots:
       '@nl-design-system-candidate/paragraph-tokens': 1.1.3
       '@nl-design-system-candidate/skip-link-docs': 1.2.1
       '@nl-design-system-candidate/skip-link-tokens': 1.0.4
-      '@nl-design-system-community/documentation-components': 2.0.0(@babel/runtime@7.29.10)(@types/react@19.3.3)(@vitest/browser@5.1.2)(date-fns@2.30.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      '@nl-design-system-community/documentation-components': 2.0.0(@babel/runtime@7.29.10)(@types/react@19.3.3)(@vitest/browser@5.1.2(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2))(date-fns@2.30.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
       '@nl-design-system-unstable/basis-design-tokens': 3.1.1
       '@nl-design-system/component-progress': 1.1.21
       clsx: 2.1.1
@@ -11662,7 +11662,7 @@ snapshots:
 
   '@nl-design-system-unstable/leiden-design-tokens@3.1.1': {}
 
-  '@nl-design-system-unstable/start-design-tokens@9.2.0': {}
+  '@nl-design-system-unstable/start-design-tokens@10.0.0': {}
 
   '@nl-design-system-unstable/voorbeeld-design-tokens@15.0.0': {}
 
@@ -11993,10 +11993,10 @@ snapshots:
 
   '@rijkshuisstijl-community/card-css@1.0.0': {}
 
-  '@rijkshuisstijl-community/card-react@1.0.0(@babel/runtime@7.29.10)(@vitest/browser@5.1.2)(date-fns@2.30.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)':
+  '@rijkshuisstijl-community/card-react@1.0.0(@babel/runtime@7.29.10)(@vitest/browser@5.1.2(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2))(date-fns@2.30.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
       '@rijkshuisstijl-community/card-css': 1.0.0
-      '@rijkshuisstijl-community/link-react': 1.0.1(@babel/runtime@7.29.10)(@vitest/browser@5.1.2)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      '@rijkshuisstijl-community/link-react': 1.0.1(@babel/runtime@7.29.10)(@vitest/browser@5.1.2(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
       '@utrecht/component-library-react': 13.0.1(@babel/runtime@7.29.10)(date-fns@2.30.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -12012,12 +12012,12 @@ snapshots:
 
   '@rijkshuisstijl-community/link-css@1.0.1': {}
 
-  '@rijkshuisstijl-community/link-react@1.0.1(@babel/runtime@7.29.10)(@vitest/browser@5.1.2)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)':
+  '@rijkshuisstijl-community/link-react@1.0.1(@babel/runtime@7.29.10)(@vitest/browser@5.1.2(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
       '@nl-design-system-candidate/link-react': 1.1.8(@babel/runtime@7.29.10)(react@18.3.1)
       '@rijkshuisstijl-community/link-css': 1.0.1
       '@vitejs/plugin-react': 4.7.0(supports-color@7.2.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))
-      '@vitest/coverage-v8': 3.2.4(@vitest/browser@5.1.2)(supports-color@7.2.0)(vitest@5.1.2)
+      '@vitest/coverage-v8': 3.2.4(@vitest/browser@5.1.2(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2))(supports-color@7.2.0)(vitest@5.1.2)
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
     transitivePeerDependencies:
@@ -14436,7 +14436,7 @@ snapshots:
       - utf-8-validate
       - vite
 
-  '@vitest/coverage-v8@3.2.4(@vitest/browser@5.1.2)(supports-color@7.2.0)(vitest@5.1.2)':
+  '@vitest/coverage-v8@3.2.4(@vitest/browser@5.1.2(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2))(supports-color@7.2.0)(vitest@5.1.2)':
     dependencies:
       '@ampproject/remapping': 2.3.0
       '@bcoe/v8-coverage': 1.0.2
