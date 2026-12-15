@@ -31,7 +31,7 @@
     "directory": "packages/design-tokens-schema"
   },
   "scripts": {
-    "test": "vitest",
+    "test": "vitest run",
     "dev": "vite build --watch --emptyOutDir false",
     "test-coverage": "vitest run --coverage",
     "build": "vite build",
