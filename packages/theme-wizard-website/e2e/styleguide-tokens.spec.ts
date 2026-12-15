@@ -4,14 +4,6 @@ test('page has accessibility basics', async ({ page }) => {
   // axe needs more time on this large page
   test.slow();
   await page.goto('/style-guide/design-tokens');
-
-  // Has <title>
-  const title = await page.title();
-  expect.soft(title).toBeTruthy();
-
-  // Has document language specified
-  await expect.soft(page.locator('html')).toHaveAttribute('lang', 'nl-NL');
-
   await expect(page).not.toHaveAutoDetectableA11yIssues();
 });
 

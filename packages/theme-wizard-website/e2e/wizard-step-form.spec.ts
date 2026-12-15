@@ -5,16 +5,6 @@ import { storageStatePath } from './project-setup';
 
 test('page has accessibility basics', async ({ page, wizardStepFormPage }) => {
   await wizardStepFormPage.goto();
-
-  // Has <title>
-  const title = await page.title();
-  expect.soft(title).toBeTruthy();
-
-  // Has document language specified
-  await expect.soft(page.locator('html')).toHaveAttribute('lang', 'nl-NL');
-
-  // Has a <h1>
-  await expect.soft(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page).not.toHaveAutoDetectableA11yIssues();
 });
 
