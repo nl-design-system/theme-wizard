@@ -87,6 +87,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
     "@nl-design-system-unstable/start-design-tokens": "10.0.0",
     "@playwright/test": "1.65.1",
     "@types/dlv": "1.1.5",

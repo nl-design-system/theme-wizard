@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures/fixtures';
 
-test('page has accessibility basics', async ({ basisTokensPage }) => {
+test('page has accessibility basics', async ({ basisTokensPage, page }) => {
   await basisTokensPage.goto();
 
   // Has <title>
@@ -9,4 +9,6 @@ test('page has accessibility basics', async ({ basisTokensPage }) => {
 
   // Has document language specified
   await expect(basisTokensPage.page.locator('html')).toHaveAttribute('lang', 'nl-NL');
+
+  await expect(page).not.toHaveAutoDetectableA11yIssues();
 });
