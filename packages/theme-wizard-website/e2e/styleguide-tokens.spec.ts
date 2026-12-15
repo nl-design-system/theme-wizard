@@ -1,6 +1,8 @@
 import { test, expect } from './fixtures/fixtures';
 
 test('page has accessibility basics', async ({ page }) => {
+  // axe needs more time on this large page
+  test.slow();
   await page.goto('/style-guide/design-tokens');
 
   // Has <title>
@@ -9,6 +11,8 @@ test('page has accessibility basics', async ({ page }) => {
 
   // Has document language specified
   await expect.soft(page.locator('html')).toHaveAttribute('lang', 'nl-NL');
+
+  await expect(page).not.toHaveAutoDetectableA11yIssues();
 });
 
 test('shows sidebar with all styleguide pages', async ({ page }) => {

@@ -14,6 +14,8 @@ test('Accessibility basics', async ({ page }) => {
 
   // Page has an <h1>
   await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+
+  await expect(page).not.toHaveAutoDetectableA11yIssues();
 });
 
 test('choosing "Met de huisstijl van een website" redirects to the scraper page', async ({ page, scraperPage }) => {
