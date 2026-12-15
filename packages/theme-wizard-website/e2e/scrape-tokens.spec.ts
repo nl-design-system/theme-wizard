@@ -14,6 +14,8 @@ test('Accessibility basics', async ({ page }) => {
 
   // Has a <h1>
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+  await expect(page).not.toHaveAutoDetectableA11yIssues();
 });
 
 test('Allows going to the wizard without scraping', async ({ page, wizardIndexPage }) => {

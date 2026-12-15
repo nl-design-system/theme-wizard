@@ -74,10 +74,12 @@ const breadCrumbNavigationItems = getBreadcrumbNavigationItems(navigationItems);
           ) : null}
 
           {backLink ? (
-            <a class="nl-link wizard-back-link" href={backLink?.href ?? './'} slot="breadcrumb">
-              <IconArrowLeft />
-              {backLink?.label ?? 'Naar overzicht'}
-            </a>
+            <nav aria-labelledby="wizard-back-link" slot="breadcrumb">
+              <a class="nl-link wizard-back-link" id="wizard-back-link" href={backLink?.href ?? './'}>
+                <IconArrowLeft />
+                {backLink?.label ?? 'Naar overzicht'}
+              </a>
+            </nav>
           ) : null}
 
           {subNavigationItems && subNavigationItems.length > 0 ? (

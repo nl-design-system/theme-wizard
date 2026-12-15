@@ -15,6 +15,8 @@ test('page has accessibility basics', async ({ page }) => {
 
   // Has a title
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+  await expect(page).not.toHaveAutoDetectableA11yIssues();
 });
 
 test.describe('shows sidebar with all components', () => {
