@@ -1,5 +1,6 @@
 import linkCSS from '@nl-design-system-candidate/link-css/link.css?inline';
 import paragraphCSS from '@nl-design-system-candidate/paragraph-css/paragraph.css?inline';
+import srOnly from '@nl-design-system-community/clippy-components/lib/sr-only';
 import '../wizard-logo';
 import { LitElement, html, unsafeCSS } from 'lit';
 import { customElement } from 'lit/decorators.js';
@@ -16,7 +17,7 @@ declare global {
 
 @customElement(tag)
 export class WizardPageFooter extends LitElement {
-  static override readonly styles = [unsafeCSS(paragraphCSS), unsafeCSS(linkCSS), styles];
+  static override readonly styles = [unsafeCSS(paragraphCSS), unsafeCSS(linkCSS), styles, srOnly];
 
   override render() {
     return html`
@@ -27,7 +28,8 @@ export class WizardPageFooter extends LitElement {
         <div class="wizard-page-footer__about">
           <p class="nl-paragraph">${t('footer.colophon.about')}</p>
         </div>
-        <nav class="wizard-page-footer__nav">
+        <nav class="wizard-page-footer__nav" aria-labelledby="footer-nav-colophon">
+          <span id="footer-nav-colophon" class="sr-only">${t('footer.colophon.label')}</span>
           <a class="wizard-page-footer__nav-link | nl-link" href="https://nldesignsystem.nl/project/kernteam/">
             ${t('footer.colophon.contact')}
           </a>
@@ -41,7 +43,8 @@ export class WizardPageFooter extends LitElement {
             ${t('footer.colophon.accessibilityStatement')}
           </a>
         </nav>
-        <nav class="wizard-page-footer__nav">
+        <nav class="wizard-page-footer__nav" aria-labelledby="footer-nav-other-links">
+          <span id="footer-nav-other-links" class="sr-only">${t('footer.otherLinks.label')}</span>
           <a class="wizard-page-footer__nav-link | nl-link" href="/validate-tokens">
             ${t('footer.otherLinks.validateTokens')}
           </a>

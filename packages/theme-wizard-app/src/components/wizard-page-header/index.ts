@@ -64,7 +64,11 @@ export class WizardPageHeader extends LitElement {
 
     return html`
       <clippy-page-header variant="compact">
-        <clippy-navigation-bar .items=${parsedNavigationItems} slot="navigation-bar"></clippy-navigation-bar>
+        <clippy-navigation-bar
+          label=${t('nav.label')}
+          .items=${parsedNavigationItems}
+          slot="navigation-bar"
+        ></clippy-navigation-bar>
         <clippy-side-navigation .items=${this.navigationItems} slot="navigation-drawer"></clippy-side-navigation>
         <a class="wizard-page-header__logo" href="/" slot="logo">
           <wizard-logo></wizard-logo>
