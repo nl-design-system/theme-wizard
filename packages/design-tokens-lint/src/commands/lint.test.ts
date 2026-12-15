@@ -1,214 +1,224 @@
-import { prepareEnvironment } from '@gmrchk/cli-testing-library';
 import startTokens from '@nl-design-system-unstable/start-design-tokens/dist/tokens.json';
 import { renderStringToFrames } from 'ansivision';
 import { dset } from 'dset';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { x } from 'tinyexec';
+import { describe, expect, it, onTestFinished } from 'vitest';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const srcIndex = path.resolve(__dirname, '../index.ts');
 const nodeExec = process.execPath;
 
+async function createTempDir() {
+  const testDir = await mkdtemp(path.join(os.tmpdir(), 'design-tokens-lint-'));
+  onTestFinished(() => rm(testDir, { force: true, recursive: true }));
+  return testDir;
+}
+
 it('exits 0 and prints success for valid tokens', async () => {
-  const { cleanup, execute, writeFile } = await prepareEnvironment();
-  await writeFile('tokens.json', JSON.stringify(startTokens));
+  const testDir = await createTempDir();
+  await writeFile(path.join(testDir, 'tokens.json'), JSON.stringify(startTokens));
 
-  const { code, stderr, stdout } = await execute(nodeExec, `${srcIndex} tokens.json`);
+  const { exitCode, stderr, stdout } = await x(nodeExec, [srcIndex, 'tokens.json'], { nodeOptions: { cwd: testDir } });
 
-  expect(code).toBe(0);
-  expect(stderr).toEqual([]);
-  const frames = await renderStringToFrames(stdout.join(' '));
-  expect(frames).toMatchSnapshot();
-
-  await cleanup();
+  expect(exitCode).toBe(0);
+  expect(stderr).toBe('');
+  const frames = await renderStringToFrames(stdout.trimEnd());
+  expect(frames).toMatchInlineSnapshot(`
+    [
+      "✓ No issues found",
+    ]
+  `);
 });
 
 it('exits 1 and prints issues for invalid tokens', async () => {
-  const { cleanup, execute, writeFile } = await prepareEnvironment();
+  const testDir = await createTempDir();
 
   const bad = structuredClone(startTokens) as Record<string, unknown>;
   dset(bad, 'basis.color.transparent.$value', '{this.does.not.exist}');
-  await writeFile('tokens.json', JSON.stringify(bad));
+  await writeFile(path.join(testDir, 'tokens.json'), JSON.stringify(bad));
 
-  const { code, stderr, stdout } = await execute(nodeExec, `${srcIndex} tokens.json`);
+  const { exitCode, stderr, stdout } = await x(nodeExec, [srcIndex, 'tokens.json'], { nodeOptions: { cwd: testDir } });
 
-  expect(code).toBe(1);
+  expect(exitCode).toBe(1);
   expect(stderr.length).toBeGreaterThan(0);
-  const frames = await renderStringToFrames(stderr.join('\n'));
-  expect(frames).toMatchSnapshot();
-  expect(stdout).toEqual([]);
-
-  await cleanup();
+  const frames = await renderStringToFrames(stderr.trimEnd());
+  expect(frames).toMatchInlineSnapshot(`
+    [
+      "✗ 1 issue found:
+    • basis.color.transparent: Invalid token reference: can not find "this.does.not.exist"",
+    ]
+  `);
+  expect(stdout).toBe('');
 });
 
 it('exits 1 with usage message when no file is given', async () => {
-  const { cleanup, execute } = await prepareEnvironment();
+  const testDir = await createTempDir();
 
-  const { code, stderr } = await execute(nodeExec, srcIndex);
+  const { exitCode, stderr } = await x(nodeExec, [srcIndex], { nodeOptions: { cwd: testDir } });
 
-  expect(code).toBe(1);
-  expect(stderr.join(' ')).toContain('no input files provided');
-
-  await cleanup();
+  expect(exitCode).toBe(1);
+  expect(stderr).toContain('no input files provided');
 });
 
 it('merges multiple files and exits 0 when all are valid', async () => {
-  const { cleanup, execute, writeFile } = await prepareEnvironment();
+  const testDir = await createTempDir();
   const half = Object.fromEntries(Object.entries(startTokens).slice(0, 1));
   const other = Object.fromEntries(Object.entries(startTokens).slice(1));
-  await writeFile('a.json', JSON.stringify(half));
-  await writeFile('b.json', JSON.stringify(other));
+  await writeFile(path.join(testDir, 'a.json'), JSON.stringify(half));
+  await writeFile(path.join(testDir, 'b.json'), JSON.stringify(other));
 
-  const { code, stderr } = await execute(nodeExec, `${srcIndex} a.json b.json`);
+  const { exitCode, stderr } = await x(nodeExec, [srcIndex, 'a.json', 'b.json'], { nodeOptions: { cwd: testDir } });
 
-  expect(code).toBe(0);
-  expect(stderr).toEqual([]);
-
-  await cleanup();
+  expect(exitCode).toBe(0);
+  expect(stderr).toBe('');
 });
 
 it('--verbose writes step messages to stderr', async () => {
-  const { cleanup, execute, writeFile } = await prepareEnvironment();
-  await writeFile('tokens.json', JSON.stringify(startTokens));
+  const testDir = await createTempDir();
+  await writeFile(path.join(testDir, 'tokens.json'), JSON.stringify(startTokens));
 
-  const { code, stderr } = await execute(nodeExec, `${srcIndex} --verbose tokens.json`);
+  const { exitCode, stderr } = await x(nodeExec, [srcIndex, '--verbose', 'tokens.json'], {
+    nodeOptions: { cwd: testDir },
+  });
 
-  expect(code).toBe(0);
-  expect(stderr.join(' ')).toContain('Loading');
-  expect(stderr.join(' ')).toContain('Validating tokens');
-
-  await cleanup();
+  expect(exitCode).toBe(0);
+  expect(stderr).toContain('Loading');
+  expect(stderr).toContain('Validating tokens');
 });
 
 it('--debug writes intermediate JSON to stderr', async () => {
-  const { cleanup, execute, writeFile } = await prepareEnvironment();
-  await writeFile('tokens.json', JSON.stringify({ basis: startTokens.basis }));
+  const testDir = await createTempDir();
+  await writeFile(path.join(testDir, 'tokens.json'), JSON.stringify({ basis: startTokens.basis }));
 
-  const { stderr } = await execute(nodeExec, `${srcIndex} --debug tokens.json`);
+  const { stderr } = await x(nodeExec, [srcIndex, '--debug', 'tokens.json'], { nodeOptions: { cwd: testDir } });
 
-  expect(stderr.join(' ')).toContain('Parsed JSON:');
-
-  await cleanup();
+  expect(stderr).toContain('Parsed JSON:');
 });
 
 it('--exclude-parent-keys validates tokens wrapped in a layer', async () => {
-  const { cleanup, execute, writeFile } = await prepareEnvironment();
+  const testDir = await createTempDir();
   const layered = { 'my-layer': startTokens };
-  await writeFile('tokens.json', JSON.stringify(layered));
+  await writeFile(path.join(testDir, 'tokens.json'), JSON.stringify(layered));
 
-  const { code } = await execute(nodeExec, `${srcIndex} --exclude-parent-keys tokens.json`);
+  const { exitCode } = await x(nodeExec, [srcIndex, '--exclude-parent-keys', 'tokens.json'], {
+    nodeOptions: { cwd: testDir },
+  });
 
-  expect(code).toBe(0);
-
-  await cleanup();
+  expect(exitCode).toBe(0);
 });
 
 describe('--out', () => {
   it.each(['-o', '--out'])('%s writes result JSON to file on success', async (flag) => {
-    const { cleanup, execute, readFile, writeFile } = await prepareEnvironment();
-    await writeFile('tokens.json', JSON.stringify(startTokens));
+    const testDir = await createTempDir();
+    await writeFile(path.join(testDir, 'tokens.json'), JSON.stringify(startTokens));
 
-    const { code, stderr, stdout } = await execute(nodeExec, `${srcIndex} ${flag} result.json tokens.json`);
+    const { exitCode, stderr, stdout } = await x(nodeExec, [srcIndex, flag, 'result.json', 'tokens.json'], {
+      nodeOptions: { cwd: testDir },
+    });
 
-    expect(code).toBe(0);
-    expect(stderr).toEqual([]);
-    const frames = await renderStringToFrames(stdout.join(' '));
-    expect(frames).toMatchSnapshot();
-    const written = JSON.parse(await readFile('result.json'));
+    expect(exitCode).toBe(0);
+    expect(stderr).toBe('');
+    const frames = await renderStringToFrames(stdout.trimEnd());
+    expect(frames).toMatchInlineSnapshot(`
+      [
+        "✓ No issues found",
+      ]
+    `);
+    const written = JSON.parse(await readFile(path.join(testDir, 'result.json'), 'utf8'));
     expect(written.success).toBe(true);
-
-    await cleanup();
   });
 
   it('--out writes result JSON with issues on failure', async () => {
-    const { cleanup, execute, readFile, writeFile } = await prepareEnvironment();
+    const testDir = await createTempDir();
     const bad = structuredClone(startTokens) as Record<string, unknown>;
     dset(bad, 'basis.color.transparent.$value', '{this.does.not.exist}');
-    await writeFile('tokens.json', JSON.stringify(bad));
+    await writeFile(path.join(testDir, 'tokens.json'), JSON.stringify(bad));
 
-    const { code, stderr, stdout } = await execute(nodeExec, `${srcIndex} --out result.json tokens.json`);
+    const { exitCode, stderr, stdout } = await x(nodeExec, [srcIndex, '--out', 'result.json', 'tokens.json'], {
+      nodeOptions: { cwd: testDir },
+    });
 
-    expect(code).toBe(1);
+    expect(exitCode).toBe(1);
     expect(stderr.length).toBeGreaterThan(0);
-    expect(stdout).toEqual([]);
-    const written = JSON.parse(await readFile('result.json'));
+    expect(stdout).toBe('');
+    const written = JSON.parse(await readFile(path.join(testDir, 'result.json'), 'utf8'));
     expect(written.success).toBe(false);
     expect(written.issues.length).toBeGreaterThan(0);
-
-    await cleanup();
   });
 
   it('--out exits 1 when output path is not writable', async () => {
-    const { cleanup, execute, writeFile } = await prepareEnvironment();
-    await writeFile('tokens.json', JSON.stringify(startTokens));
+    const testDir = await createTempDir();
+    await writeFile(path.join(testDir, 'tokens.json'), JSON.stringify(startTokens));
 
-    const { code, stderr, stdout } = await execute(
+    const { exitCode, stderr, stdout } = await x(
       nodeExec,
-      `${srcIndex} --out /nonexistent/dir/result.json tokens.json`,
+      [srcIndex, '--out', '/nonexistent/dir/result.json', 'tokens.json'],
+      { nodeOptions: { cwd: testDir } },
     );
 
-    expect(code).toBe(1);
-    expect(stderr.join(' ')).toContain('could not write output file');
-    expect(stdout).toEqual([]);
-
-    await cleanup();
+    expect(exitCode).toBe(1);
+    expect(stderr).toContain('could not write output file');
+    expect(stdout).toBe('');
   });
 });
 
 describe('--max-errors', () => {
   it('exits 0 and still prints issues when issue count is below the limit', async () => {
-    const { cleanup, execute, writeFile } = await prepareEnvironment();
+    const testDir = await createTempDir();
     const bad = structuredClone(startTokens) as Record<string, unknown>;
     dset(bad, 'basis.color.transparent.$value', '{this.does.not.exist}');
-    await writeFile('tokens.json', JSON.stringify(bad));
+    await writeFile(path.join(testDir, 'tokens.json'), JSON.stringify(bad));
 
-    const { code, stderr, stdout } = await execute(nodeExec, `${srcIndex} --max-errors=2 tokens.json`);
+    const { exitCode, stderr, stdout } = await x(nodeExec, [srcIndex, '--max-errors=2', 'tokens.json'], {
+      nodeOptions: { cwd: testDir },
+    });
 
-    expect(code).toBe(0);
-    expect(stderr.join(' ')).toContain('1 issue found');
-    expect(stdout).toEqual([]);
-
-    await cleanup();
+    expect(exitCode).toBe(0);
+    expect(stderr).toContain('1 issue found');
+    expect(stdout).toBe('');
   });
 
   it('exits 0 when issue count equals the limit', async () => {
-    const { cleanup, execute, writeFile } = await prepareEnvironment();
+    const testDir = await createTempDir();
     const bad = structuredClone(startTokens) as Record<string, unknown>;
     dset(bad, 'basis.color.transparent.$value', '{this.does.not.exist}');
-    await writeFile('tokens.json', JSON.stringify(bad));
+    await writeFile(path.join(testDir, 'tokens.json'), JSON.stringify(bad));
 
-    const { code, stderr } = await execute(nodeExec, `${srcIndex} --max-errors 1 tokens.json`);
+    const { exitCode, stderr } = await x(nodeExec, [srcIndex, '--max-errors', '1', 'tokens.json'], {
+      nodeOptions: { cwd: testDir },
+    });
 
-    expect(code).toBe(0);
-    expect(stderr.join(' ')).toContain('this.does.not.exist');
-
-    await cleanup();
+    expect(exitCode).toBe(0);
+    expect(stderr).toContain('this.does.not.exist');
   });
 
   it('exits 1 when issue count exceeds the limit', async () => {
-    const { cleanup, execute, writeFile } = await prepareEnvironment();
+    const testDir = await createTempDir();
     const bad = structuredClone(startTokens) as Record<string, unknown>;
     dset(bad, 'basis.color.transparent.$value', '{this.does.not.exist}');
-    await writeFile('tokens.json', JSON.stringify(bad));
+    await writeFile(path.join(testDir, 'tokens.json'), JSON.stringify(bad));
 
-    const { code, stderr } = await execute(nodeExec, `${srcIndex} --max-errors=0 tokens.json`);
+    const { exitCode, stderr } = await x(nodeExec, [srcIndex, '--max-errors=0', 'tokens.json'], {
+      nodeOptions: { cwd: testDir },
+    });
 
-    expect(code).toBe(1);
-    expect(stderr.join(' ')).toContain('1 issue found');
-
-    await cleanup();
+    expect(exitCode).toBe(1);
+    expect(stderr).toContain('1 issue found');
   });
 
   it.each(['-1', '1.5', 'abc'])('exits 1 for invalid value %s', async (value) => {
-    const { cleanup, execute, writeFile } = await prepareEnvironment();
-    await writeFile('tokens.json', JSON.stringify(startTokens));
+    const testDir = await createTempDir();
+    await writeFile(path.join(testDir, 'tokens.json'), JSON.stringify(startTokens));
 
-    const { code, stderr } = await execute(nodeExec, `${srcIndex} --max-errors=${value} tokens.json`);
+    const { exitCode, stderr } = await x(nodeExec, [srcIndex, `--max-errors=${value}`, 'tokens.json'], {
+      nodeOptions: { cwd: testDir },
+    });
 
-    expect(code).toBe(1);
-    expect(stderr.join(' ')).toContain('--max-errors must be a non-negative integer');
-
-    await cleanup();
+    expect(exitCode).toBe(1);
+    expect(stderr).toContain('--max-errors must be a non-negative integer');
   });
 });

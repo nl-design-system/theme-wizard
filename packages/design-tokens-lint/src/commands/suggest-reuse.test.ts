@@ -1,25 +1,35 @@
 import type { BaseDesignToken } from '@nl-design-system-community/design-tokens-schema';
-import { prepareEnvironment } from '@gmrchk/cli-testing-library';
 import startTokens from '@nl-design-system-unstable/start-design-tokens/dist/tokens.json';
 import dlv from 'dlv';
 import { dset } from 'dset';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { x } from 'tinyexec';
+import { describe, expect, it, onTestFinished } from 'vitest';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const srcIndex = path.resolve(__dirname, '../index.ts');
 const nodeExec = process.execPath;
 
+async function createTempDir() {
+  const cwd = await mkdtemp(path.join(os.tmpdir(), 'design-tokens-lint-'));
+  onTestFinished(() => rm(cwd, { force: true, recursive: true }));
+  return cwd;
+}
+
 it('exits 0 and outputs candidates JSON to stdout', async () => {
-  const { cleanup, execute, writeFile } = await prepareEnvironment();
-  await writeFile('tokens.json', JSON.stringify(startTokens));
+  const cwd = await createTempDir();
+  await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify(startTokens));
 
-  const { code, stderr, stdout } = await execute(nodeExec, `${srcIndex} suggest-reuse tokens.json`);
+  const { exitCode, stderr, stdout } = await x(nodeExec, [srcIndex, 'suggest-reuse', 'tokens.json'], {
+    nodeOptions: { cwd },
+  });
 
-  expect(code).toBe(0);
-  expect(stderr).toEqual([]);
-  const candidates = JSON.parse(stdout.join(''));
+  expect(exitCode).toBe(0);
+  expect(stderr).toBe('');
+  const candidates = JSON.parse(stdout);
   expect(Array.isArray(candidates)).toBe(true);
   expect(candidates.length).toBeGreaterThan(0);
   for (const candidate of candidates) {
@@ -32,114 +42,104 @@ it('exits 0 and outputs candidates JSON to stdout', async () => {
       token: expect.any(Object),
     });
   }
-
-  await cleanup();
 });
 
 it('exits 1 with message for invalid tokens', async () => {
-  const { cleanup, execute, writeFile } = await prepareEnvironment();
+  const cwd = await createTempDir();
   const bad = structuredClone(startTokens) as Record<string, unknown>;
   dset(bad, 'basis.color.transparent.$value', '{this.does.not.exist}');
-  await writeFile('tokens.json', JSON.stringify(bad));
+  await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify(bad));
 
-  const { code, stderr } = await execute(nodeExec, `${srcIndex} suggest-reuse tokens.json`);
+  const { exitCode, stderr } = await x(nodeExec, [srcIndex, 'suggest-reuse', 'tokens.json'], { nodeOptions: { cwd } });
 
-  expect(code).toBe(1);
-  expect(stderr.join(' ')).toContain('JSON is invalid');
-  expect(stderr.join(' ')).toContain('design-tokens-lint');
-
-  await cleanup();
+  expect(exitCode).toBe(1);
+  expect(stderr).toContain('JSON is invalid');
+  expect(stderr).toContain('design-tokens-lint');
 });
 
 it('exits 1 when no files provided', async () => {
-  const { cleanup, execute } = await prepareEnvironment();
+  const cwd = await createTempDir();
 
-  const { code, stderr } = await execute(nodeExec, `${srcIndex} suggest-reuse`);
+  const { exitCode, stderr } = await x(nodeExec, [srcIndex, 'suggest-reuse'], { nodeOptions: { cwd } });
 
-  expect(code).toBe(1);
-  expect(stderr.join(' ')).toContain('no input files provided');
-
-  await cleanup();
+  expect(exitCode).toBe(1);
+  expect(stderr).toContain('no input files provided');
 });
 
 it('--verbose logs steps to stderr', async () => {
-  const { cleanup, execute, writeFile } = await prepareEnvironment();
-  await writeFile('tokens.json', JSON.stringify(startTokens));
+  const cwd = await createTempDir();
+  await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify(startTokens));
 
-  const { code, stderr } = await execute(nodeExec, `${srcIndex} suggest-reuse tokens.json --verbose`);
+  const { exitCode, stderr } = await x(nodeExec, [srcIndex, 'suggest-reuse', 'tokens.json', '--verbose'], {
+    nodeOptions: { cwd },
+  });
 
-  expect(code).toBe(0);
-  expect(stderr.join(' ')).toContain('Loading');
-  expect(stderr.join(' ')).toContain('Finding reusable candidates');
-
-  await cleanup();
+  expect(exitCode).toBe(0);
+  expect(stderr).toContain('Loading');
+  expect(stderr).toContain('Finding reusable candidates');
 });
 
 it('--debug logs intermediate data to stderr', async () => {
-  const { cleanup, execute, writeFile } = await prepareEnvironment();
-  await writeFile('tokens.json', JSON.stringify({ basis: startTokens.basis }));
+  const cwd = await createTempDir();
+  await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify({ basis: startTokens.basis }));
 
-  const { stderr } = await execute(nodeExec, `${srcIndex} suggest-reuse tokens.json --debug`);
+  const { stderr } = await x(nodeExec, [srcIndex, 'suggest-reuse', 'tokens.json', '--debug'], { nodeOptions: { cwd } });
 
-  expect(stderr.join(' ')).toContain('Parsed JSON:');
-
-  await cleanup();
+  expect(stderr).toContain('Parsed JSON:');
 });
 
 describe('--out', () => {
   it('writes candidates JSON to file', async () => {
-    const { cleanup, execute, readFile, writeFile } = await prepareEnvironment();
-    await writeFile('tokens.json', JSON.stringify(startTokens));
+    const cwd = await createTempDir();
+    await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify(startTokens));
 
-    const { code, stderr, stdout } = await execute(
+    const { exitCode, stderr, stdout } = await x(
       nodeExec,
-      `${srcIndex} suggest-reuse tokens.json --out candidates.json`,
+      [srcIndex, 'suggest-reuse', 'tokens.json', '--out', 'candidates.json'],
+      { nodeOptions: { cwd } },
     );
 
-    expect(code).toBe(0);
-    expect(stderr).toEqual([]);
-    expect(stdout).toEqual([]);
-    const candidates = JSON.parse(await readFile('candidates.json'));
+    expect(exitCode).toBe(0);
+    expect(stderr).toBe('');
+    expect(stdout).toBe('');
+    const candidates = JSON.parse(await readFile(path.join(cwd, 'candidates.json'), 'utf8'));
     expect(Array.isArray(candidates)).toBe(true);
-
-    await cleanup();
   });
 
   it('exits 1 when output path is not writable', async () => {
-    const { cleanup, execute, writeFile } = await prepareEnvironment();
-    await writeFile('tokens.json', JSON.stringify(startTokens));
+    const cwd = await createTempDir();
+    await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify(startTokens));
 
-    const { code, stderr, stdout } = await execute(
+    const { exitCode, stderr, stdout } = await x(
       nodeExec,
-      `${srcIndex} suggest-reuse tokens.json --out /nonexistent/dir/candidates.json`,
+      [srcIndex, 'suggest-reuse', 'tokens.json', '--out', '/nonexistent/dir/candidates.json'],
+      { nodeOptions: { cwd } },
     );
 
-    expect(code).toBe(1);
-    expect(stderr.join(' ')).toContain('could not write output file');
-    expect(stdout).toEqual([]);
-
-    await cleanup();
+    expect(exitCode).toBe(1);
+    expect(stderr).toContain('could not write output file');
+    expect(stdout).toBe('');
   });
 });
 
 describe('--fix', () => {
   it('outputs modified tokens JSON to stdout', async () => {
-    const { cleanup, execute, writeFile } = await prepareEnvironment();
-    await writeFile('tokens.json', JSON.stringify(startTokens));
+    const cwd = await createTempDir();
+    await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify(startTokens));
 
-    const { code, stderr, stdout } = await execute(nodeExec, `${srcIndex} suggest-reuse tokens.json --fix`);
+    const { exitCode, stderr, stdout } = await x(nodeExec, [srcIndex, 'suggest-reuse', 'tokens.json', '--fix'], {
+      nodeOptions: { cwd },
+    });
 
-    expect(code).toBe(0);
-    expect(stderr).toEqual([]);
+    expect(exitCode).toBe(0);
+    expect(stderr).toBe('');
     // Output is the full token tree — too large to fully parse from stdout.
     // Verify it's non-empty JSON; the specific fix is asserted in the --out test.
-    expect(stdout[0]).toBe('{');
-
-    await cleanup();
+    expect(stdout.startsWith('{')).toBe(true);
   });
 
   it('--out writes modified tokens JSON to file', async () => {
-    const { cleanup, execute, readFile, writeFile } = await prepareEnvironment();
+    const cwd = await createTempDir();
 
     const tokens = structuredClone(startTokens) as Record<string, unknown>;
     // Set a component token to the same value as basis.color.default.bg-document.
@@ -147,22 +147,21 @@ describe('--fix', () => {
     // restores $value from original.$value, overwriting a $value-only dset.
     dset(tokens, 'utrecht.action-group.background-color.$value', '#FCFCFC');
     dset(tokens, 'utrecht.action-group.background-color.original.$value', '#FCFCFC');
-    await writeFile('tokens.json', JSON.stringify(tokens));
+    await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify(tokens));
 
-    const { code, stderr, stdout } = await execute(
+    const { exitCode, stderr, stdout } = await x(
       nodeExec,
-      `${srcIndex} suggest-reuse tokens.json --fix --out fixed.json`,
+      [srcIndex, 'suggest-reuse', 'tokens.json', '--fix', '--out', 'fixed.json'],
+      { nodeOptions: { cwd } },
     );
 
-    expect(code).toBe(0);
-    expect(stderr).toEqual([]);
-    expect(stdout).toEqual([]);
+    expect(exitCode).toBe(0);
+    expect(stderr).toBe('');
+    expect(stdout).toBe('');
 
-    const fixed: Record<string, unknown> = JSON.parse(await readFile('fixed.json'));
+    const fixed: Record<string, unknown> = JSON.parse(await readFile(path.join(cwd, 'fixed.json'), 'utf8'));
     const token = dlv(fixed, ['utrecht', 'action-group', 'background-color']) as BaseDesignToken;
 
     expect(token.$value).toBe('{basis.color.default.bg-document}');
-
-    await cleanup();
   });
 });
