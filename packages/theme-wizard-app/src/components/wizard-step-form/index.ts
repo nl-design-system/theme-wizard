@@ -228,7 +228,7 @@ export class WizardStepForm extends LitElement {
 
     if (tokenType === 'fontFamily') {
       return html`
-        <div class="wizard-step-form__sample wizard-step-form__sample-start" slot="start">
+        <div class="wizard-step-form__sample wizard-step-form__sample-start" slot="start" aria-hidden="true">
           <clippy-reset-theme>
             <clippy-theme-provider .theme=${this.theme.tokens}>
               <clippy-token-sample-text font-size="var(--basis-text-font-size-lg)" font-family=${value}

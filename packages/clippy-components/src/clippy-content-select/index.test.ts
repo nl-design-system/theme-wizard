@@ -1,5 +1,6 @@
 import { describe, expect, it, afterEach, beforeEach, vi } from 'vitest';
 import { page } from 'vitest/browser';
+import type { ClippyButton } from '../clippy-button';
 import { ClippyContentSelect } from './index';
 import './index';
 
@@ -363,17 +364,16 @@ describe(`<${tag}>`, () => {
       expect(select.getAttribute('aria-controls')).toBe(preview.id);
     });
 
-    it('buttons have controls attribute pointing to select', async () => {
-      const prevButton = component.shadowRoot?.querySelector(
-        '.clippy-content-select__control-button-previous',
-      ) as HTMLElement;
-      const nextButton = component.shadowRoot?.querySelector(
-        '.clippy-content-select__control-button-next',
-      ) as HTMLElement;
+    it('buttons control the select', async () => {
+      const buttons = component.shadowRoot?.querySelectorAll('clippy-button') as NodeListOf<ClippyButton>;
       const select = component.shadowRoot?.querySelector('select') as HTMLSelectElement;
+      await component.updateComplete;
 
-      expect(prevButton.getAttribute('controls')).toBe(select.id);
-      expect(nextButton.getAttribute('controls')).toBe(select.id);
+      for (const button of buttons) {
+        await button.updateComplete;
+        expect(button.hasAttribute('controls')).toBe(false);
+        expect(button.buttonElement.ariaControlsElements).toEqual([select]);
+      }
     });
 
     it('label slot content is visible', async () => {
