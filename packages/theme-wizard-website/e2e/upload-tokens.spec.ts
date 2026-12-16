@@ -7,11 +7,7 @@ test.beforeEach(async ({ uploadTokensPage }) => {
 });
 
 test('page has accessibility basics', async ({ page }) => {
-  const title = await page.title();
-  expect.soft(title).toBeTruthy();
-
-  await expect.soft(page.locator('html')).toHaveAttribute('lang', 'nl-NL');
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page).not.toHaveAutoDetectableA11yIssues();
 });
 
 test.describe('uploading the full Start-thema', () => {

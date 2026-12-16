@@ -3,6 +3,11 @@ import { test, expect } from './fixtures/fixtures';
 import { diffDesignTokenPaths, localeCompare } from './lib/design-token-diff';
 import { storageStatePath } from './project-setup';
 
+test('page has accessibility basics', async ({ page, wizardStepFormPage }) => {
+  await wizardStepFormPage.goto();
+  await expect(page).not.toHaveAutoDetectableA11yIssues();
+});
+
 test('page allows to go back to the wizard overview', async ({ baseURL, page, wizardStepFormPage }) => {
   await wizardStepFormPage.goto();
 

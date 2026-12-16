@@ -1,4 +1,5 @@
-import { expect as baseExpect, test as baseTest, type Locator } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { expect as baseExpect, test as baseTest, type Page } from '@playwright/test';
 import { BasisTokenPage } from '../pages/BasisTokenPage';
 import { BasisTokensPage } from '../pages/BasisTokensPage';
 import { ComponentPage } from '../pages/ComponentPage';
@@ -15,63 +16,19 @@ import { ValidateTokensPage } from '../pages/ValidateTokensPage';
 import { WizardIndexPage } from '../pages/WizardIndexPage';
 import { WizardStepFormPage } from '../pages/WizardStepFormPage';
 
-type MatcherResult =
-  | {
-      actual?: string;
-      expected: string;
-      name: string;
-      message?: string;
-      pass: boolean;
-    }
-  | undefined;
-
 export const expect = baseExpect.extend({
-  async toHaveFont(locator: Locator, expectedFont: string, options?: { timeout?: number }) {
-    const assertionName = 'toHaveFont';
-    let pass: boolean;
-    let matcherResult: MatcherResult = undefined;
-
-    try {
-      const expectation = this.isNot ? baseExpect(locator).not : baseExpect(locator);
-      await expectation.toHaveCSS('font-family', new RegExp(expectedFont), options);
-      pass = true;
-    } catch (error: unknown) {
-      if (error instanceof Error && 'matcherResult' in error) {
-        matcherResult = error.matcherResult as MatcherResult;
-      } else {
-        throw new Error('Failed to get font family', {
-          cause: error,
-        });
-      }
-      pass = false;
-    }
-
-    if (this.isNot) {
-      pass = !pass;
-    }
-
-    const locatorString = (locator as { toString(): string }).toString();
-
-    const message = pass
-      ? () =>
-          this.utils.matcherHint(assertionName, undefined, undefined, { isNot: this.isNot }) +
-          '\n\n' +
-          `Locator: ${locatorString}\n` +
-          `Expected: not ${this.utils.printExpected(expectedFont)}\n` +
-          (matcherResult ? `Received: ${this.utils.printReceived(matcherResult.actual)}` : '')
-      : () =>
-          this.utils.matcherHint(assertionName, undefined, undefined, { isNot: this.isNot }) +
-          '\n\n' +
-          `Locator: ${locatorString}\n` +
-          `Expected: ${this.utils.printExpected(expectedFont)}\n` +
-          (matcherResult ? `Received: ${this.utils.printReceived(matcherResult.actual)}` : '');
+  // Whether axe finds WCAG 2.2 AA violations on the page
+  async toHaveAutoDetectableA11yIssues(page: Page) {
+    const { violations } = await new AxeBuilder({ page }).analyze();
 
     return {
-      name: assertionName,
-      actual: matcherResult?.actual,
-      expected: expectedFont,
-      message,
-      pass,
+      message: () =>
+        violations
+          .map(({ id, help, nodes }) =>
+            [`${id}: ${help}`, ...nodes.map(({ target }) => `  ${JSON.stringify(target)}`)].join('\n'),
+          )
+          .join('\n') || 'No axe violations found',
+      pass: violations.length > 0,
     };
   },
 });

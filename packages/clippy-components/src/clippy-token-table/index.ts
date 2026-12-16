@@ -172,11 +172,12 @@ export class ClippyTokenTable extends LitElement {
             const subType = getTokenSubtype(token);
             return html`
               <div role="row" class="clippy-token-table__row">
-                <div class="clippy-token-table__cell">
+                <div role="cell" class="clippy-token-table__cell">
                   <span aria-hidden="true" class="clippy-token-table__head clippy-token-table__head--visual-small">
                     ${this.exampleLabel}
                   </span>
                   <clippy-graph-paper
+                    aria-hidden="true"
                     class=${classMap({
                       'clippy-token-table__example': true,
                       'clippy-token-table__example--clean': subType === 'line-height',
@@ -185,7 +186,7 @@ export class ClippyTokenTable extends LitElement {
                     <clippy-token-sample .token=${token}></clippy-token-sample>
                   </clippy-graph-paper>
                 </div>
-                <div class="clippy-token-table__cell">
+                <div role="cell" class="clippy-token-table__cell">
                   <span aria-hidden="true" class="clippy-token-table__head clippy-token-table__head--visual-small">
                     ${this.tokenIdLabel}
                   </span>
@@ -196,7 +197,7 @@ export class ClippyTokenTable extends LitElement {
                     text: getTokenPath(token),
                   })}
                 </div>
-                <div class="clippy-token-table__cell">
+                <div role="cell" class="clippy-token-table__cell">
                   <span aria-hidden="true" class="clippy-token-table__head clippy-token-table__head--visual-small">
                     ${this.valueLabel}
                   </span>
@@ -206,7 +207,7 @@ export class ClippyTokenTable extends LitElement {
                     text: stringifyTokenValue(token),
                   })}
                 </div>
-                <div class="clippy-token-table__cell">
+                <div role="cell" class="clippy-token-table__cell">
                   <span aria-hidden="true" class="clippy-token-table__head clippy-token-table__head--visual-small">
                     ${this.detailsLabel}
                   </span>
