@@ -82,7 +82,7 @@ const customNavigationConfigBasis: NavigationConfigItem[] = [
         ],
         hideSubItems: false,
         href: `${DESIGN_TOKENS_BASE_URL}/basis/color/misc`,
-        label: 'Overig',
+        label: 'Overige kleuren',
         metaData: {
           astroPageFragment: 'slug',
         },
