@@ -60,7 +60,7 @@ const title = capitalize(pageData.label.replace(/-inverse$/, ''));
           <li>
             <wizard-link-to-token path={`${namespace.id}.${item.metaData.tokenPath.join('.')}`}>
               <a slot="link" href={item.href}>
-                Navigeer naar {item.label}
+                {item.label}
               </a>
               {capitalize(item.label)}
             </wizard-link-to-token>
