@@ -5,15 +5,7 @@ test.beforeEach(async ({ starterPickerPage }) => {
 });
 
 test('Accessibility basics', async ({ page }) => {
-  // Has <title>
-  const title = await page.title();
-  expect.soft(title).toBeTruthy();
-
-  // Has document language specified
-  await expect(page.locator('html')).toHaveAttribute('lang', 'nl-NL');
-
-  // Page has an <h1>
-  await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+  await expect(page).not.toHaveAutoDetectableA11yIssues();
 });
 
 test('choosing "Met de huisstijl van een website" redirects to the scraper page', async ({ page, scraperPage }) => {

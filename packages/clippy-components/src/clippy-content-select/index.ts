@@ -6,14 +6,15 @@ import ChevronLeftIcon from '@tabler/icons/outline/chevron-left.svg?raw';
 import ChevronRightIcon from '@tabler/icons/outline/chevron-right.svg?raw';
 import formLabelStyles from '@utrecht/form-label-css?inline';
 import selectStyles from '@utrecht/select-css?inline';
-import { html, nothing, unsafeCSS } from 'lit';
-import { property, query } from 'lit/decorators.js';
+import { html, nothing, type PropertyValues, unsafeCSS } from 'lit';
+import { property, query, queryAll } from 'lit/decorators.js';
+import { classMap } from 'lit/directives/class-map.js';
 import '../clippy-button';
 import '../clippy-icon';
 import '../clippy-html-image';
-import { classMap } from 'lit/directives/class-map.js';
 import { map } from 'lit/directives/map.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
+import type { ClippyButton } from '../clippy-button';
 import srOnly from '../lib/sr-only';
 import styles from './styles';
 import { Option } from './types';
@@ -42,6 +43,9 @@ export class ClippyContentSelect<T extends Option = Option> extends FormElement<
 
   @query('select')
   selectElement?: HTMLSelectElement;
+
+  @queryAll('clippy-button')
+  controlButtons!: NodeListOf<ClippyButton>;
 
   @property({ converter: arrayFromTokenList })
   set options(options: T[] | string[]) {
@@ -104,6 +108,27 @@ export class ClippyContentSelect<T extends Option = Option> extends FormElement<
 
   #handleSelectFocus() {
     this.emit('focus');
+  }
+
+  override async updated(changedProperties: PropertyValues) {
+    super.updated(changedProperties);
+    await this.#linkControlButtons();
+  }
+
+  // aria-controls IDREFs cannot cross shadow boundaries, so use element reflection
+  async #linkControlButtons() {
+    if (!('ariaControlsElements' in Element.prototype)) {
+      return;
+    }
+    if (!this.selectElement) {
+      return;
+    }
+    for (const controlButton of this.controlButtons) {
+      await controlButton.updateComplete;
+      if (controlButton.buttonElement) {
+        controlButton.buttonElement.ariaControlsElements = [this.selectElement];
+      }
+    }
   }
 
   #getCurrentIndex(): number {
@@ -176,7 +201,6 @@ export class ClippyContentSelect<T extends Option = Option> extends FormElement<
             purpose="secondary"
             icon-only
             @click=${this.#selectPrev}
-            controls=${this.#id}
           >
             <clippy-icon slot="iconStart">${unsafeSVG(ChevronLeftIcon)}</clippy-icon>
             ${this.labelPrevious}
@@ -187,7 +211,6 @@ export class ClippyContentSelect<T extends Option = Option> extends FormElement<
             purpose="secondary"
             icon-only
             @click=${this.#selectNext}
-            controls=${this.#id}
           >
             <clippy-icon slot="iconEnd">${unsafeSVG(ChevronRightIcon)}</clippy-icon>
             ${this.labelNext}

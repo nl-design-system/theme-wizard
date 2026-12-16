@@ -103,8 +103,10 @@ export class WizardScrapedTokensPreview extends LitElement {
                     ?checked=${getExtension(token, EXTENSION_TOKEN_STAGED) === true}
                   />
                 </td>
-                <td class="utrecht-table__cell">${renderSample(token)}</td>
-                <td class="utrecht-table__cell">${renderValue(token)}</td>
+                <td class="utrecht-table__cell"><span aria-hidden="true">${renderSample(token)}</span></td>
+                <td class="utrecht-table__cell">
+                  <label for=${getExtension(token, EXTENSION_TOKEN_ID)}>${renderValue(token)}</label>
+                </td>
                 <td class="utrecht-table__cell">${getExtension(token, EXTENSION_USAGE_COUNT)}</td>
               </tr>
             `,

@@ -106,7 +106,7 @@ export class WizardStepFormSample extends LitElement {
           ${t('wizard.stepForm.sample.heading')}
         </clippy-heading>
       </clippy-html-image>
-      <clippy-token-sample-text>${t('wizard.stepForm.sample.paragraph')}</clippy-token-sample-text>
+      <clippy-token-sample-text aria-hidden="true">${t('wizard.stepForm.sample.paragraph')}</clippy-token-sample-text>
     `;
   }
 
@@ -146,6 +146,7 @@ export class WizardStepFormSample extends LitElement {
   private renderTextSample(stringified: string, tokenType: BaseDesignToken['$type']) {
     return html`
       <clippy-token-sample-text
+        aria-hidden="true"
         font-family=${tokenType === 'fontFamily' ? stringified : undefined}
         color=${tokenType === 'color' ? stringified : undefined}
       >
@@ -188,7 +189,7 @@ export class WizardStepFormSample extends LitElement {
 
     return html`
       <div class="wizard-step-form-sample__scale-sample" style=${styleMap(style)}>
-        <clippy-token-sample-text color=${stringifyColor(scale[`color-${state}` as TokenName])}>
+        <clippy-token-sample-text aria-hidden="true" color=${stringifyColor(scale[`color-${state}` as TokenName])}>
           ${t('wizard.stepForm.sample.paragraph')}
         </clippy-token-sample-text>
       </div>

@@ -2,6 +2,7 @@ import { consume } from '@lit/context';
 import linkCss from '@nl-design-system-candidate/link-css/link.css?inline';
 import numberBadgeCss from '@nl-design-system-candidate/number-badge-css/number-badge.css?inline';
 import paragraphCss from '@nl-design-system-candidate/paragraph-css/paragraph.css?inline';
+import { type ClippyButton } from '@nl-design-system-community/clippy-components/clippy-button';
 import { type ClippyDrawer } from '@nl-design-system-community/clippy-components/clippy-drawer';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/lib/decorators';
 import srOnly from '@nl-design-system-community/clippy-components/lib/sr-only';
@@ -46,6 +47,9 @@ export class WizardValidationDrawer extends LitElement {
   @query('clippy-drawer')
   readonly drawerElement!: ClippyDrawer;
 
+  @query('clippy-button')
+  readonly toggleElement!: ClippyButton;
+
   @state() private isDrawerOpen: boolean = false;
 
   #openDrawer = () => {
@@ -59,6 +63,26 @@ export class WizardValidationDrawer extends LitElement {
 
   override firstUpdated() {
     this.drawerElement.addEventListener('close', this.#onDrawerClose);
+  }
+
+  override async updated() {
+    await this.#linkDrawerToggle();
+  }
+
+  // aria-controls IDREFs cannot cross shadow boundaries, so use element reflection
+  async #linkDrawerToggle() {
+    if (!('ariaControlsElements' in Element.prototype)) {
+      return;
+    }
+    if (!this.toggleElement) {
+      return;
+    }
+    await this.toggleElement.updateComplete;
+    const button = this.toggleElement.buttonElement;
+
+    if (button) {
+      button.ariaControlsElements = [this.drawerElement];
+    }
   }
 
   override disconnectedCallback() {
@@ -94,7 +118,6 @@ export class WizardValidationDrawer extends LitElement {
         purpose="subtle-inverse"
         .expanded=${this.isDrawerOpen}
         slot="end"
-        controls="clippy-mobile-menu-drawer"
         @click=${() => {
           this.#openDrawer();
         }}

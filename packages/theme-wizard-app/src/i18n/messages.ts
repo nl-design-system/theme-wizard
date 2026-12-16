@@ -94,9 +94,11 @@ export const en = {
         <a class="nl-link" href="https://nldesignsystem.nl">NL Design System</a>.`,
       accessibilityStatement: 'Accessbility',
       contact: 'Contact',
+      label: 'Colophon',
       privacyStatement: 'Privacy statement',
     },
     otherLinks: {
+      label: 'Tools',
       minifyTokens: 'Minify tokens',
       reuseTokens: 'Reuse tokens',
       validateTokens: 'Validate tokens',
@@ -106,6 +108,7 @@ export const en = {
   nav: {
     components: 'Components',
     identity: 'Identity',
+    label: 'Main menu',
     publish: 'Publish',
     styleGuide: 'Style guide',
     wizard: 'Start',
@@ -595,9 +598,11 @@ export const nl = {
         <a class="nl-link" href="https://nldesignsystem.nl">NL Design System</a>.`,
       accessibilityStatement: 'Toegankelijkheid',
       contact: 'Contact',
+      label: 'Colofon',
       privacyStatement: 'Privacyverklaring',
     },
     otherLinks: {
+      label: 'Hulpmiddelen',
       minifyTokens: 'Verklein tokens',
       reuseTokens: 'Hergebruik tokens',
       validateTokens: 'Valideer tokens',
@@ -607,6 +612,7 @@ export const nl = {
   nav: {
     components: 'Componenten',
     identity: 'Huisstijl',
+    label: 'Hoofdmenu',
     publish: 'Publiceren',
     styleGuide: 'Stijlgids',
     wizard: 'Start',

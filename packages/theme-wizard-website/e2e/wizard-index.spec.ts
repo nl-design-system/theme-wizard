@@ -1,5 +1,10 @@
 import { test, expect } from './fixtures/fixtures';
 
+test('page has accessibility basics', async ({ page, wizardIndexPage }) => {
+  await wizardIndexPage.goto();
+  await expect(page).not.toHaveAutoDetectableA11yIssues();
+});
+
 const STEPS = [
   { href: '/wizard/basis-text-font-family-default', label: 'Lettertype voor tekst' },
   { href: '/wizard/basis-color-default-color-document', label: 'Kleur voor tekst' },

@@ -11,15 +11,7 @@ test.describe('after scraping a website', () => {
   });
 
   test('page has accessibility basics', async ({ page }) => {
-    // Has <title>
-    const title = await page.title();
-    expect.soft(title).toBeTruthy();
-
-    // Has document language specified
-    await expect.soft(page.locator('html')).toHaveAttribute('lang', 'nl-NL');
-
-    // Has a <h1>
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page).not.toHaveAutoDetectableA11yIssues();
   });
 
   test('page allows to go back to start', async ({ baseURL, page, scraperPage }) => {
