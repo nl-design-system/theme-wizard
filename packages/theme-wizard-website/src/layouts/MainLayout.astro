@@ -86,6 +86,8 @@ const breadCrumbNavigationItems = getBreadcrumbNavigationItems(navigationItems);
             <clippy-side-navigation
               slot="sidebar"
               label="Zijmenu"
+              label-expand-open="Open het submenu voor:"
+              label-expand-close="Sluit het submenu voor:"
               items={JSON.stringify(subNavigationItems)}
             ></clippy-side-navigation>
           ) : null}
