@@ -94,7 +94,8 @@ export class WizardValidationDrawer extends LitElement {
         purpose="subtle-inverse"
         .expanded=${this.isDrawerOpen}
         slot="end"
-        controls="clippy-mobile-menu-drawer"
+        controls="wizard-validation-drawer"
+        has-popup="dialog"
         @click=${() => {
           this.#openDrawer();
         }}
@@ -104,7 +105,7 @@ export class WizardValidationDrawer extends LitElement {
         <clippy-icon slot="iconEnd">${unsafeSVG(ChevronDownIcon)}</clippy-icon>
         ${
           this.theme.errorCount
-            ? html`<span class="wizard-validation-drawer__number-badge | nl-number-badge" aria-hidden slot="iconEnd">
+            ? html`<span class="wizard-validation-drawer__number-badge | nl-number-badge" slot="iconEnd">
                 <span class="sr-only">(</span>${groupCount}<span class="sr-only">)</span>
               </span>`
             : nothing
