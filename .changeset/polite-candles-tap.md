@@ -13,3 +13,4 @@
 `wizard-validation-drawer` updates
   - correctly communicates it has a popup
   - reflects the expanded state correctly
+  - communicates the amount of issues correctly
