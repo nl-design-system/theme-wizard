@@ -94,7 +94,6 @@ export class WizardValidationDrawer extends LitElement {
         purpose="subtle-inverse"
         .expanded=${this.isDrawerOpen}
         slot="end"
-        controls="wizard-validation-drawer"
         has-popup="dialog"
         @click=${() => {
           this.#openDrawer();
