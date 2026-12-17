@@ -148,6 +148,36 @@ describe(`<${tag}>`, () => {
     });
   });
 
+  describe('describedBy', () => {
+    it('does not set ariaDescribedByElements by default', async () => {
+      await component.updateComplete;
+
+      expect(component.buttonElement.ariaDescribedByElements).toBeNull();
+    });
+
+    it('passes the elements to ariaDescribedByElements of the inner button', async () => {
+      const description = document.createElement('p');
+      document.body.append(description);
+
+      component.describedBy = [description];
+      await component.updateComplete;
+
+      expect(component.buttonElement.ariaDescribedByElements).toEqual([description]);
+    });
+
+    it('resets ariaDescribedByElements to null when describedBy is cleared', async () => {
+      const description = document.createElement('p');
+      document.body.append(description);
+
+      component.describedBy = [description];
+      await component.updateComplete;
+      component.describedBy = undefined;
+      await component.updateComplete;
+
+      expect(component.buttonElement.ariaDescribedByElements).toBeNull();
+    });
+  });
+
   describe('state classes', () => {
     it('applies the busy class when busy', async () => {
       render(`<${tag} busy>Label</${tag}>`);

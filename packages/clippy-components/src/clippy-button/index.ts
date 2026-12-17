@@ -29,6 +29,8 @@ export class ClippyButton<T = unknown> extends FormElement<T> {
   @property({ type: Boolean }) expanded: boolean | undefined = undefined;
   @property({ attribute: 'has-popup', type: String }) hasPopup: HTMLElement['ariaHasPopup'] = null;
   @property({ type: String }) controls: string | undefined = undefined;
+  @property({ attribute: false })
+  describedBy?: Element[];
   @property({
     converter: {
       fromAttribute: (value: string | null): Hint | undefined => {
@@ -92,6 +94,7 @@ export class ClippyButton<T = unknown> extends FormElement<T> {
     return html`
       <button
         type=${this.type}
+        .ariaDescribedByElements=${this.describedBy ?? null}
         aria-pressed=${this.toggle ? this.pressed : nothing}
         aria-disabled=${this.disabled || nothing}
         aria-expanded=${this.expanded ?? nothing}
