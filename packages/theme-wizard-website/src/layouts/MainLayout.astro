@@ -62,10 +62,10 @@ const breadCrumbNavigationItems = getBreadcrumbNavigationItems(navigationItems);
   </head>
   <body class="utrecht-body">
     <theme-wizard-app>
-      <clippy-skip-link class="wizard-skip-link" href="#content" visible-on-focus>
-        Naar de inhoud
-      </clippy-skip-link>
       <clippy-page-layout layout-block-alignment={layoutBlockAlignment}>
+        <clippy-skip-link class="wizard-skip-link" href="#content" visible-on-focus slot="header">
+          Naar de inhoud
+        </clippy-skip-link>
         <wizard-page-header slot="header" navigation-items={JSON.stringify(navigationItems)}></wizard-page-header>
 
         <clippy-layout purpose={layoutPurpose} size={layoutSize}>
