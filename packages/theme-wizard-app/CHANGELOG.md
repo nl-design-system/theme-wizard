@@ -1,5 +1,32 @@
 # @nl-design-system-community/theme-wizard-app
 
+## 2.7.0
+
+### Minor Changes
+
+- d4f8e25: `clippy-button` updates
+    - Supports aria-haspopup
+    - Reflects aria-expanded correctly
+    - Added tests
+  
+  `clippy-page-header` updates
+    - correctly communicates it has a popup
+    - reflects the expanded state correctly
+  
+  `wizard-validation-drawer` updates
+    - correctly communicates it has a popup
+    - reflects the expanded state correctly
+    - communicates the amount of issues correctly
+
+### Patch Changes
+
+- Updated dependencies [83d4dfe]
+- Updated dependencies [03605d9]
+- Updated dependencies [f232247]
+- Updated dependencies [d4f8e25]
+- Updated dependencies [03605d9]
+  - @nl-design-system-community/clippy-components@3.14.0
+
 ## 2.6.0
 
 ### Minor Changes

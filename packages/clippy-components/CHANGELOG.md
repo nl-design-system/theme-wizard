@@ -1,5 +1,30 @@
 # @nl-design-system-community/clippy-components
 
+## 3.14.0
+
+### Minor Changes
+
+- 83d4dfe: add `describedBy` property to `<clippy-button>` that sets `ariaDescribedByElements` on the inner button, so it can reference elements across shadow boundaries
+- d4f8e25: `clippy-button` updates
+    - Supports aria-haspopup
+    - Reflects aria-expanded correctly
+    - Added tests
+  
+  `clippy-page-header` updates
+    - correctly communicates it has a popup
+    - reflects the expanded state correctly
+  
+  `wizard-validation-drawer` updates
+    - correctly communicates it has a popup
+    - reflects the expanded state correctly
+    - communicates the amount of issues correctly
+
+### Patch Changes
+
+- 03605d9: replace `controls=""` with `ariaControlsElements` in `<clippy-content-select>`
+- f232247: `clippy-side-navigation` now displays current states better on the root level
+- 03605d9: add missing `role=cell` to `<clippy-token-table>`
+
 ## 3.13.0
 
 ### Minor Changes
