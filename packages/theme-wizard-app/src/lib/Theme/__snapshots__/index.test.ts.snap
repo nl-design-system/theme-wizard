@@ -55,9 +55,11 @@ exports[`Theme > can export to css custom properties 1`] = `
 	--ams-date-input-font-family: var(--basis-form-control-font-family)
 	--ams-date-input-font-size: var(--basis-form-control-font-size)
 	--ams-date-input-font-weight: var(--basis-form-control-font-weight)
+	--ams-date-input-hover-box-shadow: inset 0px 0px 0px var(--basis-form-control-hover-border-width) var(--basis-form-control-hover-border-color)
 	--ams-date-input-hover-calendar-picker-indicator-background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='%23003677'><path d='M28 6V2h-4v4H12V2H8v4H2v28h32V6zm2 24H6V14h24z'/><path d='M10 17h4v4h-4zm6 0h4v4h-4zm6 0h4v4h-4zm-12 6h4v4h-4zm6 0h4v4h-4z'/></svg>")
 	--ams-date-input-invalid-border-color: var(--basis-form-control-invalid-border-color)
 	--ams-date-input-invalid-hover-border-color: var(--basis-color-negative-border-hover)
+	--ams-date-input-invalid-hover-box-shadow: inset 0px 0px 0px var(--basis-form-control-hover-border-width) var(--basis-color-negative-border-hover)
 	--ams-date-input-line-height: var(--basis-form-control-line-height)
 	--ams-date-input-min-block-size: var(--basis-pointer-target-min-block-size)
 	--ams-date-input-min-inline-size: 10rem
@@ -98,7 +100,7 @@ exports[`Theme > can export to css custom properties 1`] = `
 	--ams-file-input-button-cursor: default
 	--ams-file-input-button-disabled-color: var(--basis-color-disabled-color-subtle)
 	--ams-file-input-button-disabled-cursor: disabled
-	--ams-file-input-button-hover-box-shadow: none
+	--ams-file-input-button-hover-box-shadow: 0px 0px 0px 0px #00000000
 	--ams-file-input-button-hover-color: var(--basis-color-action-1-color-hover)
 	--ams-file-input-button-line-height: var(--basis-text-line-height-md)
 	--ams-file-input-button-margin-inline-end: var(--basis-space-inline-xl)
@@ -249,8 +251,10 @@ exports[`Theme > can export to css custom properties 1`] = `
 	--ams-password-input-font-family: var(--basis-form-control-font-family)
 	--ams-password-input-font-size: var(--basis-form-control-font-size)
 	--ams-password-input-font-weight: var(--basis-form-control-font-weight)
+	--ams-password-input-hover-box-shadow: inset 0px 0px 0px var(--basis-form-control-hover-border-width) var(--basis-form-control-hover-border-color)
 	--ams-password-input-invalid-border-color: var(--basis-form-control-invalid-border-color)
 	--ams-password-input-invalid-hover-border-color: var(--basis-color-negative-border-hover)
+	--ams-password-input-invalid-hover-box-shadow: inset 0px 0px 0px var(--basis-form-control-hover-border-width) var(--basis-color-negative-border-hover)
 	--ams-password-input-line-height: var(--basis-form-control-line-height)
 	--ams-password-input-outline-offset: auto
 	--ams-password-input-padding-block: var(--basis-form-control-padding-block-start)
@@ -281,10 +285,10 @@ exports[`Theme > can export to css custom properties 1`] = `
 	--basis-border-width-md: 0.125rem
 	--basis-border-width-none: 0px
 	--basis-border-width-sm: 0.0625rem
-	--basis-box-shadow-lg: 0 4px 8px 0 rgba(0,0,0,0.10), 0 16px 32px 0 rgba(0,0,0,0.08)
-	--basis-box-shadow-md: 0 2px 4px 0 rgba(0,0,0,0.08), 0 8px 16px 0 rgba(0,0,0,0.06)
-	--basis-box-shadow-none: none
-	--basis-box-shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.06), 0 2px 4px 0 rgba(0,0,0,0.04)
+	--basis-box-shadow-lg: 0px 4px 8px 0px #0000001a, 0px 16px 32px 0px #00000014
+	--basis-box-shadow-md: 0px 2px 4px 0px #00000014, 0px 8px 16px 0px #0000000f
+	--basis-box-shadow-none: 0px 0px 0px 0px #00000000
+	--basis-box-shadow-sm: 0px 1px 2px 0px #0000000f, 0px 2px 4px 0px #0000000a
 	--basis-color-accent-1-bg-active: #dde6f1
 	--basis-color-accent-1-bg-default: #ecf1f7
 	--basis-color-accent-1-bg-document: #fbfcfd
@@ -3084,9 +3088,11 @@ exports[`Theme > has a different CSS output after token update 1`] = `
 	--ams-date-input-font-family: var(--basis-form-control-font-family)
 	--ams-date-input-font-size: var(--basis-form-control-font-size)
 	--ams-date-input-font-weight: var(--basis-form-control-font-weight)
+	--ams-date-input-hover-box-shadow: inset 0px 0px 0px var(--basis-form-control-hover-border-width) var(--basis-form-control-hover-border-color)
 	--ams-date-input-hover-calendar-picker-indicator-background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='%23003677'><path d='M28 6V2h-4v4H12V2H8v4H2v28h32V6zm2 24H6V14h24z'/><path d='M10 17h4v4h-4zm6 0h4v4h-4zm6 0h4v4h-4zm-12 6h4v4h-4zm6 0h4v4h-4z'/></svg>")
 	--ams-date-input-invalid-border-color: var(--basis-form-control-invalid-border-color)
 	--ams-date-input-invalid-hover-border-color: var(--basis-color-negative-border-hover)
+	--ams-date-input-invalid-hover-box-shadow: inset 0px 0px 0px var(--basis-form-control-hover-border-width) var(--basis-color-negative-border-hover)
 	--ams-date-input-line-height: var(--basis-form-control-line-height)
 	--ams-date-input-min-block-size: var(--basis-pointer-target-min-block-size)
 	--ams-date-input-min-inline-size: 10rem
@@ -3127,7 +3133,7 @@ exports[`Theme > has a different CSS output after token update 1`] = `
 	--ams-file-input-button-cursor: default
 	--ams-file-input-button-disabled-color: var(--basis-color-disabled-color-subtle)
 	--ams-file-input-button-disabled-cursor: disabled
-	--ams-file-input-button-hover-box-shadow: none
+	--ams-file-input-button-hover-box-shadow: 0px 0px 0px 0px #00000000
 	--ams-file-input-button-hover-color: var(--basis-color-action-1-color-hover)
 	--ams-file-input-button-line-height: var(--basis-text-line-height-md)
 	--ams-file-input-button-margin-inline-end: var(--basis-space-inline-xl)
@@ -3278,8 +3284,10 @@ exports[`Theme > has a different CSS output after token update 1`] = `
 	--ams-password-input-font-family: var(--basis-form-control-font-family)
 	--ams-password-input-font-size: var(--basis-form-control-font-size)
 	--ams-password-input-font-weight: var(--basis-form-control-font-weight)
+	--ams-password-input-hover-box-shadow: inset 0px 0px 0px var(--basis-form-control-hover-border-width) var(--basis-form-control-hover-border-color)
 	--ams-password-input-invalid-border-color: var(--basis-form-control-invalid-border-color)
 	--ams-password-input-invalid-hover-border-color: var(--basis-color-negative-border-hover)
+	--ams-password-input-invalid-hover-box-shadow: inset 0px 0px 0px var(--basis-form-control-hover-border-width) var(--basis-color-negative-border-hover)
 	--ams-password-input-line-height: var(--basis-form-control-line-height)
 	--ams-password-input-outline-offset: auto
 	--ams-password-input-padding-block: var(--basis-form-control-padding-block-start)
@@ -3310,10 +3318,10 @@ exports[`Theme > has a different CSS output after token update 1`] = `
 	--basis-border-width-md: 0.125rem
 	--basis-border-width-none: 0px
 	--basis-border-width-sm: 0.0625rem
-	--basis-box-shadow-lg: 0 4px 8px 0 rgba(0,0,0,0.10), 0 16px 32px 0 rgba(0,0,0,0.08)
-	--basis-box-shadow-md: 0 2px 4px 0 rgba(0,0,0,0.08), 0 8px 16px 0 rgba(0,0,0,0.06)
-	--basis-box-shadow-none: none
-	--basis-box-shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.06), 0 2px 4px 0 rgba(0,0,0,0.04)
+	--basis-box-shadow-lg: 0px 4px 8px 0px #0000001a, 0px 16px 32px 0px #00000014
+	--basis-box-shadow-md: 0px 2px 4px 0px #00000014, 0px 8px 16px 0px #0000000f
+	--basis-box-shadow-none: 0px 0px 0px 0px #00000000
+	--basis-box-shadow-sm: 0px 1px 2px 0px #0000000f, 0px 2px 4px 0px #0000000a
 	--basis-color-accent-1-bg-active: #dde6f1
 	--basis-color-accent-1-bg-default: #ecf1f7
 	--basis-color-accent-1-bg-document: #fbfcfd

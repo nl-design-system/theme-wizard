@@ -8,6 +8,7 @@ import dlv from 'dlv';
 import { dset } from 'dset';
 import { it, describe, expect } from 'vitest';
 import { BrandSchema, COLOR_KEYS } from './basis-tokens';
+import { getExtension } from './extensions';
 import { EXTENSION_LINT_IGNORE, LINT_RULE_NAMES, LINT_RULES, type LintRule } from './lint-rules';
 import { EXTENSION_RESOLVED_AS, EXTENSION_RESOLVED_FROM } from './resolve-refs';
 import {
@@ -19,6 +20,7 @@ import {
   EXTENSION_COLOR_SCALE_POSITION,
   type ContrastExtension,
   excludeParentKeys,
+  preprocessThemeStrict,
 } from './theme';
 import { EXTENSION_TOKEN_SUBTYPE } from './token-subtype';
 import { parseColor, type ColorToken } from './tokens/color-token';
@@ -167,6 +169,46 @@ describe('dimension units', () => {
       expect(result.success).toEqual(true);
     });
   });
+});
+
+describe('lint-ignore for CSS keyword values', () => {
+  const getIgnore = (theme: Record<string, unknown>, path: string) =>
+    getExtension(dlv(preprocessThemeStrict(theme), path), EXTENSION_LINT_IGNORE);
+
+  it.each(['auto', 'none', 'fit-content', 'min-content', 'max-content', 'stretch'])(
+    'ignores a dimension with value %s',
+    (keyword) => {
+      const config = {};
+      dset(config, 'utrecht.calendar.width', createToken('dimension', keyword));
+      expect(getIgnore(config, 'utrecht.calendar.width')).toEqual({
+        [LINT_RULES.VALID_TOKEN_VALUE]: expect.any(String),
+      });
+      expect(StrictThemeSchema.safeParse(config).success).toEqual(true);
+    },
+  );
+
+  it('keeps existing lint-ignore rules', () => {
+    const config = {};
+    dset(
+      config,
+      'utrecht.calendar.width',
+      createToken('dimension', 'fit-content', { [EXTENSION_LINT_IGNORE]: { [LINT_RULES.MIN_CONTRAST]: true } }),
+    );
+    expect(getIgnore(config, 'utrecht.calendar.width')).toEqual({
+      [LINT_RULES.MIN_CONTRAST]: true,
+      [LINT_RULES.VALID_TOKEN_VALUE]: expect.any(String),
+    });
+  });
+
+  it.each(['0.5em', '100%', '80vh', '65ch', '{basis.space.block.2xs} * -1'])(
+    'does not ignore a dimension with value %s',
+    (value) => {
+      const config = {};
+      dset(config, 'utrecht.calendar.width', createToken('dimension', value));
+      expect(getIgnore(config, 'utrecht.calendar.width')).toBeUndefined();
+      expect(StrictThemeSchema.safeParse(config).success).toEqual(false);
+    },
+  );
 });
 
 describe('adding contrast-with extensions', () => {
@@ -1506,6 +1548,16 @@ describe('lint-ignore extension', () => {
       errorCode: ERROR_CODES.INVALID_TOKEN_SUBTYPE,
       rule: LINT_RULES.VALID_TOKEN_SUBTYPE,
     },
+    {
+      createConfig: (extensions) => {
+        const config = {};
+        dset(config, 'nl.button.padding-inline', createToken('dimension', { unit: 'em', value: 1 }, extensions));
+        return config;
+      },
+      description: '$value does not match its $type',
+      errorCode: ERROR_CODES.INVALID_TOKEN_VALUE,
+      rule: LINT_RULES.VALID_TOKEN_VALUE,
+    },
   ];
 
   it('covers every lint rule', () => {
@@ -1651,40 +1703,48 @@ describe('preprocessThemeStrict adds path-based sub-type extensions', () => {
 });
 
 describe('strictly validate known basis themes', () => {
+  // Upstream themes use em/%/vh/ch units and ref math, which DTCG can't express
+  const getInvalidTokenPaths = (input: unknown) => {
+    const issues = StrictThemeSchema.safeParse(input).error?.issues ?? [];
+    const otherIssues = issues.filter(
+      (issue) => (issue as ThemeValidationIssue).ERROR_CODE !== ERROR_CODES.INVALID_TOKEN_VALUE,
+    );
+    expect(otherIssues).toEqual([]);
+    const paths = issues.map((issue) => {
+      const valueIndex = issue.path.indexOf('$value');
+      return (valueIndex === -1 ? issue.path : issue.path.slice(0, valueIndex)).join('.');
+    });
+    return [...new Set(paths)].sort();
+  };
+
   describe('source files', () => {
     it('validates Start theme', () => {
-      const result = StrictThemeSchema.safeParse(excludeParentKeys(startSourceTokens));
-      expect(result.success).toBe(true);
+      expect(getInvalidTokenPaths(excludeParentKeys(startSourceTokens))).toMatchSnapshot();
     });
 
     it('validates Mooi & Anders theme', () => {
-      const result = StrictThemeSchema.safeParse(excludeParentKeys(maSourceTokens));
-      expect(result.success).toBe(true);
+      expect(getInvalidTokenPaths(excludeParentKeys(maSourceTokens))).toMatchSnapshot();
     });
 
     it('validates Voorbeeld theme', () => {
-      const result = StrictThemeSchema.safeParse(excludeParentKeys(voorbeeldSourceTokens));
-      expect(result.success).toBe(true);
+      expect(getInvalidTokenPaths(excludeParentKeys(voorbeeldSourceTokens))).toMatchSnapshot();
     });
   });
 
   describe('dist files', () => {
     it('Mooi & Anders theme', () => {
-      const result = StrictThemeSchema.safeParse(maTokens);
-      expect(result.success).toEqual(true);
-      expect(result.data).toMatchSnapshot();
+      expect(getInvalidTokenPaths(maTokens)).toMatchSnapshot();
+      expect(preprocessThemeStrict(maTokens)).toMatchSnapshot();
     });
 
     it('Voorbeeld theme', () => {
-      const result = StrictThemeSchema.safeParse(voorbeeldTokens);
-      expect(result.success).toEqual(true);
-      expect(result.data).toMatchSnapshot();
+      expect(getInvalidTokenPaths(voorbeeldTokens)).toMatchSnapshot();
+      expect(preprocessThemeStrict(voorbeeldTokens)).toMatchSnapshot();
     });
 
     it('Start theme', () => {
-      const result = StrictThemeSchema.safeParse(startTokens);
-      expect(result.success).toEqual(true);
-      expect(result.data).toMatchSnapshot();
+      expect(getInvalidTokenPaths(startTokens)).toMatchSnapshot();
+      expect(preprocessThemeStrict(startTokens)).toMatchSnapshot();
     });
   });
 });

@@ -9,6 +9,7 @@ export const ERROR_CODES = {
   INSUFFICIENT_CONTRAST: 'insufficient_contrast',
   INVALID_REF: 'invalid_ref',
   INVALID_TOKEN_SUBTYPE: 'invalid_token_subtype',
+  INVALID_TOKEN_VALUE: 'invalid_token_value',
   LINE_HEIGHT_TOO_SMALL: 'line_height_too_small',
   UNEXPECTED_UNIT: 'unexpected_unit',
 } as const;

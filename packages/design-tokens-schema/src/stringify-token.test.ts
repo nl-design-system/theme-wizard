@@ -145,8 +145,18 @@ describe('shadow token', () => {
     expect(stringifyToken(token)).toBe('0px 2px 4px 0px #000000, inset 0px 2px 4px 0px #000000');
   });
 
-  it('falls back to JSON.stringify for shadow containing a reference', () => {
-    const token = { $type: 'shadow', $value: { ...shadow, blur: '{basis.size.sm}' } };
+  it('keeps references in shadow properties as-is', () => {
+    const token = { $type: 'shadow', $value: { ...shadow, blur: '{basis.size.sm}', color: '{basis.color.shadow}' } };
+    expect(stringifyToken(token)).toBe('0px 2px {basis.size.sm} 0px {basis.color.shadow}');
+  });
+
+  it('keeps references to shadow tokens in a layer array as-is', () => {
+    const token = { $type: 'shadow', $value: [shadow, '{basis.box-shadow.sm}'] };
+    expect(stringifyToken(token)).toBe('0px 2px 4px 0px #000000, {basis.box-shadow.sm}');
+  });
+
+  it('falls back to JSON.stringify for a shadow that is not valid', () => {
+    const token = { $type: 'shadow', $value: { ...shadow, offsetY: '-{basis.size.sm}' } };
     expect(stringifyToken(token)).toBe(JSON.stringify(token.$value));
   });
 });

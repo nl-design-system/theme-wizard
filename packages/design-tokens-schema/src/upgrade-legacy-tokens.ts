@@ -1,5 +1,16 @@
-import { parse_dimension, parse_dimension as parse_duration } from '@projectwallace/css-parser';
+import {
+  type CSSNode,
+  is_dimension,
+  is_identifier,
+  is_number,
+  is_operator,
+  parse_dimension,
+  parse_dimension as parse_duration,
+  parse_value,
+} from '@projectwallace/css-parser';
 import type { BaseDesignToken } from './tokens/base-token';
+import { getExtension, setExtension } from './extensions';
+import { EXTENSION_LINT_IGNORE, LINT_RULES, isLintRuleIgnored } from './lint-rules';
 import { resolveRef } from './resolve-refs';
 import { parseColor } from './tokens/color-token';
 import { splitFontFamily } from './tokens/fontfamily-token';
@@ -64,6 +75,31 @@ const parseDimensionValue = (value: unknown): unknown => {
  */
 const upgradeDimensionToken = (token: BaseDesignToken): void => {
   token.$value = parseDimensionValue(token.$value);
+  if (isCssKeyword(token.$value)) {
+    ignoreInvalidValue(token);
+  }
+};
+
+// CSS keywords that are valid for dimension properties but have no DTCG equivalent
+// Excludes `none` keyword: this is usually representable with `0px` for dimensions
+// or other empty-like values for other token types.
+const CSS_DIMENSION_KEYWORDS = new Set(['auto', 'fit-content', 'min-content', 'max-content', 'stretch']);
+
+const isCssKeyword = (value: unknown): boolean =>
+  typeof value === 'string' && CSS_DIMENSION_KEYWORDS.has(value.trim().toLowerCase());
+
+/**
+ * @description Skip value validation for a token, keeping any lint-ignore rules it already has
+ */
+const ignoreInvalidValue = (token: BaseDesignToken): void => {
+  if (isLintRuleIgnored(token, LINT_RULES.VALID_TOKEN_VALUE)) {
+    return;
+  }
+  const existing = getExtension(token, EXTENSION_LINT_IGNORE);
+  setExtension(token, EXTENSION_LINT_IGNORE, {
+    ...(isValueObject(existing) ? existing : {}),
+    [LINT_RULES.VALID_TOKEN_VALUE]: 'CSS keyword, not expressible in DTCG 2025.10',
+  });
 };
 
 /**
@@ -172,7 +208,7 @@ const upgradeNumberToken = (token: BaseDesignToken): void => {
 const upgradeLegacyFontFamiliesToken = (token: BaseDesignToken): void => {
   token.$type = 'fontFamily';
   if (typeof token.$value === 'string' && !isRef(token.$value)) {
-    token.$value = splitFontFamily(token.$value);
+    token.$value = splitFontFamily(token.$value) ?? token.$value;
   }
 };
 
@@ -181,7 +217,7 @@ const upgradeLegacyFontFamiliesToken = (token: BaseDesignToken): void => {
  */
 const upgradeFontFamilyTokenWithLegacyValue = (token: BaseDesignToken): void => {
   if (typeof token.$value === 'string' && !isRef(token.$value)) {
-    token.$value = splitFontFamily(token.$value);
+    token.$value = splitFontFamily(token.$value) ?? token.$value;
   }
 };
 
@@ -253,28 +289,91 @@ const parseShadowDimensionValue = (value: unknown): unknown => {
 };
 
 /**
- * @description Upgrade a single legacy shadow object (`{ x, y, blur, spread, color, type }`)
+ * @description Parse one layer of a CSS box-shadow (e.g. `inset 0 1px 2px 0 rgba(0,0,0,0.1)`)
+ * @returns undefined when the layer can't be expressed as a DTCG shadow
+ */
+const parseCssShadowLayer = (nodes: CSSNode[]): Record<string, unknown> | undefined => {
+  const lengths: unknown[] = [];
+  let color: unknown;
+  let inset = false;
+
+  for (const node of nodes) {
+    if (is_identifier(node) && node.text.toLowerCase() === 'inset') {
+      inset = true;
+    } else if (is_number(node) || is_dimension(node)) {
+      lengths.push(parseShadowDimensionValue(node.text));
+    } else if (color === undefined) {
+      color = parseColorValue(node.text);
+    } else {
+      return undefined;
+    }
+  }
+
+  // The CSS default color is currentcolor, which DTCG can't express
+  if (color === undefined || lengths.length < 2 || lengths.length > 4) {
+    return undefined;
+  }
+
+  const zero = { unit: 'px', value: 0 };
+  const [offsetX, offsetY, blur = zero, spread = zero] = lengths;
+  return { blur, color, offsetX, offsetY, spread, ...(inset && { inset }) };
+};
+
+/**
+ * @description Parse a CSS box-shadow string into a DTCG shadow value (a layer, or an array of layers)
+ */
+const parseCssShadow = (value: string): unknown => {
+  // DTCG has no `none`, a zero-size transparent shadow renders the same
+  if (value.trim().toLowerCase() === 'none') {
+    const zero = { unit: 'px', value: 0 };
+    return { blur: zero, color: parseColor('transparent'), offsetX: zero, offsetY: zero, spread: zero };
+  }
+
+  const layers: CSSNode[][] = [[]];
+  for (const node of parse_value(value).children) {
+    if (is_operator(node) && node.text === ',') {
+      layers.push([]);
+    } else {
+      layers.at(-1)!.push(node);
+    }
+  }
+
+  const parsed = layers.map(parseCssShadowLayer);
+  if (parsed.includes(undefined)) {
+    return value;
+  }
+  return parsed.length === 1 ? parsed[0] : parsed;
+};
+
+/**
+ * @description Upgrade a single legacy shadow: a Token Studio object (`{ x, y, blur, spread, color, type }`),
+ * a half-converted object (`offsetX`/`offsetY` with string values) or a CSS box-shadow string
  */
 const upgradeLegacyShadowValue = (value: unknown): unknown => {
-  if (isRef(value) || !isValueObject(value) || !('x' in value)) {
+  if (typeof value === 'string' && !isRef(value)) {
+    return parseCssShadow(value);
+  }
+  if (!isValueObject(value) || !('x' in value || 'offsetX' in value)) {
     return value;
   }
 
   const upgraded: Record<string, unknown> = {
     blur: parseShadowDimensionValue(value['blur']),
     color: parseColorValue(value['color']),
-    offsetX: parseShadowDimensionValue(value['x']),
-    offsetY: parseShadowDimensionValue(value['y']),
+    offsetX: parseShadowDimensionValue(value['offsetX'] ?? value['x']),
+    offsetY: parseShadowDimensionValue(value['offsetY'] ?? value['y']),
     spread: parseShadowDimensionValue(value['spread']),
   };
-  if (value['type'] === 'innerShadow') {
+  if (value['inset'] !== undefined) {
+    upgraded['inset'] = value['inset'];
+  } else if (value['type'] === 'innerShadow') {
     upgraded['inset'] = true;
   }
   return upgraded;
 };
 
 /**
- * @description Upgrade a boxShadow token (convert to shadow type, map Token Studio shape to DTCG)
+ * @description Upgrade a boxShadow/shadow token (convert to shadow type, map legacy shapes to DTCG)
  */
 const upgradeBoxShadowToken = (token: BaseDesignToken): void => {
   token.$type = 'shadow';
@@ -358,6 +457,7 @@ export const upgradeLegacyTokens = (rootConfig: Record<string, unknown>): Record
         upgradeFontWeightToken(token);
         break;
       case 'boxShadow':
+      case 'shadow':
         upgradeBoxShadowToken(token);
         break;
     }

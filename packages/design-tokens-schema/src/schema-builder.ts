@@ -1,11 +1,7 @@
 import dlv from 'dlv';
 import * as z from 'zod';
 import { BaseDesignTokenSchema, withGroupExtensions } from './tokens/base-token';
-import { ColorTokenValidationSchema } from './tokens/color-token';
-import { DimensionTokenSchema } from './tokens/dimension-token';
-import { DurationTokenSchema } from './tokens/duration-token';
-import { FontFamilyTokenSchema } from './tokens/fontfamily-token';
-import { ShadowTokenSchema } from './tokens/shadow-token';
+import { TOKEN_TYPE_SCHEMAS } from './tokens/token-schemas';
 
 /**
  * Map all known `css-syntax` extensions to one of the documented DTCG token $types
@@ -28,13 +24,8 @@ const CSS_SYNTAX_TO_DTCG_TYPE: Record<string, string> = {
  * using BaseDesignTokenSchema when we don't have a dedicated one
  */
 const DTCG_TYPE_TO_SCHEMA: Record<string, z.ZodType> = {
-  boxShadow: ShadowTokenSchema,
-  color: ColorTokenValidationSchema,
-  cursor: BaseDesignTokenSchema,
-  dimension: DimensionTokenSchema,
-  duration: DurationTokenSchema,
-  fontFamily: FontFamilyTokenSchema,
-  lineStyle: BaseDesignTokenSchema,
+  ...TOKEN_TYPE_SCHEMAS,
+  boxShadow: TOKEN_TYPE_SCHEMAS['shadow'],
   // Use BaseDesignTokenSchema so that legacy tokens (e.g. lineHeight upgraded to dimension)
   // pass schema validation and reach the custom superRefine validators.
   number: BaseDesignTokenSchema,
