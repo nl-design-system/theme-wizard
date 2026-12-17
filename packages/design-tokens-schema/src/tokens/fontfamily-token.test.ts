@@ -9,6 +9,7 @@ import {
   FontFamilyTokenSchema,
   FontFamilyToken,
   legacyToModernFontFamily,
+  splitFontFamily,
 } from './fontfamily-token';
 
 describe('parsing values', () => {
@@ -77,6 +78,21 @@ describe('legacy token format preprocessing (via theme schema)', () => {
     const token = dlv(result.data, 'basis.heading.font-family');
     expect(token?.$type).toEqual('fontFamily');
     expect(token?.$value).toEqual(['IBM Plex Sans', 'monospace']);
+  });
+});
+
+describe('splitFontFamily', () => {
+  it.each([
+    ['IBM Plex Sans, monospace', ['IBM Plex Sans', 'monospace']],
+    ['"Foo, Bar", serif', ['Foo, Bar', 'serif']],
+    ["'Font\\'s Name', sans-serif", ["Font's Name", 'sans-serif']],
+    ['  Arial  ,  Helvetica  ', ['Arial', 'Helvetica']],
+  ])('splits %s', (input, expected) => {
+    expect(splitFontFamily(input)).toEqual(expected);
+  });
+
+  it('returns undefined for values with functions', () => {
+    expect(splitFontFamily('var(--font), sans-serif')).toBeUndefined();
   });
 });
 
