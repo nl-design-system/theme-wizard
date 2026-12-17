@@ -23,7 +23,7 @@ CASES.forEach(({ segments, title }) => {
     });
 
     test('shows a breadcrumb matching the URL', async ({ nlTokenPage }) => {
-      const expectedCrumbs = ['Huisstijl', 'Candidate components', ...segments.slice(0, -1)];
+      const expectedCrumbs = ['Huisstijl', 'Candidate componenten', ...segments.slice(0, -1)];
 
       await expect(nlTokenPage.breadcrumbLinks).toHaveText(expectedCrumbs, { ignoreCase: true });
       await expect(nlTokenPage.currentBreadcrumbLink).toHaveText(title, { ignoreCase: true });
@@ -63,13 +63,13 @@ test.describe('shared /design-tokens sidebar', () => {
     await basisTokenPage.goto(['color']);
 
     await expect(basisTokenPage.sidebarLink('Basis tokens')).toBeVisible();
-    await expect(basisTokenPage.sidebarLink('Candidate components')).toBeVisible();
+    await expect(basisTokenPage.sidebarLink('Candidate componenten')).toBeVisible();
   });
 
   test('groups basis and nl tokens under their own parent on an nl page', async ({ nlTokenPage }) => {
     await nlTokenPage.goto(['data-badge']);
 
     await expect(nlTokenPage.sidebarLink('Basis tokens')).toBeVisible();
-    await expect(nlTokenPage.sidebarLink('Candidate components')).toBeVisible();
+    await expect(nlTokenPage.sidebarLink('Candidate componenten')).toBeVisible();
   });
 });

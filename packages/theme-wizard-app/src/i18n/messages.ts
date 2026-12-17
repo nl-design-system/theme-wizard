@@ -107,6 +107,10 @@ export const en = {
   loading: 'Loading...',
   nav: {
     components: 'Components',
+    expandLabel: {
+      close: 'Close submenu for:',
+      open: 'Open submenu for:',
+    },
     identity: 'Identity',
     label: 'Main menu',
     publish: 'Publish',
@@ -611,6 +615,10 @@ export const nl = {
   loading: 'Laden...',
   nav: {
     components: 'Componenten',
+    expandLabel: {
+      close: 'Sluit het submenu voor:',
+      open: 'Open het submenu voor:',
+    },
     identity: 'Huisstijl',
     label: 'Hoofdmenu',
     publish: 'Publiceren',
