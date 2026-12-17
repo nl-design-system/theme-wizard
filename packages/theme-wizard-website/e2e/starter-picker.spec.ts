@@ -9,16 +9,16 @@ test('Accessibility basics', async ({ page }) => {
 });
 
 test('choosing "Met de huisstijl van een website" redirects to the scraper page', async ({ page, scraperPage }) => {
-  await page.getByRole('link', { name: "Navigeer naar 'Huisstijl ophalen'" }).click();
+  await page.getByRole('link', { name: 'Met de huisstijl van een website' }).click();
   await expect(page).toHaveURL(new RegExp(scraperPage.url));
 });
 
 test('choosing "Met het Start Thema" redirects to the wizard page', async ({ page, wizardIndexPage }) => {
-  await page.getByRole('link', { name: "Navigeer naar 'Start'" }).click();
+  await page.getByRole('link', { name: 'Met het Start thema' }).click();
   await expect(page).toHaveURL(new RegExp(wizardIndexPage.url));
 });
 
 test('choosing "Met een eigen thema" redirects to the theme upload page', async ({ page, uploadTokensPage }) => {
-  await page.getByRole('link', { name: "Navigeer naar 'Thema uploaden'" }).click();
+  await page.getByRole('link', { name: 'Met een eigen thema' }).click();
   await expect(page).toHaveURL(new RegExp(uploadTokensPage.url));
 });
