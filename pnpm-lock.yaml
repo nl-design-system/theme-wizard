@@ -736,6 +736,9 @@ importers:
       '@nl-design-system-unstable/basis-design-tokens':
         specifier: 3.1.1
         version: 3.1.1
+      '@projectwallace/css-design-tokens':
+        specifier: 0.12.3
+        version: 0.12.3
       '@projectwallace/css-parser':
         specifier: 0.20.0
         version: 0.20.0

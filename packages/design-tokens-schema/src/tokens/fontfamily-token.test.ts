@@ -9,6 +9,7 @@ import {
   FontFamilyTokenSchema,
   FontFamilyToken,
   legacyToModernFontFamily,
+  splitFontFamily,
 } from './fontfamily-token';
 
 describe('parsing values', () => {
@@ -80,6 +81,21 @@ describe('legacy token format preprocessing (via theme schema)', () => {
   });
 });
 
+describe('splitFontFamily', () => {
+  it.each([
+    ['IBM Plex Sans, monospace', ['IBM Plex Sans', 'monospace']],
+    ['"Foo, Bar", serif', ['Foo, Bar', 'serif']],
+    ["'Font\\'s Name', sans-serif", ["Font's Name", 'sans-serif']],
+    ['  Arial  ,  Helvetica  ', ['Arial', 'Helvetica']],
+  ])('splits %s', (input, expected) => {
+    expect(splitFontFamily(input)).toEqual(expected);
+  });
+
+  it('returns undefined for values with functions', () => {
+    expect(splitFontFamily('var(--font), sans-serif')).toBeUndefined();
+  });
+});
+
 describe('encode/decode value', () => {
   it('stringify array to CSS font-family declaration and back', () => {
     const token = {
@@ -115,5 +131,9 @@ describe('encode/decode value', () => {
     expect.soft(encodeResult).toBe(expected);
     const decodeResult = legacyToModernFontFamily.decode(encodeResult);
     expect.soft(decodeResult).toBe(expected);
+  });
+
+  it('decodes a value it cannot split to the value as-is', () => {
+    expect(legacyToModernFontFamily.decode('var(--font)')).toBe('var(--font)');
   });
 });

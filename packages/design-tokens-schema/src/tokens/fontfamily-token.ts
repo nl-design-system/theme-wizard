@@ -1,3 +1,4 @@
+import { destructure_font_family } from '@projectwallace/css-design-tokens/font-family';
 import * as z from 'zod';
 import { BaseDesignTokenSchema } from './base-token';
 import { TokenReferenceSchema } from './token-reference';
@@ -46,9 +47,8 @@ export const ModernFontFamilyTokenSchema = z.looseObject({
 /** @see https://www.designtokens.org/tr/drafts/format/#font-family */
 export type ModernFontFamilyToken = z.infer<typeof ModernFontFamilyTokenSchema>;
 
-export const splitFontFamily = (string: string): string[] => {
-  return string.split(',').map((s) => s.trim().replaceAll(/(^['"])|(['"]$)/g, ''));
-};
+/** @returns undefined when the value isn't a plain font-family list (e.g. contains `var()`) */
+export const splitFontFamily = (string: string): string[] | undefined => destructure_font_family(string);
 
 export const stringifyFontFamily = (value: FontFamilyValue): string => {
   if (!Array.isArray(value)) {
@@ -71,7 +71,7 @@ export const stringifyFontFamily = (value: FontFamilyValue): string => {
  */
 export const legacyToModernFontFamily = z.codec(z.string().trim(), ModernFontFamilyValueSchema, {
   decode: (value) => {
-    const array = splitFontFamily(value);
+    const array = splitFontFamily(value) ?? [value];
     return array.length === 1 ? array[0] : array;
   },
   encode: (value) => stringifyFontFamily(value),

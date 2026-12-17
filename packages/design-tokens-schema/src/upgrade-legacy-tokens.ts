@@ -172,7 +172,7 @@ const upgradeNumberToken = (token: BaseDesignToken): void => {
 const upgradeLegacyFontFamiliesToken = (token: BaseDesignToken): void => {
   token.$type = 'fontFamily';
   if (typeof token.$value === 'string' && !isRef(token.$value)) {
-    token.$value = splitFontFamily(token.$value);
+    token.$value = splitFontFamily(token.$value) ?? token.$value;
   }
 };
 
@@ -181,7 +181,7 @@ const upgradeLegacyFontFamiliesToken = (token: BaseDesignToken): void => {
  */
 const upgradeFontFamilyTokenWithLegacyValue = (token: BaseDesignToken): void => {
   if (typeof token.$value === 'string' && !isRef(token.$value)) {
-    token.$value = splitFontFamily(token.$value);
+    token.$value = splitFontFamily(token.$value) ?? token.$value;
   }
 };
 
