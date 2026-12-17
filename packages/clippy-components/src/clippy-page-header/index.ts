@@ -112,6 +112,7 @@ export class ClippyPageHeader extends LitElement {
                         id="drawer-toggle"
                         purpose=${this.variant === 'compact' ? 'subtle-inverse' : 'subtle'}
                         .expanded=${this.isDrawerOpen}
+                        has-popup="dialog"
                         @click=${() => {
                           this.#openDrawer();
                         }}
