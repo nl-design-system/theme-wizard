@@ -46,6 +46,43 @@ describe(`<${tag}>`, () => {
     });
   });
 
+  describe('Visibility properties', () => {
+    it('has no modifier class by default (always visible)', async () => {
+      await component.updateComplete;
+      const anchor = component.shadowRoot?.querySelector('a');
+      expect(anchor?.classList.contains('nl-skip-link')).toBe(true);
+      expect(anchor?.classList.contains('nl-skip-link--visible')).toBe(false);
+      expect(anchor?.classList.contains('nl-skip-link--visible-on-focus')).toBe(false);
+    });
+
+    it('defaults visible and visibleOnFocus to false', () => {
+      expect(component.visible).toBe(false);
+      expect(component.visibleOnFocus).toBe(false);
+    });
+
+    it('adds the nl-skip-link--visible class when visible is set', async () => {
+      component.visible = true;
+      await component.updateComplete;
+      const anchor = component.shadowRoot?.querySelector('a');
+      expect(anchor?.classList.contains('nl-skip-link--visible')).toBe(true);
+    });
+
+    it('adds the nl-skip-link--visible-on-focus class when visible-on-focus is set', async () => {
+      component.visibleOnFocus = true;
+      await component.updateComplete;
+      const anchor = component.shadowRoot?.querySelector('a');
+      expect(anchor?.classList.contains('nl-skip-link--visible-on-focus')).toBe(true);
+    });
+
+    it('reflects the visible-on-focus attribute', async () => {
+      component.setAttribute('visible-on-focus', '');
+      await component.updateComplete;
+      expect(component.visibleOnFocus).toBe(true);
+      const anchor = component.shadowRoot?.querySelector('a');
+      expect(anchor?.classList.contains('nl-skip-link--visible-on-focus')).toBe(true);
+    });
+  });
+
   describe('Slots', () => {
     it('renders content in the default slot', async () => {
       await component.updateComplete;
