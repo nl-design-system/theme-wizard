@@ -5,7 +5,6 @@ import {
   is_number,
   is_operator,
   parse_dimension,
-  parse_dimension as parse_duration,
   parse_value,
 } from '@projectwallace/css-parser';
 import type { BaseDesignToken } from './tokens/base-token';
@@ -58,17 +57,32 @@ const processLineHeightValue = (
 };
 
 /**
- * @description Parse a dimension string value (e.g., "16px", "1rem") to dimension object
+ * @description Parse a single CSS number or dimension (`16px`, `1em`, `0`) into `{ value, unit }`, whatever the unit.
+ * The schema decides whether the unit is allowed, so invalid units can be reported precisely.
+ * @returns undefined when the value is not a single number or dimension (e.g. `auto`, `{ref} * -1`)
  */
-const parseDimensionValue = (value: unknown): unknown => {
-  if (typeof value === 'string') {
-    const parsed = parse_dimension(value);
-    if ((parsed.unit === 'px' || parsed.unit === 'rem') && Number.isFinite(parsed.value)) {
-      return parsed;
-    }
+const parseUnitValue = (value: unknown): { value: number; unit: string } | undefined => {
+  if (typeof value === 'number') {
+    return Number.isFinite(value) ? { unit: '', value } : undefined;
   }
-  return value;
+  if (typeof value !== 'string' || isRef(value)) {
+    return undefined;
+  }
+  const ast = parse_value(value);
+  const node = ast.first_child;
+  if (ast.child_count !== 1 || !node) {
+    return undefined;
+  }
+  if (is_number(node)) {
+    return { unit: '', value: node.value };
+  }
+  if (is_dimension(node)) {
+    return { unit: node.unit.toLowerCase(), value: node.value };
+  }
+  return undefined;
 };
+
+const parseDimensionValue = (value: unknown): unknown => parseUnitValue(value) ?? value;
 
 /**
  * @description Upgrade a dimension token
@@ -103,24 +117,10 @@ const ignoreInvalidValue = (token: BaseDesignToken): void => {
 };
 
 /**
- * @description Parse a duration string value (e.g., "200ms", "1s") to a duration object,
- * reusing whichever unit (s or ms) the legacy value was expressed in
- */
-const parseDurationValue = (value: unknown): unknown => {
-  if (typeof value === 'string') {
-    const parsed = parse_duration(value.toLowerCase());
-    if ((parsed.unit === 's' || parsed.unit === 'ms') && Number.isFinite(parsed.value)) {
-      return parsed;
-    }
-  }
-  return value;
-};
-
-/**
  * @description Upgrade a duration token
  */
 const upgradeDurationToken = (token: BaseDesignToken): void => {
-  token.$value = parseDurationValue(token.$value);
+  token.$value = parseUnitValue(token.$value) ?? token.$value;
 };
 
 /**
@@ -276,16 +276,9 @@ const upgradeFontWeightToken = (token: BaseDesignToken): void => {
  * Studio stores these as unitless numbers (meaning px), so that's tried as a fallback.
  */
 const parseShadowDimensionValue = (value: unknown): unknown => {
-  if (isRef(value)) {
-    return value;
-  }
-  const stringValue = typeof value === 'number' ? String(value) : value;
-  const parsedDimension = parseDimensionValue(stringValue);
-  if (parsedDimension !== stringValue) {
-    return parsedDimension;
-  }
-  const parsedNumber = parseNumberValue(stringValue);
-  return typeof parsedNumber === 'number' ? { unit: 'px', value: parsedNumber } : value;
+  const parsed = parseUnitValue(value);
+  // Token Studio writes shadow lengths as plain numbers, meaning px
+  return parsed?.unit === '' ? { unit: 'px', value: parsed.value } : (parsed ?? value);
 };
 
 /**

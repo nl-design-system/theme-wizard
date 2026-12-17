@@ -69,12 +69,12 @@ describe('validateTokenValues', () => {
       return issues[0];
     };
 
+    // Input as `upgradeLegacyTokens` leaves it: numbers and dimensions become `{ value, unit }`
     it.each([
-      ['dimension', '0', '0px'],
-      ['dimension', 0, '0px'],
-      ['dimension', '16', '16px'],
+      ['dimension', { unit: '', value: 0 }, '0px'],
+      ['dimension', { unit: '', value: 16 }, '16px'],
       ['dimension', { value: 16 }, '16px'],
-      ['duration', '200', '200ms'],
+      ['duration', { unit: '', value: 200 }, '200s'],
     ])('%s %j: missing unit, suggests %s', (type, value, suggestion) => {
       expect(getIssue(type, value)).toMatchObject({
         ERROR_CODE: ERROR_CODES.INVALID_TOKEN_VALUE,
@@ -86,10 +86,10 @@ describe('validateTokenValues', () => {
     });
 
     it.each([
-      ['dimension', '1em', 'em', ['px', 'rem']],
-      ['dimension', '100%', '%', ['px', 'rem']],
+      ['dimension', { unit: 'em', value: 1 }, 'em', ['px', 'rem']],
+      ['dimension', { unit: '%', value: 100 }, '%', ['px', 'rem']],
       ['dimension', { unit: 'vh', value: 80 }, 'vh', ['px', 'rem']],
-      ['duration', { unit: 'px', value: 200 }, 'px', ['ms', 's']],
+      ['duration', { unit: 'px', value: 200 }, 'px', ['s', 'ms']],
     ])('%s %j: unsupported unit %s', (type, value, unit, allowedUnits) => {
       expect(getIssue(type, value)).toMatchObject({
         allowedUnits,

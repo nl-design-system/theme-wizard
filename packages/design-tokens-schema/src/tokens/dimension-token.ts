@@ -7,8 +7,8 @@ import { TokenReferenceSchema } from './token-reference';
 export const DimensionTypeSchema = z.literal('dimension');
 export type DimensionType = z.infer<typeof DimensionTypeSchema>;
 
-export const ALLOWED_UNITS = ['px', 'rem'];
-export const DimensionUnitSchema = z.enum(ALLOWED_UNITS);
+export const ALLOWED_DIMENSION_UNITS = ['px', 'rem'];
+export const DimensionUnitSchema = z.enum(ALLOWED_DIMENSION_UNITS);
 
 /** @see https://www.designtokens.org/tr/drafts/format/#dimension */
 export type DimensionUnit = z.infer<typeof DimensionUnitSchema>;

@@ -5,8 +5,8 @@ import { TokenReferenceSchema } from './token-reference';
 export const DurationTypeSchema = z.literal('duration');
 export type DurationType = z.infer<typeof DurationTypeSchema>;
 
-export const ALLOWED_UNITS = ['s', 'ms'];
-export const DurationUnitSchema = z.enum(ALLOWED_UNITS);
+export const ALLOWED_DURATION_UNITS = ['s', 'ms'];
+export const DurationUnitSchema = z.enum(ALLOWED_DURATION_UNITS);
 
 /** @see https://www.designtokens.org/tr/2025.10/format/#duration */
 export type DurationUnit = z.infer<typeof DurationUnitSchema>;
@@ -38,4 +38,4 @@ export type DurationWithRef = z.infer<typeof DurationWithRefSchema>;
 export const DurationTokenSchema = z.union([ModernDurationTokenSchema, DurationWithRefSchema]);
 export type DurationToken = z.infer<typeof DurationTokenSchema>;
 
-export const stringifyDuration = (value: ModernDurationValue): string => `${value.value}${value.unit}`;
+export const stringifyDuration = (value: { value: number; unit: string }): string => `${value.value}${value.unit}`;

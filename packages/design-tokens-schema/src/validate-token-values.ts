@@ -1,8 +1,7 @@
-import { is_dimension, is_number, parse_value } from '@projectwallace/css-parser';
 import { LINT_RULES, isLintRuleIgnored } from './lint-rules';
 import { BaseDesignTokenSchema, type BaseDesignToken, type TokenPath } from './tokens/base-token';
-import { ALLOWED_UNITS as ALLOWED_DIMENSION_UNITS } from './tokens/dimension-token';
-import { ALLOWED_UNITS as ALLOWED_DURATION_UNITS } from './tokens/duration-token';
+import { ALLOWED_DIMENSION_UNITS } from './tokens/dimension-token';
+import { ALLOWED_DURATION_UNITS } from './tokens/duration-token';
 import { isValueObject } from './tokens/token-reference';
 import { TOKEN_TYPE_SCHEMAS } from './tokens/token-schemas';
 import {
@@ -20,31 +19,14 @@ const ALLOWED_UNITS: Record<string, string[]> = {
 };
 
 /**
- * @returns the unit used in a value (`''` for a plain number), or undefined when the value has no number at all
+ * @returns the number and unit of a `{ value, unit }` object (`unit: ''` when missing), see `upgradeLegacyTokens`
  */
 const getUnit = (value: unknown): { number?: number; unit: string } | undefined => {
-  if (typeof value === 'number') {
-    return { number: value, unit: '' };
-  }
-  if (isValueObject(value) && 'value' in value) {
-    const number = typeof value['value'] === 'number' ? value['value'] : undefined;
-    return { number, unit: typeof value['unit'] === 'string' ? value['unit'] : '' };
-  }
-  if (typeof value !== 'string') {
+  if (!isValueObject(value) || !Object.hasOwn(value, 'value')) {
     return undefined;
   }
-  const ast = parse_value(value);
-  const node = ast.first_child;
-  if (ast.child_count !== 1 || !node) {
-    return undefined;
-  }
-  if (is_number(node)) {
-    return { number: Number(node.value), unit: '' };
-  }
-  if (is_dimension(node)) {
-    return { unit: node.unit };
-  }
-  return undefined;
+  const number = typeof value['value'] === 'number' ? value['value'] : undefined;
+  return { number, unit: typeof value['unit'] === 'string' ? value['unit'] : '' };
 };
 
 type Diagnosis = Pick<InvalidTokenValueIssue, 'allowedUnits' | 'reason' | 'suggestion' | 'unit'>;
