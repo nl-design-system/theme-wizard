@@ -615,7 +615,34 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
             },
           },
           "$type": "shadow",
-          "$value": "inset 0 0 0 0.125rem #494b4f",
+          "$value": {
+            "blur": {
+              "unit": "px",
+              "value": 0,
+            },
+            "color": {
+              "alpha": 1,
+              "colorSpace": "srgb",
+              "components": [
+                0.28627450980392155,
+                0.29411764705882354,
+                0.30980392156862746,
+              ],
+            },
+            "inset": true,
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 0,
+            },
+            "spread": {
+              "unit": "rem",
+              "value": 0.125,
+            },
+          },
         },
         "calendar-picker-indicator": {
           "background-image": {
@@ -666,7 +693,34 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
               },
             },
             "$type": "shadow",
-            "$value": "inset 0 0 0 0.125rem #882932",
+            "$value": {
+              "blur": {
+                "unit": "px",
+                "value": 0,
+              },
+              "color": {
+                "alpha": 1,
+                "colorSpace": "srgb",
+                "components": [
+                  0.5333333333333333,
+                  0.1607843137254902,
+                  0.19607843137254902,
+                ],
+              },
+              "inset": true,
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 0,
+              },
+              "spread": {
+                "unit": "rem",
+                "value": 0.125,
+              },
+            },
           },
         },
       },
@@ -1153,7 +1207,33 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
               },
             },
             "$type": "shadow",
-            "$value": "none",
+            "$value": {
+              "blur": {
+                "unit": "px",
+                "value": 0,
+              },
+              "color": {
+                "alpha": 0,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0,
+                ],
+              },
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 0,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
           },
           "color": {
             "$extensions": {
@@ -2141,7 +2221,62 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
       },
       "box-shadow": {
         "$extensions": {
-          "nl.nldesignsystem.value-resolved-as": "0 4px 8px 0 rgba(0,0,0,0.10), 0 16px 32px 0 rgba(0,0,0,0.08)",
+          "nl.nldesignsystem.value-resolved-as": [
+            {
+              "blur": {
+                "unit": "px",
+                "value": 8,
+              },
+              "color": {
+                "alpha": 0.1,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0,
+                ],
+              },
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 4,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
+            {
+              "blur": {
+                "unit": "px",
+                "value": 32,
+              },
+              "color": {
+                "alpha": 0.08,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0,
+                ],
+              },
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 16,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
+          ],
           "studio.tokens": {
             "originalType": "boxShadow",
           },
@@ -2974,7 +3109,34 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
             },
           },
           "$type": "shadow",
-          "$value": "inset 0 0 0 0.125rem #494b4f",
+          "$value": {
+            "blur": {
+              "unit": "px",
+              "value": 0,
+            },
+            "color": {
+              "alpha": 1,
+              "colorSpace": "srgb",
+              "components": [
+                0.28627450980392155,
+                0.29411764705882354,
+                0.30980392156862746,
+              ],
+            },
+            "inset": true,
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 0,
+            },
+            "spread": {
+              "unit": "rem",
+              "value": 0.125,
+            },
+          },
         },
       },
       "invalid": {
@@ -3018,7 +3180,34 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
               },
             },
             "$type": "shadow",
-            "$value": "inset 0 0 0 0.125rem #882932",
+            "$value": {
+              "blur": {
+                "unit": "px",
+                "value": 0,
+              },
+              "color": {
+                "alpha": 1,
+                "colorSpace": "srgb",
+                "components": [
+                  0.5333333333333333,
+                  0.1607843137254902,
+                  0.19607843137254902,
+                ],
+              },
+              "inset": true,
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 0,
+              },
+              "spread": {
+                "unit": "rem",
+                "value": 0.125,
+              },
+            },
           },
         },
       },
@@ -3173,7 +3362,34 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
               },
             },
             "$type": "shadow",
-            "$value": "inset 0 -0.25rem 0 0 #255d8d",
+            "$value": {
+              "blur": {
+                "unit": "px",
+                "value": 0,
+              },
+              "color": {
+                "alpha": 1,
+                "colorSpace": "srgb",
+                "components": [
+                  0.1450980392156863,
+                  0.36470588235294116,
+                  0.5529411764705883,
+                ],
+              },
+              "inset": true,
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "rem",
+                "value": -0.25,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
           },
           "color": {
             "$extensions": {
@@ -3238,7 +3454,34 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
               },
             },
             "$type": "shadow",
-            "$value": "inset 0 -0.25rem 0 0 #255d8d",
+            "$value": {
+              "blur": {
+                "unit": "px",
+                "value": 0,
+              },
+              "color": {
+                "alpha": 1,
+                "colorSpace": "srgb",
+                "components": [
+                  0.1450980392156863,
+                  0.36470588235294116,
+                  0.5529411764705883,
+                ],
+              },
+              "inset": true,
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "rem",
+                "value": -0.25,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
           },
           "font-weight": {
             "$extensions": {
@@ -3271,7 +3514,34 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
             },
           },
           "$type": "shadow",
-          "$value": "inset 0 -0.0625rem 0 0 #c2c4c6",
+          "$value": {
+            "blur": {
+              "unit": "px",
+              "value": 0,
+            },
+            "color": {
+              "alpha": 1,
+              "colorSpace": "srgb",
+              "components": [
+                0.7607843137254902,
+                0.7686274509803922,
+                0.7764705882352941,
+              ],
+            },
+            "inset": true,
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "rem",
+              "value": -0.0625,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
         },
       },
     },
@@ -3608,7 +3878,62 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
           },
         },
         "$type": "shadow",
-        "$value": "0 4px 8px 0 rgba(0,0,0,0.10), 0 16px 32px 0 rgba(0,0,0,0.08)",
+        "$value": [
+          {
+            "blur": {
+              "unit": "px",
+              "value": 8,
+            },
+            "color": {
+              "alpha": 0.1,
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0,
+              ],
+            },
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 4,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
+          {
+            "blur": {
+              "unit": "px",
+              "value": 32,
+            },
+            "color": {
+              "alpha": 0.08,
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0,
+              ],
+            },
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 16,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
+        ],
       },
       "md": {
         "$extensions": {
@@ -3617,7 +3942,62 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
           },
         },
         "$type": "shadow",
-        "$value": "0 2px 4px 0 rgba(0,0,0,0.08), 0 8px 16px 0 rgba(0,0,0,0.06)",
+        "$value": [
+          {
+            "blur": {
+              "unit": "px",
+              "value": 4,
+            },
+            "color": {
+              "alpha": 0.08,
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0,
+              ],
+            },
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 2,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
+          {
+            "blur": {
+              "unit": "px",
+              "value": 16,
+            },
+            "color": {
+              "alpha": 0.06,
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0,
+              ],
+            },
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 8,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
+        ],
       },
       "none": {
         "$extensions": {
@@ -3626,7 +4006,33 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
           },
         },
         "$type": "shadow",
-        "$value": "none",
+        "$value": {
+          "blur": {
+            "unit": "px",
+            "value": 0,
+          },
+          "color": {
+            "alpha": 0,
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0,
+            ],
+          },
+          "offsetX": {
+            "unit": "px",
+            "value": 0,
+          },
+          "offsetY": {
+            "unit": "px",
+            "value": 0,
+          },
+          "spread": {
+            "unit": "px",
+            "value": 0,
+          },
+        },
       },
       "sm": {
         "$extensions": {
@@ -3635,7 +4041,62 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
           },
         },
         "$type": "shadow",
-        "$value": "0 1px 2px 0 rgba(0,0,0,0.06), 0 2px 4px 0 rgba(0,0,0,0.04)",
+        "$value": [
+          {
+            "blur": {
+              "unit": "px",
+              "value": 2,
+            },
+            "color": {
+              "alpha": 0.06,
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0,
+              ],
+            },
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 1,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
+          {
+            "blur": {
+              "unit": "px",
+              "value": 4,
+            },
+            "color": {
+              "alpha": 0.04,
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0,
+              ],
+            },
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 2,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
+        ],
       },
     },
     "color": {
@@ -15738,7 +16199,33 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
           },
         },
         "$type": "shadow",
-        "$value": "0 0 0 2px #FFFFFF",
+        "$value": {
+          "blur": {
+            "unit": "px",
+            "value": 0,
+          },
+          "color": {
+            "alpha": 1,
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1,
+            ],
+          },
+          "offsetX": {
+            "unit": "px",
+            "value": 0,
+          },
+          "offsetY": {
+            "unit": "px",
+            "value": 0,
+          },
+          "spread": {
+            "unit": "px",
+            "value": 2,
+          },
+        },
       },
     },
   },
@@ -21739,7 +22226,62 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
       },
       "box-shadow": {
         "$extensions": {
-          "nl.nldesignsystem.value-resolved-as": "0 4px 8px 0 rgba(0,0,0,0.10), 0 16px 32px 0 rgba(0,0,0,0.08)",
+          "nl.nldesignsystem.value-resolved-as": [
+            {
+              "blur": {
+                "unit": "px",
+                "value": 8,
+              },
+              "color": {
+                "alpha": 0.1,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0,
+                ],
+              },
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 4,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
+            {
+              "blur": {
+                "unit": "px",
+                "value": 32,
+              },
+              "color": {
+                "alpha": 0.08,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0,
+                ],
+              },
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 16,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
+          ],
           "studio.tokens": {
             "originalType": "boxShadow",
           },
@@ -34272,7 +34814,62 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
       },
       "box-shadow": {
         "$extensions": {
-          "nl.nldesignsystem.value-resolved-as": "0 4px 8px 0 rgba(0,0,0,0.10), 0 16px 32px 0 rgba(0,0,0,0.08)",
+          "nl.nldesignsystem.value-resolved-as": [
+            {
+              "blur": {
+                "unit": "px",
+                "value": 8,
+              },
+              "color": {
+                "alpha": 0.1,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0,
+                ],
+              },
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 4,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
+            {
+              "blur": {
+                "unit": "px",
+                "value": 32,
+              },
+              "color": {
+                "alpha": 0.08,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0,
+                ],
+              },
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 16,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
+          ],
           "studio.tokens": {
             "originalType": "boxShadow",
           },
@@ -38660,7 +39257,62 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
       "container": {
         "box-inline-end-shadow": {
           "$extensions": {
-            "nl.nldesignsystem.value-resolved-as": "0 2px 4px 0 rgba(0,0,0,0.08), 0 8px 16px 0 rgba(0,0,0,0.06)",
+            "nl.nldesignsystem.value-resolved-as": [
+              {
+                "blur": {
+                  "unit": "px",
+                  "value": 4,
+                },
+                "color": {
+                  "alpha": 0.08,
+                  "colorSpace": "srgb",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                  ],
+                },
+                "offsetX": {
+                  "unit": "px",
+                  "value": 0,
+                },
+                "offsetY": {
+                  "unit": "px",
+                  "value": 2,
+                },
+                "spread": {
+                  "unit": "px",
+                  "value": 0,
+                },
+              },
+              {
+                "blur": {
+                  "unit": "px",
+                  "value": 16,
+                },
+                "color": {
+                  "alpha": 0.06,
+                  "colorSpace": "srgb",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                  ],
+                },
+                "offsetX": {
+                  "unit": "px",
+                  "value": 0,
+                },
+                "offsetY": {
+                  "unit": "px",
+                  "value": 8,
+                },
+                "spread": {
+                  "unit": "px",
+                  "value": 0,
+                },
+              },
+            ],
             "studio.tokens": {
               "originalType": "boxShadow",
             },
@@ -38670,7 +39322,62 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
         },
         "box-inline-start-shadow": {
           "$extensions": {
-            "nl.nldesignsystem.value-resolved-as": "0 2px 4px 0 rgba(0,0,0,0.08), 0 8px 16px 0 rgba(0,0,0,0.06)",
+            "nl.nldesignsystem.value-resolved-as": [
+              {
+                "blur": {
+                  "unit": "px",
+                  "value": 4,
+                },
+                "color": {
+                  "alpha": 0.08,
+                  "colorSpace": "srgb",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                  ],
+                },
+                "offsetX": {
+                  "unit": "px",
+                  "value": 0,
+                },
+                "offsetY": {
+                  "unit": "px",
+                  "value": 2,
+                },
+                "spread": {
+                  "unit": "px",
+                  "value": 0,
+                },
+              },
+              {
+                "blur": {
+                  "unit": "px",
+                  "value": 16,
+                },
+                "color": {
+                  "alpha": 0.06,
+                  "colorSpace": "srgb",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                  ],
+                },
+                "offsetX": {
+                  "unit": "px",
+                  "value": 0,
+                },
+                "offsetY": {
+                  "unit": "px",
+                  "value": 8,
+                },
+                "spread": {
+                  "unit": "px",
+                  "value": 0,
+                },
+              },
+            ],
             "studio.tokens": {
               "originalType": "boxShadow",
             },
@@ -45975,7 +46682,62 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
         },
         "box-shadow": {
           "$extensions": {
-            "nl.nldesignsystem.value-resolved-as": "0 1px 2px 0 rgba(0,0,0,0.06), 0 2px 4px 0 rgba(0,0,0,0.04)",
+            "nl.nldesignsystem.value-resolved-as": [
+              {
+                "blur": {
+                  "unit": "px",
+                  "value": 2,
+                },
+                "color": {
+                  "alpha": 0.06,
+                  "colorSpace": "srgb",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                  ],
+                },
+                "offsetX": {
+                  "unit": "px",
+                  "value": 0,
+                },
+                "offsetY": {
+                  "unit": "px",
+                  "value": 1,
+                },
+                "spread": {
+                  "unit": "px",
+                  "value": 0,
+                },
+              },
+              {
+                "blur": {
+                  "unit": "px",
+                  "value": 4,
+                },
+                "color": {
+                  "alpha": 0.04,
+                  "colorSpace": "srgb",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                  ],
+                },
+                "offsetX": {
+                  "unit": "px",
+                  "value": 0,
+                },
+                "offsetY": {
+                  "unit": "px",
+                  "value": 2,
+                },
+                "spread": {
+                  "unit": "px",
+                  "value": 0,
+                },
+              },
+            ],
             "studio.tokens": {
               "originalType": "boxShadow",
             },
@@ -46002,7 +46764,62 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
           },
           "box-shadow": {
             "$extensions": {
-              "nl.nldesignsystem.value-resolved-as": "0 1px 2px 0 rgba(0,0,0,0.06), 0 2px 4px 0 rgba(0,0,0,0.04)",
+              "nl.nldesignsystem.value-resolved-as": [
+                {
+                  "blur": {
+                    "unit": "px",
+                    "value": 2,
+                  },
+                  "color": {
+                    "alpha": 0.06,
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                    ],
+                  },
+                  "offsetX": {
+                    "unit": "px",
+                    "value": 0,
+                  },
+                  "offsetY": {
+                    "unit": "px",
+                    "value": 1,
+                  },
+                  "spread": {
+                    "unit": "px",
+                    "value": 0,
+                  },
+                },
+                {
+                  "blur": {
+                    "unit": "px",
+                    "value": 4,
+                  },
+                  "color": {
+                    "alpha": 0.04,
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                    ],
+                  },
+                  "offsetX": {
+                    "unit": "px",
+                    "value": 0,
+                  },
+                  "offsetY": {
+                    "unit": "px",
+                    "value": 2,
+                  },
+                  "spread": {
+                    "unit": "px",
+                    "value": 0,
+                  },
+                },
+              ],
               "studio.tokens": {
                 "originalType": "boxShadow",
               },
@@ -55948,12 +56765,21 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
           },
           "$type": "shadow",
           "$value": {
-            "blur": "0",
+            "blur": {
+              "unit": "px",
+              "value": 0,
+            },
             "color": "{basis.form-control.hover.border-color}",
-            "offsetX": "0",
-            "offsetY": "0",
+            "inset": true,
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 0,
+            },
             "spread": "{basis.form-control.hover.border-width}",
-            "type": "innerShadow",
           },
         },
         "calendar-picker-indicator": {
@@ -56006,12 +56832,21 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
             "$type": "shadow",
             "$value": {
-              "blur": "0",
+              "blur": {
+                "unit": "px",
+                "value": 0,
+              },
               "color": "{basis.color.negative.border-hover}",
-              "offsetX": "0",
-              "offsetY": "0",
+              "inset": true,
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 0,
+              },
               "spread": "{basis.form-control.hover.border-width}",
-              "type": "innerShadow",
             },
           },
         },
@@ -56495,7 +57330,33 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
               },
             },
             "$type": "shadow",
-            "$value": "none",
+            "$value": {
+              "blur": {
+                "unit": "px",
+                "value": 0,
+              },
+              "color": {
+                "alpha": 0,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0,
+                ],
+              },
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 0,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
           },
           "color": {
             "$extensions": {
@@ -57479,7 +58340,62 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
       },
       "box-shadow": {
         "$extensions": {
-          "nl.nldesignsystem.value-resolved-as": "0 4px 8px 0 rgba(0,0,0,0.10), 0 16px 32px 0 rgba(0,0,0,0.08)",
+          "nl.nldesignsystem.value-resolved-as": [
+            {
+              "blur": {
+                "unit": "px",
+                "value": 8,
+              },
+              "color": {
+                "alpha": 0.1,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0,
+                ],
+              },
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 4,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
+            {
+              "blur": {
+                "unit": "px",
+                "value": 32,
+              },
+              "color": {
+                "alpha": 0.08,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0,
+                ],
+              },
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 16,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
+          ],
           "studio.tokens": {
             "originalType": "boxShadow",
           },
@@ -58307,12 +59223,21 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
           },
           "$type": "shadow",
           "$value": {
-            "blur": "0",
+            "blur": {
+              "unit": "px",
+              "value": 0,
+            },
             "color": "{basis.form-control.hover.border-color}",
-            "offsetX": "0",
-            "offsetY": "0",
+            "inset": true,
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 0,
+            },
             "spread": "{basis.form-control.hover.border-width}",
-            "type": "innerShadow",
           },
         },
       },
@@ -58358,12 +59283,21 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
             "$type": "shadow",
             "$value": {
-              "blur": "0",
+              "blur": {
+                "unit": "px",
+                "value": 0,
+              },
               "color": "{basis.color.negative.border-hover}",
-              "offsetX": "0",
-              "offsetY": "0",
+              "inset": true,
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 0,
+              },
               "spread": "{basis.form-control.hover.border-width}",
-              "type": "innerShadow",
             },
           },
         },
@@ -58518,12 +59452,21 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
             "$type": "shadow",
             "$value": {
-              "blur": "0",
+              "blur": {
+                "unit": "px",
+                "value": 0,
+              },
               "color": "{ams.tabs.button.color}",
-              "offsetX": "0",
+              "inset": true,
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
               "offsetY": "-{basis.border-width.lg}",
-              "spread": "0",
-              "type": "innerShadow",
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
             },
           },
           "color": {
@@ -58590,12 +59533,21 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             },
             "$type": "shadow",
             "$value": {
-              "blur": "0",
+              "blur": {
+                "unit": "px",
+                "value": 0,
+              },
               "color": "{ams.tabs.button.color}",
-              "offsetX": "0",
+              "inset": true,
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
               "offsetY": "-{basis.border-width.lg}",
-              "spread": "0",
-              "type": "innerShadow",
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
             },
           },
           "font-weight": {
@@ -58630,12 +59582,21 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
           },
           "$type": "shadow",
           "$value": {
-            "blur": "0",
+            "blur": {
+              "unit": "px",
+              "value": 0,
+            },
             "color": "{basis.color.default.border-subtle}",
-            "offsetX": "0",
+            "inset": true,
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
             "offsetY": "-{basis.border-width.sm}",
-            "spread": "0",
-            "type": "innerShadow",
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
           },
         },
       },
@@ -58759,7 +59720,62 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
           },
         },
         "$type": "shadow",
-        "$value": "0 4px 8px 0 rgba(0,0,0,0.10), 0 16px 32px 0 rgba(0,0,0,0.08)",
+        "$value": [
+          {
+            "blur": {
+              "unit": "px",
+              "value": 8,
+            },
+            "color": {
+              "alpha": 0.1,
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0,
+              ],
+            },
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 4,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
+          {
+            "blur": {
+              "unit": "px",
+              "value": 32,
+            },
+            "color": {
+              "alpha": 0.08,
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0,
+              ],
+            },
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 16,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
+        ],
       },
       "md": {
         "$extensions": {
@@ -58768,7 +59784,62 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
           },
         },
         "$type": "shadow",
-        "$value": "0 2px 4px 0 rgba(0,0,0,0.08), 0 8px 16px 0 rgba(0,0,0,0.06)",
+        "$value": [
+          {
+            "blur": {
+              "unit": "px",
+              "value": 4,
+            },
+            "color": {
+              "alpha": 0.08,
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0,
+              ],
+            },
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 2,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
+          {
+            "blur": {
+              "unit": "px",
+              "value": 16,
+            },
+            "color": {
+              "alpha": 0.06,
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0,
+              ],
+            },
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 8,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
+        ],
       },
       "none": {
         "$extensions": {
@@ -58777,7 +59848,33 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
           },
         },
         "$type": "shadow",
-        "$value": "none",
+        "$value": {
+          "blur": {
+            "unit": "px",
+            "value": 0,
+          },
+          "color": {
+            "alpha": 0,
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0,
+            ],
+          },
+          "offsetX": {
+            "unit": "px",
+            "value": 0,
+          },
+          "offsetY": {
+            "unit": "px",
+            "value": 0,
+          },
+          "spread": {
+            "unit": "px",
+            "value": 0,
+          },
+        },
       },
       "sm": {
         "$extensions": {
@@ -58786,7 +59883,62 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
           },
         },
         "$type": "shadow",
-        "$value": "0 1px 2px 0 rgba(0,0,0,0.06), 0 2px 4px 0 rgba(0,0,0,0.04)",
+        "$value": [
+          {
+            "blur": {
+              "unit": "px",
+              "value": 2,
+            },
+            "color": {
+              "alpha": 0.06,
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0,
+              ],
+            },
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 1,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
+          {
+            "blur": {
+              "unit": "px",
+              "value": 4,
+            },
+            "color": {
+              "alpha": 0.04,
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0,
+              ],
+            },
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 2,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
+        ],
       },
     },
     "color": {
@@ -85012,7 +86164,62 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
       },
       "box-shadow": {
         "$extensions": {
-          "nl.nldesignsystem.value-resolved-as": "0 4px 8px 0 rgba(0,0,0,0.10), 0 16px 32px 0 rgba(0,0,0,0.08)",
+          "nl.nldesignsystem.value-resolved-as": [
+            {
+              "blur": {
+                "unit": "px",
+                "value": 8,
+              },
+              "color": {
+                "alpha": 0.1,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0,
+                ],
+              },
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 4,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
+            {
+              "blur": {
+                "unit": "px",
+                "value": 32,
+              },
+              "color": {
+                "alpha": 0.08,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0,
+                ],
+              },
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 16,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
+          ],
           "studio.tokens": {
             "originalType": "boxShadow",
           },
@@ -89386,7 +90593,62 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
       "container": {
         "box-inline-end-shadow": {
           "$extensions": {
-            "nl.nldesignsystem.value-resolved-as": "0 2px 4px 0 rgba(0,0,0,0.08), 0 8px 16px 0 rgba(0,0,0,0.06)",
+            "nl.nldesignsystem.value-resolved-as": [
+              {
+                "blur": {
+                  "unit": "px",
+                  "value": 4,
+                },
+                "color": {
+                  "alpha": 0.08,
+                  "colorSpace": "srgb",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                  ],
+                },
+                "offsetX": {
+                  "unit": "px",
+                  "value": 0,
+                },
+                "offsetY": {
+                  "unit": "px",
+                  "value": 2,
+                },
+                "spread": {
+                  "unit": "px",
+                  "value": 0,
+                },
+              },
+              {
+                "blur": {
+                  "unit": "px",
+                  "value": 16,
+                },
+                "color": {
+                  "alpha": 0.06,
+                  "colorSpace": "srgb",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                  ],
+                },
+                "offsetX": {
+                  "unit": "px",
+                  "value": 0,
+                },
+                "offsetY": {
+                  "unit": "px",
+                  "value": 8,
+                },
+                "spread": {
+                  "unit": "px",
+                  "value": 0,
+                },
+              },
+            ],
             "studio.tokens": {
               "originalType": "boxShadow",
             },
@@ -89396,7 +90658,62 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
         },
         "box-inline-start-shadow": {
           "$extensions": {
-            "nl.nldesignsystem.value-resolved-as": "0 2px 4px 0 rgba(0,0,0,0.08), 0 8px 16px 0 rgba(0,0,0,0.06)",
+            "nl.nldesignsystem.value-resolved-as": [
+              {
+                "blur": {
+                  "unit": "px",
+                  "value": 4,
+                },
+                "color": {
+                  "alpha": 0.08,
+                  "colorSpace": "srgb",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                  ],
+                },
+                "offsetX": {
+                  "unit": "px",
+                  "value": 0,
+                },
+                "offsetY": {
+                  "unit": "px",
+                  "value": 2,
+                },
+                "spread": {
+                  "unit": "px",
+                  "value": 0,
+                },
+              },
+              {
+                "blur": {
+                  "unit": "px",
+                  "value": 16,
+                },
+                "color": {
+                  "alpha": 0.06,
+                  "colorSpace": "srgb",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                  ],
+                },
+                "offsetX": {
+                  "unit": "px",
+                  "value": 0,
+                },
+                "offsetY": {
+                  "unit": "px",
+                  "value": 8,
+                },
+                "spread": {
+                  "unit": "px",
+                  "value": 0,
+                },
+              },
+            ],
             "studio.tokens": {
               "originalType": "boxShadow",
             },
@@ -96567,7 +97884,62 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
         },
         "box-shadow": {
           "$extensions": {
-            "nl.nldesignsystem.value-resolved-as": "0 1px 2px 0 rgba(0,0,0,0.06), 0 2px 4px 0 rgba(0,0,0,0.04)",
+            "nl.nldesignsystem.value-resolved-as": [
+              {
+                "blur": {
+                  "unit": "px",
+                  "value": 2,
+                },
+                "color": {
+                  "alpha": 0.06,
+                  "colorSpace": "srgb",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                  ],
+                },
+                "offsetX": {
+                  "unit": "px",
+                  "value": 0,
+                },
+                "offsetY": {
+                  "unit": "px",
+                  "value": 1,
+                },
+                "spread": {
+                  "unit": "px",
+                  "value": 0,
+                },
+              },
+              {
+                "blur": {
+                  "unit": "px",
+                  "value": 4,
+                },
+                "color": {
+                  "alpha": 0.04,
+                  "colorSpace": "srgb",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                  ],
+                },
+                "offsetX": {
+                  "unit": "px",
+                  "value": 0,
+                },
+                "offsetY": {
+                  "unit": "px",
+                  "value": 2,
+                },
+                "spread": {
+                  "unit": "px",
+                  "value": 0,
+                },
+              },
+            ],
             "studio.tokens": {
               "originalType": "boxShadow",
             },
@@ -96594,7 +97966,62 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
           },
           "box-shadow": {
             "$extensions": {
-              "nl.nldesignsystem.value-resolved-as": "0 1px 2px 0 rgba(0,0,0,0.06), 0 2px 4px 0 rgba(0,0,0,0.04)",
+              "nl.nldesignsystem.value-resolved-as": [
+                {
+                  "blur": {
+                    "unit": "px",
+                    "value": 2,
+                  },
+                  "color": {
+                    "alpha": 0.06,
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                    ],
+                  },
+                  "offsetX": {
+                    "unit": "px",
+                    "value": 0,
+                  },
+                  "offsetY": {
+                    "unit": "px",
+                    "value": 1,
+                  },
+                  "spread": {
+                    "unit": "px",
+                    "value": 0,
+                  },
+                },
+                {
+                  "blur": {
+                    "unit": "px",
+                    "value": 4,
+                  },
+                  "color": {
+                    "alpha": 0.04,
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                    ],
+                  },
+                  "offsetX": {
+                    "unit": "px",
+                    "value": 0,
+                  },
+                  "offsetY": {
+                    "unit": "px",
+                    "value": 2,
+                  },
+                  "spread": {
+                    "unit": "px",
+                    "value": 0,
+                  },
+                },
+              ],
               "studio.tokens": {
                 "originalType": "boxShadow",
               },
@@ -104589,7 +106016,34 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
             },
           },
           "$type": "shadow",
-          "$value": "inset 0 0 0 0.125rem #3d5374",
+          "$value": {
+            "blur": {
+              "unit": "px",
+              "value": 0,
+            },
+            "color": {
+              "alpha": 1,
+              "colorSpace": "srgb",
+              "components": [
+                0.23921568627450981,
+                0.3254901960784314,
+                0.4549019607843137,
+              ],
+            },
+            "inset": true,
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 0,
+            },
+            "spread": {
+              "unit": "rem",
+              "value": 0.125,
+            },
+          },
         },
         "calendar-picker-indicator": {
           "background-image": {
@@ -104640,7 +106094,34 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
               },
             },
             "$type": "shadow",
-            "$value": "inset 0 0 0 0.125rem #a01d23",
+            "$value": {
+              "blur": {
+                "unit": "px",
+                "value": 0,
+              },
+              "color": {
+                "alpha": 1,
+                "colorSpace": "srgb",
+                "components": [
+                  0.6274509803921569,
+                  0.11372549019607843,
+                  0.13725490196078433,
+                ],
+              },
+              "inset": true,
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 0,
+              },
+              "spread": {
+                "unit": "rem",
+                "value": 0.125,
+              },
+            },
           },
         },
       },
@@ -105123,7 +106604,33 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
               },
             },
             "$type": "shadow",
-            "$value": "none",
+            "$value": {
+              "blur": {
+                "unit": "px",
+                "value": 0,
+              },
+              "color": {
+                "alpha": 0,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0,
+                ],
+              },
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 0,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
           },
           "color": {
             "$extensions": {
@@ -106107,7 +107614,62 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
       },
       "box-shadow": {
         "$extensions": {
-          "nl.nldesignsystem.value-resolved-as": "0 4px 8px 0 rgba(0,0,0,0.10), 0 16px 32px 0 rgba(0,0,0,0.08)",
+          "nl.nldesignsystem.value-resolved-as": [
+            {
+              "blur": {
+                "unit": "px",
+                "value": 8,
+              },
+              "color": {
+                "alpha": 0.1,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0,
+                ],
+              },
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 4,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
+            {
+              "blur": {
+                "unit": "px",
+                "value": 32,
+              },
+              "color": {
+                "alpha": 0.08,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0,
+                ],
+              },
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 16,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
+          ],
           "studio.tokens": {
             "originalType": "boxShadow",
           },
@@ -106934,7 +108496,34 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
             },
           },
           "$type": "shadow",
-          "$value": "inset 0 0 0 0.125rem #3d5374",
+          "$value": {
+            "blur": {
+              "unit": "px",
+              "value": 0,
+            },
+            "color": {
+              "alpha": 1,
+              "colorSpace": "srgb",
+              "components": [
+                0.23921568627450981,
+                0.3254901960784314,
+                0.4549019607843137,
+              ],
+            },
+            "inset": true,
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 0,
+            },
+            "spread": {
+              "unit": "rem",
+              "value": 0.125,
+            },
+          },
         },
       },
       "invalid": {
@@ -106978,7 +108567,34 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
               },
             },
             "$type": "shadow",
-            "$value": "inset 0 0 0 0.125rem #a01d23",
+            "$value": {
+              "blur": {
+                "unit": "px",
+                "value": 0,
+              },
+              "color": {
+                "alpha": 1,
+                "colorSpace": "srgb",
+                "components": [
+                  0.6274509803921569,
+                  0.11372549019607843,
+                  0.13725490196078433,
+                ],
+              },
+              "inset": true,
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 0,
+              },
+              "spread": {
+                "unit": "rem",
+                "value": 0.125,
+              },
+            },
           },
         },
       },
@@ -107131,7 +108747,34 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
               },
             },
             "$type": "shadow",
-            "$value": "inset 0 -0.25rem 0 0 #00568b",
+            "$value": {
+              "blur": {
+                "unit": "px",
+                "value": 0,
+              },
+              "color": {
+                "alpha": 1,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0.33725490196078434,
+                  0.5450980392156862,
+                ],
+              },
+              "inset": true,
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "rem",
+                "value": -0.25,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
           },
           "color": {
             "$extensions": {
@@ -107196,7 +108839,34 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
               },
             },
             "$type": "shadow",
-            "$value": "inset 0 -0.25rem 0 0 #00568b",
+            "$value": {
+              "blur": {
+                "unit": "px",
+                "value": 0,
+              },
+              "color": {
+                "alpha": 1,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0.33725490196078434,
+                  0.5450980392156862,
+                ],
+              },
+              "inset": true,
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "rem",
+                "value": -0.25,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
           },
           "font-weight": {
             "$extensions": {
@@ -107229,7 +108899,34 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
             },
           },
           "$type": "shadow",
-          "$value": "inset 0 -0.0625rem 0 0 #c0c7d2",
+          "$value": {
+            "blur": {
+              "unit": "px",
+              "value": 0,
+            },
+            "color": {
+              "alpha": 1,
+              "colorSpace": "srgb",
+              "components": [
+                0.7529411764705882,
+                0.7803921568627451,
+                0.8235294117647058,
+              ],
+            },
+            "inset": true,
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "rem",
+              "value": -0.0625,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
         },
       },
     },
@@ -107352,7 +109049,62 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
           },
         },
         "$type": "shadow",
-        "$value": "0 4px 8px 0 rgba(0,0,0,0.10), 0 16px 32px 0 rgba(0,0,0,0.08)",
+        "$value": [
+          {
+            "blur": {
+              "unit": "px",
+              "value": 8,
+            },
+            "color": {
+              "alpha": 0.1,
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0,
+              ],
+            },
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 4,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
+          {
+            "blur": {
+              "unit": "px",
+              "value": 32,
+            },
+            "color": {
+              "alpha": 0.08,
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0,
+              ],
+            },
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 16,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
+        ],
       },
       "md": {
         "$extensions": {
@@ -107361,7 +109113,62 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
           },
         },
         "$type": "shadow",
-        "$value": "0 2px 4px 0 rgba(0,0,0,0.08), 0 8px 16px 0 rgba(0,0,0,0.06)",
+        "$value": [
+          {
+            "blur": {
+              "unit": "px",
+              "value": 4,
+            },
+            "color": {
+              "alpha": 0.08,
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0,
+              ],
+            },
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 2,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
+          {
+            "blur": {
+              "unit": "px",
+              "value": 16,
+            },
+            "color": {
+              "alpha": 0.06,
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0,
+              ],
+            },
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 8,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
+        ],
       },
       "none": {
         "$extensions": {
@@ -107370,7 +109177,33 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
           },
         },
         "$type": "shadow",
-        "$value": "none",
+        "$value": {
+          "blur": {
+            "unit": "px",
+            "value": 0,
+          },
+          "color": {
+            "alpha": 0,
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0,
+            ],
+          },
+          "offsetX": {
+            "unit": "px",
+            "value": 0,
+          },
+          "offsetY": {
+            "unit": "px",
+            "value": 0,
+          },
+          "spread": {
+            "unit": "px",
+            "value": 0,
+          },
+        },
       },
       "sm": {
         "$extensions": {
@@ -107379,7 +109212,62 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
           },
         },
         "$type": "shadow",
-        "$value": "0 1px 2px 0 rgba(0,0,0,0.06), 0 2px 4px 0 rgba(0,0,0,0.04)",
+        "$value": [
+          {
+            "blur": {
+              "unit": "px",
+              "value": 2,
+            },
+            "color": {
+              "alpha": 0.06,
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0,
+              ],
+            },
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 1,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
+          {
+            "blur": {
+              "unit": "px",
+              "value": 4,
+            },
+            "color": {
+              "alpha": 0.04,
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0,
+              ],
+            },
+            "offsetX": {
+              "unit": "px",
+              "value": 0,
+            },
+            "offsetY": {
+              "unit": "px",
+              "value": 2,
+            },
+            "spread": {
+              "unit": "px",
+              "value": 0,
+            },
+          },
+        ],
       },
     },
     "color": {
@@ -132495,7 +134383,62 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
       },
       "box-shadow": {
         "$extensions": {
-          "nl.nldesignsystem.value-resolved-as": "0 4px 8px 0 rgba(0,0,0,0.10), 0 16px 32px 0 rgba(0,0,0,0.08)",
+          "nl.nldesignsystem.value-resolved-as": [
+            {
+              "blur": {
+                "unit": "px",
+                "value": 8,
+              },
+              "color": {
+                "alpha": 0.1,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0,
+                ],
+              },
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 4,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
+            {
+              "blur": {
+                "unit": "px",
+                "value": 32,
+              },
+              "color": {
+                "alpha": 0.08,
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0,
+                ],
+              },
+              "offsetX": {
+                "unit": "px",
+                "value": 0,
+              },
+              "offsetY": {
+                "unit": "px",
+                "value": 16,
+              },
+              "spread": {
+                "unit": "px",
+                "value": 0,
+              },
+            },
+          ],
           "studio.tokens": {
             "originalType": "boxShadow",
           },
@@ -136604,7 +138547,62 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
       "container": {
         "box-inline-end-shadow": {
           "$extensions": {
-            "nl.nldesignsystem.value-resolved-as": "0 2px 4px 0 rgba(0,0,0,0.08), 0 8px 16px 0 rgba(0,0,0,0.06)",
+            "nl.nldesignsystem.value-resolved-as": [
+              {
+                "blur": {
+                  "unit": "px",
+                  "value": 4,
+                },
+                "color": {
+                  "alpha": 0.08,
+                  "colorSpace": "srgb",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                  ],
+                },
+                "offsetX": {
+                  "unit": "px",
+                  "value": 0,
+                },
+                "offsetY": {
+                  "unit": "px",
+                  "value": 2,
+                },
+                "spread": {
+                  "unit": "px",
+                  "value": 0,
+                },
+              },
+              {
+                "blur": {
+                  "unit": "px",
+                  "value": 16,
+                },
+                "color": {
+                  "alpha": 0.06,
+                  "colorSpace": "srgb",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                  ],
+                },
+                "offsetX": {
+                  "unit": "px",
+                  "value": 0,
+                },
+                "offsetY": {
+                  "unit": "px",
+                  "value": 8,
+                },
+                "spread": {
+                  "unit": "px",
+                  "value": 0,
+                },
+              },
+            ],
             "studio.tokens": {
               "originalType": "boxShadow",
             },
@@ -136614,7 +138612,62 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
         },
         "box-inline-start-shadow": {
           "$extensions": {
-            "nl.nldesignsystem.value-resolved-as": "0 2px 4px 0 rgba(0,0,0,0.08), 0 8px 16px 0 rgba(0,0,0,0.06)",
+            "nl.nldesignsystem.value-resolved-as": [
+              {
+                "blur": {
+                  "unit": "px",
+                  "value": 4,
+                },
+                "color": {
+                  "alpha": 0.08,
+                  "colorSpace": "srgb",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                  ],
+                },
+                "offsetX": {
+                  "unit": "px",
+                  "value": 0,
+                },
+                "offsetY": {
+                  "unit": "px",
+                  "value": 2,
+                },
+                "spread": {
+                  "unit": "px",
+                  "value": 0,
+                },
+              },
+              {
+                "blur": {
+                  "unit": "px",
+                  "value": 16,
+                },
+                "color": {
+                  "alpha": 0.06,
+                  "colorSpace": "srgb",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                  ],
+                },
+                "offsetX": {
+                  "unit": "px",
+                  "value": 0,
+                },
+                "offsetY": {
+                  "unit": "px",
+                  "value": 8,
+                },
+                "spread": {
+                  "unit": "px",
+                  "value": 0,
+                },
+              },
+            ],
             "studio.tokens": {
               "originalType": "boxShadow",
             },
@@ -143449,7 +145502,62 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
         },
         "box-shadow": {
           "$extensions": {
-            "nl.nldesignsystem.value-resolved-as": "0 1px 2px 0 rgba(0,0,0,0.06), 0 2px 4px 0 rgba(0,0,0,0.04)",
+            "nl.nldesignsystem.value-resolved-as": [
+              {
+                "blur": {
+                  "unit": "px",
+                  "value": 2,
+                },
+                "color": {
+                  "alpha": 0.06,
+                  "colorSpace": "srgb",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                  ],
+                },
+                "offsetX": {
+                  "unit": "px",
+                  "value": 0,
+                },
+                "offsetY": {
+                  "unit": "px",
+                  "value": 1,
+                },
+                "spread": {
+                  "unit": "px",
+                  "value": 0,
+                },
+              },
+              {
+                "blur": {
+                  "unit": "px",
+                  "value": 4,
+                },
+                "color": {
+                  "alpha": 0.04,
+                  "colorSpace": "srgb",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                  ],
+                },
+                "offsetX": {
+                  "unit": "px",
+                  "value": 0,
+                },
+                "offsetY": {
+                  "unit": "px",
+                  "value": 2,
+                },
+                "spread": {
+                  "unit": "px",
+                  "value": 0,
+                },
+              },
+            ],
             "studio.tokens": {
               "originalType": "boxShadow",
             },
@@ -143476,7 +145584,62 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
           },
           "box-shadow": {
             "$extensions": {
-              "nl.nldesignsystem.value-resolved-as": "0 1px 2px 0 rgba(0,0,0,0.06), 0 2px 4px 0 rgba(0,0,0,0.04)",
+              "nl.nldesignsystem.value-resolved-as": [
+                {
+                  "blur": {
+                    "unit": "px",
+                    "value": 2,
+                  },
+                  "color": {
+                    "alpha": 0.06,
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                    ],
+                  },
+                  "offsetX": {
+                    "unit": "px",
+                    "value": 0,
+                  },
+                  "offsetY": {
+                    "unit": "px",
+                    "value": 1,
+                  },
+                  "spread": {
+                    "unit": "px",
+                    "value": 0,
+                  },
+                },
+                {
+                  "blur": {
+                    "unit": "px",
+                    "value": 4,
+                  },
+                  "color": {
+                    "alpha": 0.04,
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                    ],
+                  },
+                  "offsetX": {
+                    "unit": "px",
+                    "value": 0,
+                  },
+                  "offsetY": {
+                    "unit": "px",
+                    "value": 2,
+                  },
+                  "spread": {
+                    "unit": "px",
+                    "value": 0,
+                  },
+                },
+              ],
               "studio.tokens": {
                 "originalType": "boxShadow",
               },

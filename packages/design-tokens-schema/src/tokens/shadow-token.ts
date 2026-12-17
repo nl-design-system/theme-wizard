@@ -67,13 +67,17 @@ export type ResolvedShadowLayer = z.infer<typeof ResolvedShadowLayerSchema>;
 export const ResolvedShadowValueSchema = z.union([ResolvedShadowLayerSchema, z.array(ResolvedShadowLayerSchema)]);
 export type ResolvedShadowValue = z.infer<typeof ResolvedShadowValueSchema>;
 
-const stringifyShadowLayer = (layer: ResolvedShadowLayer): string => {
+// References are kept as-is, so consumers can turn them into CSS variables
+const stringifyShadowLayer = (layer: ShadowValue | string): string => {
+  if (typeof layer === 'string') {
+    return layer;
+  }
   const parts = [
-    stringifyDimension(layer.offsetX),
-    stringifyDimension(layer.offsetY),
-    stringifyDimension(layer.blur),
-    stringifyDimension(layer.spread),
-    stringifyColor(layer.color),
+    typeof layer.offsetX === 'string' ? layer.offsetX : stringifyDimension(layer.offsetX),
+    typeof layer.offsetY === 'string' ? layer.offsetY : stringifyDimension(layer.offsetY),
+    typeof layer.blur === 'string' ? layer.blur : stringifyDimension(layer.blur),
+    typeof layer.spread === 'string' ? layer.spread : stringifyDimension(layer.spread),
+    typeof layer.color === 'string' ? layer.color : stringifyColor(layer.color),
   ];
   if (layer.inset) {
     parts.unshift('inset');
@@ -81,7 +85,7 @@ const stringifyShadowLayer = (layer: ResolvedShadowLayer): string => {
   return parts.join(' ');
 };
 
-export const stringifyBoxShadow = (value: ResolvedShadowValue): string => {
+export const stringifyBoxShadow = (value: ModernShadowValue): string => {
   const layers = Array.isArray(value) ? value : [value];
   return layers.map(stringifyShadowLayer).join(', ');
 };

@@ -256,7 +256,7 @@ export default class Theme {
   }
 
   toCSS() {
-    const stringifiableTypes = new Set(['color', 'dimension', 'fontFamily', 'number']);
+    const stringifiableTypes = new Set(['color', 'dimension', 'fontFamily', 'number', 'shadow']);
 
     walkTokens(this.tokens, (token, path) => {
       let stringified = token.$value;
