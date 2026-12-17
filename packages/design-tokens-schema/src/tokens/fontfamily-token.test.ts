@@ -132,4 +132,8 @@ describe('encode/decode value', () => {
     const decodeResult = legacyToModernFontFamily.decode(encodeResult);
     expect.soft(decodeResult).toBe(expected);
   });
+
+  it('decodes a value it cannot split to the value as-is', () => {
+    expect(legacyToModernFontFamily.decode('var(--font)')).toBe('var(--font)');
+  });
 });
