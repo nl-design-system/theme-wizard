@@ -145,6 +145,30 @@ describe('upgrades number tokens', () => {
   });
 });
 
+describe('dimension units', () => {
+  const invalidUnits = ['em', 'vw', '%', 'pt'];
+  const paths = ['basis.space.block.md', 'nl.button.padding-inline'];
+
+  describe.each(paths)('%s', (path) => {
+    it.each(invalidUnits)('flags unit: %s', (unit) => {
+      const config = { basis: getBasis(), brand: brandConfig };
+      dset(config, path, createToken('dimension', { unit, value: 1 }));
+      const result = StrictThemeSchema.safeParse(config);
+      expect(result.success).toEqual(false);
+      expect(result.error?.issues).toEqual(
+        expect.arrayContaining([expect.objectContaining({ path: expect.arrayContaining(path.split('.')) })]),
+      );
+    });
+
+    it.each(['px', 'rem'] as const)('allows unit: %s', (unit) => {
+      const config = { basis: getBasis(), brand: brandConfig };
+      dset(config, path, createDimension(1, unit));
+      const result = StrictThemeSchema.safeParse(config);
+      expect(result.success).toEqual(true);
+    });
+  });
+});
+
 describe('adding contrast-with extensions', () => {
   it('adds contrast-with extensions for tokens that we know', () => {
     const config = { basis: getBasis(), brand: brandConfig };
