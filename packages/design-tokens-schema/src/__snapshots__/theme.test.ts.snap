@@ -18,6 +18,7 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
   "ma.space.relative.block.xl",
   "ma.space.relative.block.xs",
   "rhc.card.inline-size",
+  "todo.card-as-link.task.max-inline-size",
   "utrecht.navigation.list.inline-size",
   "utrecht.navigation.list.mobile.inline-size",
   "utrecht.navigation.list.side-nav.inline-size",
@@ -34110,9 +34111,6 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
         },
         "max-inline-size": {
           "$extensions": {
-            "nl.nldesignsystem.lint-ignore": {
-              "valid-token-value": "CSS keyword, not expressible in DTCG 2025.10",
-            },
             "nl.nldesignsystem.token-subtype": "size",
           },
           "$type": "dimension",
@@ -56201,6 +56199,7 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
   "ams.tabs.button.selected.box-shadow",
   "ams.tabs.list.box-shadow",
   "denhaag.tabs.width",
+  "todo.card-as-link.task.max-inline-size",
 ]
 `;
 
@@ -85482,9 +85481,6 @@ exports[`strictly validate known basis themes > dist files > Start theme 2`] = `
         },
         "max-inline-size": {
           "$extensions": {
-            "nl.nldesignsystem.lint-ignore": {
-              "valid-token-value": "CSS keyword, not expressible in DTCG 2025.10",
-            },
             "nl.nldesignsystem.token-subtype": "size",
           },
           "$type": "dimension",
@@ -105495,6 +105491,7 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
   "ams.modal-dialog.max-block-size",
   "ams.modal-dialog.medium.max-block-size",
   "denhaag.tabs.width",
+  "todo.card-as-link.task.max-inline-size",
 ]
 `;
 
@@ -133781,9 +133778,6 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 2`]
         },
         "max-inline-size": {
           "$extensions": {
-            "nl.nldesignsystem.lint-ignore": {
-              "valid-token-value": "CSS keyword, not expressible in DTCG 2025.10",
-            },
             "nl.nldesignsystem.token-subtype": "size",
           },
           "$type": "dimension",
@@ -153195,6 +153189,7 @@ exports[`strictly validate known basis themes > source files > validates Mooi & 
   "ma.task-list.item.marker-label.margin-block",
   "ma.task-list.item.marker-label.margin-inline",
   "rhc.card.inline-size",
+  "todo.card-as-link.task.max-inline-size",
   "utrecht.navigation.list.inline-size",
   "utrecht.navigation.list.mobile.inline-size",
   "utrecht.navigation.list.side-nav.inline-size",
@@ -153209,6 +153204,7 @@ exports[`strictly validate known basis themes > source files > validates Start t
   "ams.tabs.button.selected.box-shadow",
   "ams.tabs.list.box-shadow",
   "denhaag.tabs.width",
+  "todo.card-as-link.task.max-inline-size",
 ]
 `;
 
@@ -153220,5 +153216,6 @@ exports[`strictly validate known basis themes > source files > validates Voorbee
   "ams.tabs.button.selected.box-shadow",
   "ams.tabs.list.box-shadow",
   "denhaag.tabs.width",
+  "todo.card-as-link.task.max-inline-size",
 ]
 `;

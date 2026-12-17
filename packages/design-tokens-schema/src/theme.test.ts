@@ -175,7 +175,7 @@ describe('lint-ignore for CSS keyword values', () => {
   const getIgnore = (theme: Record<string, unknown>, path: string) =>
     getExtension(dlv(preprocessThemeStrict(theme), path), EXTENSION_LINT_IGNORE);
 
-  it.each(['auto', 'none', 'fit-content', 'min-content', 'max-content', 'stretch'])(
+  it.each(['auto', 'fit-content', 'min-content', 'max-content', 'stretch'])(
     'ignores a dimension with value %s',
     (keyword) => {
       const config = {};

@@ -1,5 +1,5 @@
 import type { TemplateResult } from 'lit';
-import { ERROR_CODES } from '@nl-design-system-community/design-tokens-schema';
+import { ERROR_CODES, INVALID_VALUE_REASONS } from '@nl-design-system-community/design-tokens-schema';
 import { html } from 'lit';
 import { getTokenUrlResolver } from '../contexts/token-url';
 import ValidationIssue from '../lib/ValidationIssue';
@@ -17,6 +17,37 @@ const formatNumber = (value: number | undefined, locale: string): string => {
 const renderToken = (token: string): TemplateResult => {
   const href = getTokenUrlResolver()?.(token);
   return html`<span>${href ? html`<a class="nl-link" href=${href}>${token}</a>` : token}</span>`;
+};
+
+type InvalidTokenValueTexts = {
+  /** Expected format per $type, used when we can't tell more precisely what's wrong */
+  expected: Record<string, string>;
+  fallback: (tokenType: string) => string;
+  missingUnit: (units: string) => string;
+  or: string;
+  suggestion: (value: string) => string;
+  unsupportedUnit: (unit: string, units: string) => string;
+};
+
+/**
+ * Explain what is wrong with a token value, based on the reason the schema found (e.g. a missing unit)
+ */
+const renderInvalidTokenValue = (issue: ValidationIssue, texts: InvalidTokenValueTexts): string => {
+  const tokenType = String(issue['tokenType'] ?? '');
+  const allowedUnits = (issue['allowedUnits'] as string[] | undefined) ?? [];
+  const units = allowedUnits.map((unit) => `\`${unit}\``).join(` ${texts.or} `);
+  const suggestion = issue['suggestion'];
+
+  switch (issue['reason']) {
+    case INVALID_VALUE_REASONS.MISSING_UNIT:
+      return [texts.missingUnit(units), typeof suggestion === 'string' ? texts.suggestion(suggestion) : '']
+        .join(' ')
+        .trim();
+    case INVALID_VALUE_REASONS.UNSUPPORTED_UNIT:
+      return texts.unsupportedUnit(String(issue['unit']), units);
+    default:
+      return texts.expected[tokenType] ?? texts.fallback(tokenType);
+  }
 };
 
 export const en = {
@@ -397,6 +428,25 @@ export const en = {
         message(issue: ValidationIssue): TemplateResult {
           return html`<p>${issue.path}</p>`;
         },
+      },
+      [ERROR_CODES.INVALID_TOKEN_VALUE]: {
+        label: 'Invalid value',
+        message: (issue: ValidationIssue): string =>
+          renderInvalidTokenValue(issue, {
+            expected: {
+              color: 'Use a color, for example `#1a1a1a` or `rgb(26 26 26)`.',
+              dimension: 'Use a number with `px` or `rem`, for example `16px` or `1rem`.',
+              duration: 'Use a number with `ms` or `s`, for example `200ms`.',
+              fontFamily: 'Use one or more font names, for example `Arial, sans-serif`.',
+              number: 'Use a number, for example `1.5`.',
+              shadow: 'Use a shadow with lengths in `px` or `rem` and a color, for example `0px 2px 4px 0px #000000`.',
+            },
+            fallback: (tokenType) => `This is not a valid ${tokenType} value.`,
+            missingUnit: (units) => `Add a unit: ${units}.`,
+            or: 'or',
+            suggestion: (value) => `For example \`${value}\`.`,
+            unsupportedUnit: (unit, units) => `The unit \`${unit}\` is not supported, use ${units}.`,
+          }),
       },
       [ERROR_CODES.LINE_HEIGHT_TOO_SMALL]: {
         label: 'Line height too small',
@@ -901,6 +951,26 @@ export const nl = {
         message(issue: ValidationIssue): TemplateResult {
           return html`<p>${issue.path}</p>`;
         },
+      },
+      [ERROR_CODES.INVALID_TOKEN_VALUE]: {
+        label: 'Ongeldige waarde',
+        message: (issue: ValidationIssue): string =>
+          renderInvalidTokenValue(issue, {
+            expected: {
+              color: 'Gebruik een kleur, bijvoorbeeld `#1a1a1a` of `rgb(26 26 26)`.',
+              dimension: 'Gebruik een getal met `px` of `rem`, bijvoorbeeld `16px` of `1rem`.',
+              duration: 'Gebruik een getal met `ms` of `s`, bijvoorbeeld `200ms`.',
+              fontFamily: 'Gebruik een of meer lettertypenamen, bijvoorbeeld `Arial, sans-serif`.',
+              number: 'Gebruik een getal, bijvoorbeeld `1.5`.',
+              shadow:
+                'Gebruik een schaduw met afstanden in `px` of `rem` en een kleur, bijvoorbeeld `0px 2px 4px 0px #000000`.',
+            },
+            fallback: (tokenType) => `Dit is geen geldige ${tokenType}-waarde.`,
+            missingUnit: (units) => `Voeg een eenheid toe: ${units}.`,
+            or: 'of',
+            suggestion: (value) => `Bijvoorbeeld \`${value}\`.`,
+            unsupportedUnit: (unit, units) => `De eenheid \`${unit}\` wordt niet ondersteund, gebruik ${units}.`,
+          }),
       },
       [ERROR_CODES.LINE_HEIGHT_TOO_SMALL]: {
         label: 'Regelafstand te klein',

@@ -112,6 +112,30 @@ export const createInvalidTokenSubtypeIssue = ({
   };
 };
 
+/** Why a token's `$value` doesn't match its `$type` */
+export const INVALID_VALUE_REASONS = {
+  INVALID: 'invalid',
+  MISSING_UNIT: 'missing_unit',
+  UNSUPPORTED_UNIT: 'unsupported_unit',
+} as const;
+export type InvalidValueReason = (typeof INVALID_VALUE_REASONS)[keyof typeof INVALID_VALUE_REASONS];
+
+export type InvalidTokenValueIssue = z.core.$ZodSuperRefineIssue & {
+  ERROR_CODE: typeof ERROR_CODES.INVALID_TOKEN_VALUE;
+  code: 'custom';
+  message: string;
+  path: TokenPath;
+  actual: unknown;
+  tokenType: string;
+  reason: InvalidValueReason;
+  /** Unit the value used, for `unsupported_unit` */
+  unit?: string;
+  /** Units allowed for this $type, for unit-based types like dimension and duration */
+  allowedUnits?: string[];
+  /** Corrected value, for `missing_unit` (e.g. `0` → `0px`) */
+  suggestion?: string;
+};
+
 export type ThemeValidationIssue =
   | (z.core.$ZodIssue & {
       ERROR_CODE?: (typeof ERROR_CODES)[keyof typeof ERROR_CODES];
@@ -119,6 +143,7 @@ export type ThemeValidationIssue =
   | ContrastIssue
   | InvalidRefIssue
   | InvalidTokenSubtypeIssue
+  | InvalidTokenValueIssue
   | LineHeightUnitIssue
   | MinFontSizeIssue;
 

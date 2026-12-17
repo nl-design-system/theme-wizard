@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { validateTokenValues } from './validate-token-values';
+import { ERROR_CODES, INVALID_VALUE_REASONS, type InvalidTokenValueIssue } from './validation-issue';
 
 const collectIssues = (root: unknown) => {
   const issues: { path: PropertyKey[]; tokenPath: string[] }[] = [];
@@ -56,11 +57,55 @@ describe('validateTokenValues', () => {
     it('flags an invalid value with the full path to the token', () => {
       const issues = collectIssues({ nl: { button: { token: { $type: type, $value: invalid } } } });
 
-      expect(issues.length).toBeGreaterThan(0);
-      for (const issue of issues) {
-        expect(issue.tokenPath).toEqual(['nl', 'button', 'token']);
-        expect(issue.path.slice(0, 3)).toEqual(['nl', 'button', 'token']);
-      }
+      expect(issues).toEqual([{ path: ['nl', 'button', 'token', '$value'], tokenPath: ['nl', 'button', 'token'] }]);
+    });
+  });
+
+  describe('reports what is wrong', () => {
+    const getIssue = (type: string, value: unknown) => {
+      const issues: InvalidTokenValueIssue[] = [];
+      validateTokenValues({ nl: { token: { $type: type, $value: value } } }, (issue) => issues.push(issue));
+      expect(issues).toHaveLength(1);
+      return issues[0];
+    };
+
+    it.each([
+      ['dimension', '0', '0px'],
+      ['dimension', 0, '0px'],
+      ['dimension', '16', '16px'],
+      ['dimension', { value: 16 }, '16px'],
+      ['duration', '200', '200ms'],
+    ])('%s %j: missing unit, suggests %s', (type, value, suggestion) => {
+      expect(getIssue(type, value)).toMatchObject({
+        ERROR_CODE: ERROR_CODES.INVALID_TOKEN_VALUE,
+        path: ['nl', 'token', '$value'],
+        reason: INVALID_VALUE_REASONS.MISSING_UNIT,
+        suggestion,
+        tokenType: type,
+      });
+    });
+
+    it.each([
+      ['dimension', '1em', 'em', ['px', 'rem']],
+      ['dimension', '100%', '%', ['px', 'rem']],
+      ['dimension', { unit: 'vh', value: 80 }, 'vh', ['px', 'rem']],
+      ['duration', { unit: 'px', value: 200 }, 'px', ['ms', 's']],
+    ])('%s %j: unsupported unit %s', (type, value, unit, allowedUnits) => {
+      expect(getIssue(type, value)).toMatchObject({
+        allowedUnits,
+        reason: INVALID_VALUE_REASONS.UNSUPPORTED_UNIT,
+        unit,
+      });
+    });
+
+    it.each([
+      ['dimension', 'abc'],
+      ['dimension', '{a} * -1'],
+      ['color', 'not-a-color'],
+      ['fontFamily', 42],
+      ['number', '1.5'],
+    ])('%s %j: invalid', (type, value) => {
+      expect(getIssue(type, value)).toMatchObject({ reason: INVALID_VALUE_REASONS.INVALID, tokenType: type });
     });
   });
 

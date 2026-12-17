@@ -371,16 +371,16 @@ export const StrictThemeSchema = z
   .superRefine(
     (root, ctx) => {
       // Validation 0: check every token's $value against the schema for its $type
-      const reportedPaths = ctx.issues.map((issue) => issue.path ?? []);
       validateTokenValues(root, (issue, tokenPath) => {
-        // Skip tokens already reported by ThemeShapeSchema (e.g. basis.*)
-        const isReported = reportedPaths.some(
-          (reported) =>
-            reported.length >= tokenPath.length && tokenPath.every((segment, index) => reported[index] === segment),
-        );
-        if (!isReported) {
-          ctx.addIssue({ ...issue, ERROR_CODE: ERROR_CODES.INVALID_TOKEN_VALUE });
+        // Replace less specific issues ThemeShapeSchema reported for this token (e.g. basis.*)
+        const isForToken = (path: PropertyKey[] = []) =>
+          path.length >= tokenPath.length && tokenPath.every((segment, index) => path[index] === segment);
+        for (let index = ctx.issues.length - 1; index >= 0; index--) {
+          if (isForToken(ctx.issues[index].path)) {
+            ctx.issues.splice(index, 1);
+          }
         }
+        ctx.addIssue({ ...issue });
       });
     },
     // Run even when ThemeShapeSchema reported issues, so those don't hide value errors elsewhere
