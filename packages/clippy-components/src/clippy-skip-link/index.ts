@@ -1,5 +1,6 @@
 import { safeCustomElement } from '@lib/decorators';
-import { LitElement, html } from 'lit';
+import skipLinkStyles from '@nl-design-system-candidate/skip-link-css/skip-link.css?inline';
+import { LitElement, html, unsafeCSS } from 'lit';
 import { property } from 'lit/decorators.js';
 import styles from './styles';
 
@@ -17,12 +18,14 @@ declare global {
  */
 @safeCustomElement(tag)
 export class ClippySkipLink extends LitElement {
-  static override readonly styles = [styles];
+  static override readonly styles = [unsafeCSS(skipLinkStyles), styles];
 
   @property({ type: String })
   public href = '';
 
   override render() {
-    return html`<a class="clippy-skip-link" href=${this.href} part="link"><slot></slot></a>`;
+    return html`<a class="nl-skip-link" href=${this.href} part="link">
+      <slot></slot>
+    </a>`;
   }
 }
