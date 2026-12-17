@@ -311,7 +311,7 @@ describe(`<${tag}>`, () => {
 
       const button = component.drawerToggleElement?.buttonElement;
       const drawer = component.shadowRoot?.querySelector('clippy-drawer');
-      expect(button?.getAttribute('aria-expanded')).toBeNull();
+      expect(button?.getAttribute('aria-expanded')).toBe('false');
 
       component.drawerToggleElement?.click();
       await component.updateComplete;
@@ -319,7 +319,7 @@ describe(`<${tag}>`, () => {
 
       drawer?.dispatchEvent(new Event('close', { bubbles: true, composed: true }));
       await component.updateComplete;
-      expect(button?.getAttribute('aria-expanded')).toBeNull();
+      expect(button?.getAttribute('aria-expanded')).toBe('false');
     });
   });
 });

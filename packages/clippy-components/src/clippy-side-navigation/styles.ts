@@ -36,7 +36,6 @@ export default css`
       border-color: var(--basis-color-transparent);
       border-inline-start-style: solid;
       border-inline-start-width: var(--basis-border-width-lg);
-      translate: calc(var(--basis-border-width-lg) * -1);
     }
   }
 

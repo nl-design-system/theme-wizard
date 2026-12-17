@@ -28,7 +28,7 @@ const DEFINITIONS = [
     id: 'nl',
     getTree: getNlTokenTree,
     heading: 'Candidate component tokens',
-    label: 'Candidate components',
+    label: 'Candidate componenten',
     pageTitle: 'Candidate component tokens',
   },
 ] as const satisfies readonly TokenNamespaceDefinition[];
