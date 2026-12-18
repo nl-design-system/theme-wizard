@@ -1,4 +1,3 @@
-import startTokens from '@nl-design-system-unstable/start-design-tokens/dist/tokens.json';
 import { renderStringToFrames } from 'ansivision';
 import { dset } from 'dset';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
@@ -7,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { x } from 'tinyexec';
 import { describe, expect, it, onTestFinished } from 'vitest';
+import { validStartTokens as startTokens } from '../fixtures.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const srcIndex = path.resolve(__dirname, '../index.ts');

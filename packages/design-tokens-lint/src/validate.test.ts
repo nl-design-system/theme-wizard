@@ -1,6 +1,6 @@
-import startTokens from '@nl-design-system-unstable/start-design-tokens/dist/tokens.json';
 import { dset } from 'dset';
 import { describe, expect, it } from 'vitest';
+import { validStartTokens as startTokens } from './fixtures.js';
 import { validateTokens } from './validate.js';
 
 describe('validateTokens', () => {

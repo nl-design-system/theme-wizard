@@ -53,7 +53,7 @@ describe(`<${tag}>`, () => {
     await vi.waitFor(() => expect(uploadForm.invalid).toBe(false));
   });
 
-  it('accepts a valid Start-thema upload without marking the file input invalid', async () => {
+  it('accepts a Start-thema upload without marking the file input invalid', async () => {
     const el = await mount();
     const uploadForm = await uploadFile(el, startTokens);
 
@@ -63,7 +63,8 @@ describe(`<${tag}>`, () => {
 
     expect(uploadForm.invalid).toBe(false);
     expect(page.getByText(/aangevuld vanuit het Start-thema/).elements()).toHaveLength(0);
-    expect(page.getByText(/kwaliteitswaarschuwing/).elements()).toHaveLength(0);
+    // Start contains upstream values DTCG can't express (e.g. 80vh), reported as warnings
+    expect(page.getByText(/kwaliteitswaarschuwing/).elements()).toHaveLength(1);
   });
 
   it('dispatches the tokens when confirming a valid upload', async () => {
