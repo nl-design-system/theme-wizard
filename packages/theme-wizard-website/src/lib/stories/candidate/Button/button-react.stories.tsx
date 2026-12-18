@@ -321,7 +321,7 @@ export const DesignButtonStates: Story = {
 };
 
 export const DesignPrimaryButtonStates: Story = {
-  name: 'Design: Button States',
+  name: 'Design: Primary Button States',
   args: {
     label: 'Klik mij!',
     purpose: 'primary',
