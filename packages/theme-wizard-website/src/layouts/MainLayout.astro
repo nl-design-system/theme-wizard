@@ -63,6 +63,9 @@ const breadCrumbNavigationItems = getBreadcrumbNavigationItems(navigationItems);
   <body class="utrecht-body">
     <theme-wizard-app>
       <clippy-page-layout layout-block-alignment={layoutBlockAlignment}>
+        <clippy-skip-link class="wizard-skip-link" href="#content" visible-on-focus slot="header">
+          Naar de inhoud
+        </clippy-skip-link>
         <wizard-page-header slot="header" navigation-items={JSON.stringify(navigationItems)}></wizard-page-header>
 
         <clippy-layout purpose={layoutPurpose} size={layoutSize}>
@@ -92,7 +95,7 @@ const breadCrumbNavigationItems = getBreadcrumbNavigationItems(navigationItems);
             ></clippy-side-navigation>
           ) : null}
 
-          <clippy-main id="content" purpose={layoutPurpose}>
+          <clippy-main id="content" class="wizard-anchor" purpose={layoutPurpose}>
             <header slot="header">
               <clippy-stack size="xl">
                 <clippy-heading level="1">{title}</clippy-heading>
@@ -122,6 +125,7 @@ const breadCrumbNavigationItems = getBreadcrumbNavigationItems(navigationItems);
       import '@nl-design-system-community/clippy-components/clippy-layout';
       import '@nl-design-system-community/clippy-components/clippy-main';
       import '@nl-design-system-community/clippy-components/clippy-breadcrumb-navigation';
+      import '@nl-design-system-community/clippy-components/clippy-skip-link';
 
       // Tell the wizard app how to resolve token paths to design-token page URLs, so links
       // are only rendered for pages this website actually generates.
@@ -139,6 +143,10 @@ const breadCrumbNavigationItems = getBreadcrumbNavigationItems(navigationItems);
     align-items: center;
     display: flex;
     gap: var(--basis-space-column-sm);
+  }
+
+  .wizard-skip-link::part(link) {
+    z-index: 10;
   }
 </style>
 
