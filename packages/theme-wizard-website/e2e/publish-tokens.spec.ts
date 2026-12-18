@@ -11,7 +11,7 @@ async function getStoredJSON(page: Page, key: string) {
   return value === null ? null : JSON.parse(value);
 }
 
-// Only changes typography — never trips a validation error, so the confirmation modal stays out of these tests.
+// Only changes typography — never adds a validation error.
 const BODY_FONT_STEP = '/wizard/basis-text-font-family-default';
 // Changing this background color always produces contrast errors elsewhere in the theme.
 const ACTION_1_BG_STEP = '/wizard/basis-color-action-1-inverse-bg-default';
@@ -30,34 +30,28 @@ test.describe('Download JSON', () => {
     await expect(publishPage.downloadJsonButton).toBeDisabled();
   });
 
-  test('does not show confirmation modal when there are no validation errors', async ({
+  test('does not add validation errors when changing a token that passes validation', async ({
+    genericPage,
     page,
     publishPage,
     wizardStepFormPage,
   }) => {
     await wizardStepFormPage.goto(BODY_FONT_STEP);
+    const issueCount = await genericPage.getIssueCount();
     await selectLastOption(wizardStepFormPage);
 
     await publishPage.goto();
-    await expect(publishPage.downloadJsonButton).toBeEnabled();
-
-    const downloadPromise = page.waitForEvent('download');
-    await publishPage.downloadJsonButton.click();
-
-    // Confirmation dialog for errors should not appear.
-    const dialog = publishPage.page.getByRole('dialog', { name: 'Thema bevat nog fouten' });
-    await expect(dialog).toHaveCount(0);
-
-    const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe('tokens.json');
+    await expect(page).toHaveIssueCount(issueCount);
   });
 
   test.describe('download confirmation modal', () => {
-    test.beforeEach(async ({ publishPage, wizardStepFormPage }) => {
+    test.beforeEach(async ({ genericPage, page, publishPage, wizardStepFormPage }) => {
       await wizardStepFormPage.goto(ACTION_1_BG_STEP);
+      const issueCount = await genericPage.getIssueCount();
       await selectLastOption(wizardStepFormPage);
 
       await publishPage.goto();
+      await expect(page).not.toHaveIssueCount(issueCount);
       await expect(publishPage.downloadJsonButton).toBeEnabled();
     });
 
@@ -108,6 +102,8 @@ test.describe('Download JSON', () => {
       await publishPage.goto();
       const downloadPromise = page.waitForEvent('download');
       await publishPage.downloadJsonButton.click();
+      // The Start theme has validation errors of its own, so the download needs confirming
+      await page.getByRole('button', { name: 'Toch downloaden' }).click();
       const download = await downloadPromise;
       expect(download.suggestedFilename()).toBe('tokens.json');
     });
@@ -120,13 +116,20 @@ test.describe('Download JSON', () => {
       await expect(publishPage.downloadJsonButton).toBeDisabled();
     });
 
-    test('Button remains enabled when validation errors are found', async ({ publishPage, wizardStepFormPage }) => {
+    test('Button remains enabled when validation errors are found', async ({
+      genericPage,
+      page,
+      publishPage,
+      wizardStepFormPage,
+    }) => {
       // Trigger a contrast warning
       await wizardStepFormPage.goto(ACTION_1_BG_STEP);
+      const issueCount = await genericPage.getIssueCount();
       await selectLastOption(wizardStepFormPage);
 
       // The button should stay enabled, but show a confirmation dialog on click.
       await publishPage.goto();
+      await expect(page).not.toHaveIssueCount(issueCount);
       await expect(publishPage.downloadJsonButton).toBeEnabled();
     });
 

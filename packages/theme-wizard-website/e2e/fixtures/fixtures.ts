@@ -3,6 +3,7 @@ import { expect as baseExpect, test as baseTest, type Page } from '@playwright/t
 import { BasisTokenPage } from '../pages/BasisTokenPage';
 import { BasisTokensPage } from '../pages/BasisTokensPage';
 import { ComponentPage } from '../pages/ComponentPage';
+import { GenericPage } from '../pages/GenericPage';
 import { MinifyTokensPage } from '../pages/MinifyTokensPage';
 import { NlTokenPage } from '../pages/NlTokenPage';
 import { NlTokensPage } from '../pages/NlTokensPage';
@@ -31,11 +32,37 @@ export const expect = baseExpect.extend({
       pass: violations.length > 0,
     };
   },
+
+  // Whether the validation drawer toggle's badge shows this many issue groups (no badge means 0)
+  async toHaveIssueCount(page: Page, expected: number, options?: { timeout?: number }) {
+    const toggle = new GenericPage(page).issueCountToggle;
+    const name = expected === 0 ? /^Toon toegankelijkheidsmeldingen$/ : new RegExp(String.raw`\(\s*${expected}\s*\)$`);
+    let pass: boolean;
+    let actual: unknown;
+    try {
+      const expectation = this.isNot ? baseExpect(toggle).not : baseExpect(toggle);
+      await expectation.toHaveAccessibleName(name, options);
+      pass = !this.isNot;
+    } catch (error) {
+      actual = (error as { matcherResult?: { actual?: unknown } }).matcherResult?.actual;
+      pass = this.isNot;
+    }
+
+    return {
+      name: 'toHaveIssueCount',
+      actual,
+      expected,
+      message: () =>
+        `expected validation drawer toggle ${this.isNot ? 'not ' : ''}to show ${expected} issues, got name "${actual}"`,
+      pass,
+    };
+  },
 });
 
 export const test = baseTest.extend<{
   basisTokenPage: BasisTokenPage;
   basisTokensPage: BasisTokensPage;
+  genericPage: GenericPage;
   nlTokenPage: NlTokenPage;
   nlTokensPage: NlTokensPage;
   scraperPage: ScraperPage;
@@ -61,6 +88,10 @@ export const test = baseTest.extend<{
   componentPage: async ({ page }, use) => {
     const componentPage = new ComponentPage(page);
     await use(componentPage);
+  },
+  genericPage: async ({ page }, use) => {
+    const genericPage = new GenericPage(page);
+    await use(genericPage);
   },
   minifyTokensPage: async ({ page }, use) => {
     const minifyTokensPage = new MinifyTokensPage(page);

@@ -17,10 +17,9 @@ test.describe('uploading the full Start-thema', () => {
     await expect(uploadTokensPage.uploadedTokensSummary).toBeVisible();
   });
 
-  test('is accepted without warnings or filled-in tokens', async ({ uploadTokensPage }) => {
+  test('is accepted without errors or filled-in tokens', async ({ uploadTokensPage }) => {
     await expect.soft(uploadTokensPage.fileInputError).not.toBeVisible();
-    await expect.soft(uploadTokensPage.filledFromDefaultsDetails).not.toBeVisible();
-    await expect(uploadTokensPage.softIssuesDetails).not.toBeVisible();
+    await expect(uploadTokensPage.filledFromDefaultsDetails).not.toBeVisible();
   });
 
   test('continuing moves to the basis-tokens page', async ({ basisTokensPage, page, uploadTokensPage }) => {
@@ -59,10 +58,17 @@ test.describe('uploading a Start-thema with a contrast issue', () => {
     await expect(uploadTokensPage.uploadedTokensSummary).toBeVisible();
   });
 
-  test('is not blocked, but shows a quality warning', async ({ uploadTokensPage }) => {
+  test('is not blocked, but shows other quality warnings than the Start-thema', async ({ uploadTokensPage }) => {
     await expect.soft(uploadTokensPage.fileInputError).not.toBeVisible();
-    await expect.soft(uploadTokensPage.softIssuesDetails).toBeVisible();
     await expect.soft(uploadTokensPage.confirmButton).toBeVisible();
+    const softIssues = (await uploadTokensPage.softIssuesDetails.textContent()) ?? '';
+
+    // The Start-thema has quality warnings of its own, so compare against those
+    await uploadTokensPage.goto();
+    await uploadTokensPage.selectFile(JSON.stringify(startTokens));
+    await uploadTokensPage.upload();
+    await expect(uploadTokensPage.uploadedTokensSummary).toBeVisible();
+    await expect(uploadTokensPage.softIssuesDetails).not.toHaveText(softIssues);
   });
 
   test('the warning mentions the affected token', async ({ uploadTokensPage }) => {
