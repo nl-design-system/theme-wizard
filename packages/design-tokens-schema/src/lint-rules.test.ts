@@ -15,6 +15,7 @@ describe('LINT_RULES', () => {
       'min-line-height',
       'unitless-line-height',
       'valid-token-subtype',
+      'valid-token-value',
     ]);
   });
 });

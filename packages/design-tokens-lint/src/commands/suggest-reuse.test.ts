@@ -1,5 +1,4 @@
 import type { BaseDesignToken } from '@nl-design-system-community/design-tokens-schema';
-import startTokens from '@nl-design-system-unstable/start-design-tokens/dist/tokens.json';
 import dlv from 'dlv';
 import { dset } from 'dset';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
@@ -8,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { x } from 'tinyexec';
 import { describe, expect, it, onTestFinished } from 'vitest';
+import { validStartTokens } from '../fixtures.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const srcIndex = path.resolve(__dirname, '../index.ts');
@@ -21,7 +21,7 @@ async function createTempDir() {
 
 it('exits 0 and outputs candidates JSON to stdout', async () => {
   const cwd = await createTempDir();
-  await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify(startTokens));
+  await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify(validStartTokens));
 
   const { exitCode, stderr, stdout } = await x(nodeExec, [srcIndex, 'suggest-reuse', 'tokens.json'], {
     nodeOptions: { cwd },
@@ -46,7 +46,7 @@ it('exits 0 and outputs candidates JSON to stdout', async () => {
 
 it('exits 1 with message for invalid tokens', async () => {
   const cwd = await createTempDir();
-  const bad = structuredClone(startTokens) as Record<string, unknown>;
+  const bad = structuredClone(validStartTokens) as Record<string, unknown>;
   dset(bad, 'basis.color.transparent.$value', '{this.does.not.exist}');
   await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify(bad));
 
@@ -68,7 +68,7 @@ it('exits 1 when no files provided', async () => {
 
 it('--verbose logs steps to stderr', async () => {
   const cwd = await createTempDir();
-  await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify(startTokens));
+  await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify(validStartTokens));
 
   const { exitCode, stderr } = await x(nodeExec, [srcIndex, 'suggest-reuse', 'tokens.json', '--verbose'], {
     nodeOptions: { cwd },
@@ -81,7 +81,7 @@ it('--verbose logs steps to stderr', async () => {
 
 it('--debug logs intermediate data to stderr', async () => {
   const cwd = await createTempDir();
-  await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify({ basis: startTokens.basis }));
+  await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify({ basis: validStartTokens.basis }));
 
   const { stderr } = await x(nodeExec, [srcIndex, 'suggest-reuse', 'tokens.json', '--debug'], { nodeOptions: { cwd } });
 
@@ -91,7 +91,7 @@ it('--debug logs intermediate data to stderr', async () => {
 describe('--out', () => {
   it('writes candidates JSON to file', async () => {
     const cwd = await createTempDir();
-    await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify(startTokens));
+    await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify(validStartTokens));
 
     const { exitCode, stderr, stdout } = await x(
       nodeExec,
@@ -108,7 +108,7 @@ describe('--out', () => {
 
   it('exits 1 when output path is not writable', async () => {
     const cwd = await createTempDir();
-    await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify(startTokens));
+    await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify(validStartTokens));
 
     const { exitCode, stderr, stdout } = await x(
       nodeExec,
@@ -125,7 +125,7 @@ describe('--out', () => {
 describe('--fix', () => {
   it('outputs modified tokens JSON to stdout', async () => {
     const cwd = await createTempDir();
-    await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify(startTokens));
+    await writeFile(path.join(cwd, 'tokens.json'), JSON.stringify(validStartTokens));
 
     const { exitCode, stderr, stdout } = await x(nodeExec, [srcIndex, 'suggest-reuse', 'tokens.json', '--fix'], {
       nodeOptions: { cwd },
@@ -141,7 +141,7 @@ describe('--fix', () => {
   it('--out writes modified tokens JSON to file', async () => {
     const cwd = await createTempDir();
 
-    const tokens = structuredClone(startTokens) as Record<string, unknown>;
+    const tokens = structuredClone(validStartTokens) as Record<string, unknown>;
     // Set a component token to the same value as basis.color.default.bg-document.
     // Both $value and original.$value must be set because useOriginalValue() preprocessing
     // restores $value from original.$value, overwriting a $value-only dset.

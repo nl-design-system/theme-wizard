@@ -220,4 +220,13 @@ describe('Theme', () => {
     theme.resetAt('basis.color.default.color-default');
     expect(theme.groupedIssues.some((group) => group.code === 'insufficient_contrast')).toBe(false);
   });
+
+  it('reports one specific issue for a dimension without a unit', () => {
+    const theme = new Theme();
+    theme.updateAt('basis.space.block.md', '0');
+
+    const issues = theme.issues.filter((issue) => issue.path === 'basis.space.block.md');
+    expect(issues).toHaveLength(1);
+    expect(issues[0]).toMatchObject({ code: 'invalid_token_value', reason: 'missing_unit', suggestion: '0px' });
+  });
 });
