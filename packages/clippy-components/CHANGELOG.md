@@ -1,5 +1,15 @@
 # @nl-design-system-community/clippy-components
 
+## 3.15.0
+
+### Minor Changes
+
+- 80240cc: Add `clippy-skip-link` component
+
+### Patch Changes
+
+- 181a0c7: The button around `color-sample` in `clippy-token-table-color` now correctly indicates the opening of a dialog element.
+
 ## 3.14.0
 
 ### Minor Changes
