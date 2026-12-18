@@ -19,7 +19,7 @@ export default meta;
 type Story = StoryObj<DataBadgeProps>;
 
 export const DataBadgeStory: Story = {
-  name: 'Data Badge (met chilren)',
+  name: 'Data Badge (met children)',
   args: {
     children: '42',
   },
