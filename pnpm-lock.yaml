@@ -1149,6 +1149,69 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(esbuild@0.28.1)(rolldown@1.3.4)(supports-color@7.2.0)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))
 
+  packages/theme-wizard-viewer:
+    devDependencies:
+      '@astrojs/check':
+        specifier: 0.9.12
+        version: 0.9.12(@emnapi/runtime@1.11.3)(prettier-plugin-astro@1.1.2(prettier@3.10.1))(prettier@3.10.1)(typescript@6.0.3)
+      '@fontsource/fira-sans':
+        specifier: 5.3.0
+        version: 5.3.0
+      '@fontsource/source-sans-pro':
+        specifier: 5.3.0
+        version: 5.3.0
+      '@lit/context':
+        specifier: 1.1.6
+        version: 1.1.6
+      '@nl-design-system-candidate/link-css':
+        specifier: 3.0.0
+        version: 3.0.0
+      '@nl-design-system-candidate/paragraph-css':
+        specifier: 3.0.0
+        version: 3.0.0
+      '@nl-design-system-community/clippy-components':
+        specifier: workspace:*
+        version: link:../clippy-components
+      '@nl-design-system-community/ma-design-tokens':
+        specifier: 9.1.0
+        version: 9.1.0
+      '@nl-design-system-community/theme-wizard-app':
+        specifier: workspace:*
+        version: link:../theme-wizard-app
+      '@utrecht/body-css':
+        specifier: 4.0.1
+        version: 4.0.1
+      '@utrecht/root-css':
+        specifier: 4.1.2
+        version: 4.1.2
+      '@utrecht/unordered-list-css':
+        specifier: 4.0.0
+        version: 4.0.0
+      astro:
+        specifier: 7.4.13
+        version: 7.4.13(@types/node@26.6.12)(@vercel/functions@3.12.0(ws@8.23.1))(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1)
+      es-toolkit:
+        specifier: 1.53.2
+        version: 1.53.2
+      lit:
+        specifier: 3.3.3
+        version: 3.3.3
+      premove:
+        specifier: 4.0.0
+        version: 4.0.0
+      tinyexec:
+        specifier: 1.4.0
+        version: 1.4.0
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+      vite:
+        specifier: 8.4.0
+        version: 8.4.0(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1)
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.0(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))
+
   packages/theme-wizard-website:
     dependencies:
       '@astrojs/react':
@@ -9205,10 +9268,6 @@ packages:
   tinycolor2@1.6.0:
     resolution: {integrity: sha512-XPaBkWQJdsf3pLKJV9p4qN/S+fm2Oj8AIPo1BTUhg5oxkvm9+SVEGFdhyOz7tTdUTfvxMiAs4sp6/eZO2Ew+pw==}
 
-  tinyexec@1.3.1:
-    resolution: {integrity: sha512-GCvB3aoys96IuDFBMcTB46JOR6mdMtAToqwiW8JlWhsoh1mhHi/xn9ss/Dg7N555GiJyEt2qzoG/NHCwM6h1EA==}
-    engines: {node: '>=18'}
-
   tinyexec@1.4.0:
     resolution: {integrity: sha512-PV6lIcJQh57aFeJDwx16JNHmgFRh5xguzallrDW1qe8nAghYgr5MKz2K5k7wEyV/ygZhdnIAP8+HZSarHPBCsg==}
     engines: {node: '>=18'}
@@ -12174,7 +12233,7 @@ snapshots:
 
   '@publint/pack@0.1.7':
     dependencies:
-      tinyexec: 1.3.1
+      tinyexec: 1.4.0
 
   '@remirror/core-constants@3.0.0': {}
 
@@ -14993,7 +15052,7 @@ snapshots:
       smol-toml: 1.9.1
       svgo: 4.1.0
       tinyclip: 1.0.3
-      tinyexec: 1.3.1
+      tinyexec: 1.4.0
       tinyglobby: 0.2.17
       tinyps: 0.5.2
       ultrahtml: 1.7.0
@@ -18963,8 +19022,6 @@ snapshots:
   tinyclip@1.0.3: {}
 
   tinycolor2@1.6.0: {}
-
-  tinyexec@1.3.1: {}
 
   tinyexec@1.4.0: {}
 

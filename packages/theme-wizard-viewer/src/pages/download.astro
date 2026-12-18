@@ -1,0 +1,18 @@
+---
+import ViewerLayout from '@/layouts/ViewerLayout.astro';
+---
+
+<script>
+  import '@nl-design-system-community/clippy-components/clippy-story-preview';
+  import '@/components/theme-viewer-css-download';
+</script>
+
+<ViewerLayout title="Thema downloaden">
+  <p class="nl-paragraph">Download het geselecteerde thema als design tokens (JSON) of als CSS custom properties.</p>
+  <clippy-story-preview size="lg">
+    <clippy-stack size="lg">
+      <wizard-tokens-download></wizard-tokens-download>
+      <theme-viewer-css-download>Thema downloaden (CSS)</theme-viewer-css-download>
+    </clippy-stack>
+  </clippy-story-preview>
+</ViewerLayout>

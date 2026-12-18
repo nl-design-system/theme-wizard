@@ -1,0 +1,60 @@
+{
+  "name": "@nl-design-system-community/theme-wizard-viewer",
+  "version": "0.0.0",
+  "author": "Community for NL Design System",
+  "description": "Read-only Theme Wizard style guide for a set of design token files",
+  "license": "EUPL-1.2",
+  "keywords": [
+    "expertteam-digitale-toegankelijkheid",
+    "nl-design-system"
+  ],
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "type": "module",
+  "bin": {
+    "theme-wizard-viewer": "./dist/cli.js"
+  },
+  "files": [
+    "dist/"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git+ssh",
+    "url": "git@github.com:nl-design-system/theme-wizard.git",
+    "directory": "packages/theme-wizard-viewer"
+  },
+  "scripts": {
+    "build": "pnpm run clean && astro build && vite build",
+    "clean": "premove dist/ .astro/",
+    "lint": "pnpm run --sequential '/^lint:.+$/'",
+    "lint:js": "eslint",
+    "lint-build:astro": "astro check",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@fontsource/fira-sans": "5.3.0",
+    "@fontsource/source-sans-pro": "5.3.0",
+    "@lit/context": "1.1.6",
+    "@nl-design-system-candidate/link-css": "3.0.0",
+    "@nl-design-system-candidate/paragraph-css": "3.0.0",
+    "@nl-design-system-community/clippy-components": "workspace:*",
+    "@nl-design-system-community/ma-design-tokens": "9.1.0",
+    "@nl-design-system-community/theme-wizard-app": "workspace:*",
+    "@utrecht/body-css": "4.0.1",
+    "@utrecht/root-css": "4.1.2",
+    "@utrecht/unordered-list-css": "4.0.0",
+    "astro": "7.4.13",
+    "es-toolkit": "1.53.2",
+    "lit": "3.3.3",
+    "premove": "4.0.0",
+    "tinyexec": "1.4.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}
