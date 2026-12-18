@@ -235,7 +235,7 @@ test.describe('stories', () => {
 
       ['20px', '120%'].forEach((size) => {
         test(`shows unitless-line-height validation (${size})`, async ({ page }) => {
-          const ERROR_MESSAGE = 'Onverwachte eenheid. Gebruik alleen nummers.';
+          const ERROR_MESSAGE = 'Gebruik een getal, bijvoorbeeld `1.5`.';
           const input = page.getByLabel('nl.code-block.line-height');
           await expect(input).not.toHaveAccessibleErrorMessage(ERROR_MESSAGE);
 
