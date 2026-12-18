@@ -10,6 +10,7 @@ export const LINT_RULES = {
   MIN_LINE_HEIGHT: 'min-line-height',
   UNITLESS_LINE_HEIGHT: 'unitless-line-height',
   VALID_TOKEN_SUBTYPE: 'valid-token-subtype',
+  VALID_TOKEN_VALUE: 'valid-token-value',
 } as const;
 
 export type LintRule = (typeof LINT_RULES)[keyof typeof LINT_RULES];

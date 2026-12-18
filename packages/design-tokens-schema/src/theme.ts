@@ -36,6 +36,7 @@ import {
 import { ColorValue, compareContrast, type ColorToken } from './tokens/color-token';
 import { TokenReference, createReference, extractRef, isRef, isValueObject } from './tokens/token-reference';
 import { upgradeLegacyTokens } from './upgrade-legacy-tokens';
+import { validateTokenValues } from './validate-token-values';
 import {
   ERROR_CODES,
   FontSizeRemUnitIssue,
@@ -367,6 +368,24 @@ export const StrictThemeSchema = z
   .unknown()
   .transform(preprocessThemeStrict)
   .pipe(ThemeShapeSchema)
+  .superRefine(
+    (root, ctx) => {
+      // Validation 0: check every token's $value against the schema for its $type
+      validateTokenValues(root, (issue, tokenPath) => {
+        // Replace less specific issues ThemeShapeSchema reported for this token (e.g. basis.*)
+        const isForToken = (path: PropertyKey[] = []) =>
+          path.length >= tokenPath.length && tokenPath.every((segment, index) => path[index] === segment);
+        for (let index = ctx.issues.length - 1; index >= 0; index--) {
+          if (isForToken(ctx.issues[index].path)) {
+            ctx.issues.splice(index, 1);
+          }
+        }
+        ctx.addIssue({ ...issue });
+      });
+    },
+    // Run even when ThemeShapeSchema reported issues, so those don't hide value errors elsewhere
+    { when: () => true },
+  )
   .superRefine((root, ctx) => {
     // Validation 1: Check that all token references are valid
     validateRefs(root, root, (error) => {
@@ -477,7 +496,7 @@ export const StrictThemeSchema = z
             actual: token.$value,
             path: [...path, '$value'],
           });
-          ctx.addIssue(issue);
+          ctx.addIssue({ ...issue });
         }
         return;
       }

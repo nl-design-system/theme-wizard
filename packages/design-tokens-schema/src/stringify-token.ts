@@ -1,12 +1,15 @@
 import { BaseDesignToken } from './tokens/base-token';
 import { stringifyColor } from './tokens/color-token';
-import { ModernDimensionValueSchema, stringifyDimension } from './tokens/dimension-token';
-import { ModernDurationValueSchema, stringifyDuration } from './tokens/duration-token';
+import { stringifyDimension } from './tokens/dimension-token';
+import { stringifyDuration } from './tokens/duration-token';
 import { ModernFontFamilyValueSchema, stringifyFontFamily } from './tokens/fontfamily-token';
 import { stringifyNumber } from './tokens/number-token';
-import { ResolvedShadowValueSchema, stringifyBoxShadow } from './tokens/shadow-token';
-import { isRef } from './tokens/token-reference';
+import { ModernShadowValueSchema, stringifyBoxShadow } from './tokens/shadow-token';
+import { isRef, isValueObject } from './tokens/token-reference';
 import { isColorToken } from './walker';
+
+const isUnitValue = (value: unknown): value is { value: number; unit: string } =>
+  isValueObject(value) && typeof value['value'] === 'number' && typeof value['unit'] === 'string';
 
 export const stringifyToken = (token: BaseDesignToken): string => {
   if (isRef(token.$value)) {
@@ -17,11 +20,13 @@ export const stringifyToken = (token: BaseDesignToken): string => {
     return stringifyColor(token.$value);
   }
 
-  if (token.$type === 'dimension') {
-    const parsed = ModernDimensionValueSchema.safeParse(token.$value);
-    if (parsed.success) {
-      return stringifyDimension(parsed.data);
-    }
+  // Any unit, so values DTCG doesn't allow (e.g. `1em`) still end up as valid CSS
+  if (token.$type === 'dimension' && isUnitValue(token.$value)) {
+    return stringifyDimension(token.$value);
+  }
+
+  if (token.$type === 'duration' && isUnitValue(token.$value)) {
+    return stringifyDuration(token.$value);
   }
 
   if (token.$type === 'fontFamily') {
@@ -31,15 +36,8 @@ export const stringifyToken = (token: BaseDesignToken): string => {
     }
   }
 
-  if (token.$type === 'duration') {
-    const parsed = ModernDurationValueSchema.safeParse(token.$value);
-    if (parsed.success) {
-      return stringifyDuration(parsed.data);
-    }
-  }
-
   if (token.$type === 'shadow') {
-    const parsed = ResolvedShadowValueSchema.safeParse(token.$value);
+    const parsed = ModernShadowValueSchema.safeParse(token.$value);
     if (parsed.success) {
       return stringifyBoxShadow(parsed.data);
     }

@@ -1,8 +1,13 @@
-import { ERROR_CODES } from '@nl-design-system-community/design-tokens-schema';
+import {
+  ERROR_CODES,
+  INVALID_VALUE_REASONS,
+  type ThemeValidationIssue,
+} from '@nl-design-system-community/design-tokens-schema';
 import { html, render, type TemplateResult } from 'lit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createContrastIssue, createInvalidRefIssue } from '../../test/utils';
 import { provideTokenUrlResolver } from '../contexts/token-url';
+import ValidationIssue from '../lib/ValidationIssue';
 
 // Mock the t function BEFORE importing messages to avoid circular dependency
 vi.mock('./index', () => ({
@@ -158,6 +163,49 @@ describe('messages', () => {
         expect(result.strings).toBeDefined();
         expect(result.values.includes('4.5')).toBe(true);
       });
+    });
+  });
+  describe('invalid token value', () => {
+    const message = (locale: typeof en | typeof nl, issue: Record<string, unknown>) =>
+      locale.validation.error[ERROR_CODES.INVALID_TOKEN_VALUE].message(
+        new ValidationIssue({
+          code: 'custom',
+          ERROR_CODE: ERROR_CODES.INVALID_TOKEN_VALUE,
+          message: '',
+          path: ['basis', 'space', 'block', 'md', '$value'],
+          ...issue,
+        } as ThemeValidationIssue),
+      );
+
+    it('asks to add a unit, with a suggestion', () => {
+      const issue = {
+        allowedUnits: ['px', 'rem'],
+        reason: INVALID_VALUE_REASONS.MISSING_UNIT,
+        suggestion: '0px',
+        tokenType: 'dimension',
+      };
+      expect(message(en, issue)).toBe('Add a unit: `px` or `rem`. For example `0px`.');
+      expect(message(nl, issue)).toBe('Voeg een eenheid toe: `px` of `rem`. Bijvoorbeeld `0px`.');
+    });
+
+    it('names the unsupported unit', () => {
+      const issue = {
+        allowedUnits: ['px', 'rem'],
+        reason: INVALID_VALUE_REASONS.UNSUPPORTED_UNIT,
+        tokenType: 'dimension',
+        unit: 'em',
+      };
+      expect(message(en, issue)).toBe('The unit `em` is not supported, use `px` or `rem`.');
+    });
+
+    it('describes the expected format for the token type', () => {
+      const issue = { reason: INVALID_VALUE_REASONS.INVALID, tokenType: 'color' };
+      expect(message(en, issue)).toBe('Use a color, for example `#1a1a1a` or `rgb(26 26 26)`.');
+    });
+
+    it('falls back to the token type for types without a description', () => {
+      const issue = { reason: INVALID_VALUE_REASONS.INVALID, tokenType: 'cubicBezier' };
+      expect(message(en, issue)).toBe('This is not a valid cubicBezier value.');
     });
   });
 });

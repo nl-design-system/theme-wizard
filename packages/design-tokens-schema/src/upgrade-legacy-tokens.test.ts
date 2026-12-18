@@ -342,37 +342,132 @@ describe('boxShadow', () => {
     expect(result).toEqual(config);
   });
 
+  describe('CSS box-shadow strings', () => {
+    const zero = { unit: 'px', value: 0 };
+
+    it('upgrades a single CSS shadow', () => {
+      const result = upgradeLegacyTokens({ sm: { $type: 'boxShadow', $value: '0px 0px 2px 0px rgb(0 0 0 / 20%)' } });
+
+      expect(result).toEqual({
+        sm: {
+          $type: 'shadow',
+          $value: {
+            blur: { unit: 'px', value: 2 },
+            color: { alpha: 0.2, colorSpace: 'srgb', components: [0, 0, 0] },
+            offsetX: zero,
+            offsetY: zero,
+            spread: zero,
+          },
+        },
+      });
+    });
+
+    it('upgrades a comma-separated multi-shadow CSS string to an array, defaulting spread to 0', () => {
+      const result = upgradeLegacyTokens({
+        sm: { $type: 'boxShadow', $value: '0px 1px 2px rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.1)' },
+      });
+
+      expect(result).toEqual({
+        sm: {
+          $type: 'shadow',
+          $value: [
+            {
+              blur: { unit: 'px', value: 2 },
+              color: { alpha: 0.2, colorSpace: 'srgb', components: [0, 0, 0] },
+              offsetX: zero,
+              offsetY: { unit: 'px', value: 1 },
+              spread: zero,
+            },
+            {
+              blur: { unit: 'px', value: 8 },
+              color: { alpha: 0.1, colorSpace: 'srgb', components: [0, 0, 0] },
+              offsetX: zero,
+              offsetY: { unit: 'px', value: 4 },
+              spread: zero,
+            },
+          ],
+        },
+      });
+    });
+
+    it('upgrades an inset shadow with rem units, also when $type is already shadow', () => {
+      const result = upgradeLegacyTokens({ sm: { $type: 'shadow', $value: 'inset 0 0 0 0.125rem #000000' } });
+
+      expect(result).toEqual({
+        sm: {
+          $type: 'shadow',
+          $value: {
+            blur: zero,
+            color: { alpha: 1, colorSpace: 'srgb', components: [0, 0, 0] },
+            inset: true,
+            offsetX: zero,
+            offsetY: zero,
+            spread: { unit: 'rem', value: 0.125 },
+          },
+        },
+      });
+    });
+
+    it('upgrades `none` to a zero-size transparent shadow', () => {
+      const result = upgradeLegacyTokens({ none: { $type: 'boxShadow', $value: 'none' } });
+
+      expect(result).toEqual({
+        none: {
+          $type: 'shadow',
+          $value: {
+            blur: zero,
+            color: { alpha: 0, colorSpace: 'srgb', components: [0, 0, 0] },
+            offsetX: zero,
+            offsetY: zero,
+            spread: zero,
+          },
+        },
+      });
+    });
+
+    it.each([
+      ['without a color', '0 1px 2px'],
+      ['with too few lengths', '1px #000'],
+      ['with too many lengths', '0 1px 2px 3px 4px #000'],
+      ['with two colors', '0 1px #000 #fff'],
+    ])('leaves a CSS shadow %s as-is', (_, value) => {
+      const result = upgradeLegacyTokens({ sm: { $type: 'boxShadow', $value: value } });
+
+      expect(result).toEqual({ sm: { $type: 'shadow', $value: value } });
+    });
+  });
+
+  it('upgrades a half-converted shadow object (offsetX/offsetY with string values)', () => {
+    const result = upgradeLegacyTokens({
+      sm: {
+        $type: 'shadow',
+        $value: {
+          blur: '0',
+          color: '{basis.color.default.border-subtle}',
+          offsetX: '0',
+          offsetY: '{basis.border-width.lg}',
+          spread: '0',
+          type: 'innerShadow',
+        },
+      },
+    });
+
+    expect(result).toEqual({
+      sm: {
+        $type: 'shadow',
+        $value: {
+          blur: { unit: 'px', value: 0 },
+          color: '{basis.color.default.border-subtle}',
+          inset: true,
+          offsetX: { unit: 'px', value: 0 },
+          offsetY: '{basis.border-width.lg}',
+          spread: { unit: 'px', value: 0 },
+        },
+      },
+    });
+  });
+
   describe('malformed input', () => {
-    it('does not throw and leaves a raw CSS box-shadow string as-is', () => {
-      const config = {
-        shadow: {
-          sm: {
-            $type: 'boxShadow',
-            $value: '0px 0px 2px 0px rgb(0 0 0 / 20%)',
-          },
-        },
-      };
-
-      const result = upgradeLegacyTokens(config);
-
-      expect(result).toEqual(config);
-    });
-
-    it('does not throw and leaves a comma-separated multi-shadow CSS string as-is', () => {
-      const config = {
-        shadow: {
-          sm: {
-            $type: 'boxShadow',
-            $value: '0px 1px 2px rgba(0, 0, 0, 0.2), 0px 4px 8px rgba(0, 0, 0, 0.1)',
-          },
-        },
-      };
-
-      const result = upgradeLegacyTokens(config);
-
-      expect(result).toEqual(config);
-    });
-
     it('does not throw when $value is null', () => {
       const config = {
         shadow: {
@@ -833,7 +928,6 @@ describe('duration', () => {
   it.each([
     ['a token reference', '{basis.motion.fast}'],
     ['an unparsable duration string', 'not-a-duration'],
-    ['a duration value with an unsupported unit', '2min'],
     ['an already-modern duration value', { unit: 'ms', value: 200 }],
   ])('leaves %s as-is', (_description, value) => {
     const config = {
@@ -849,6 +943,32 @@ describe('duration', () => {
         fast: { $type: 'duration', $value: value },
       },
     });
+  });
+});
+
+describe('values with a unit DTCG does not allow', () => {
+  // Parsed anyway, so validation can tell the user exactly what is wrong
+  it.each([
+    ['dimension', '0', { unit: '', value: 0 }],
+    ['dimension', 0, { unit: '', value: 0 }],
+    ['dimension', '16', { unit: '', value: 16 }],
+    ['dimension', '1.25em', { unit: 'em', value: 1.25 }],
+    ['dimension', '100%', { unit: '%', value: 100 }],
+    ['dimension', '80VH', { unit: 'vh', value: 80 }],
+    ['duration', '200', { unit: '', value: 200 }],
+    ['duration', '2min', { unit: 'min', value: 2 }],
+  ])('parses %s %j to %j', (type, value, expected) => {
+    const result = upgradeLegacyTokens({ token: { $type: type, $value: value } });
+    expect(result).toEqual({ token: { $type: type, $value: expected } });
+  });
+
+  it.each([
+    ['a word', 'abc'],
+    ['a reference with math', '{basis.space.block.2xs} * -1'],
+    ['multiple values', '1px 2px'],
+  ])('leaves %s as-is', (_description, value) => {
+    const result = upgradeLegacyTokens({ token: { $type: 'dimension', $value: value } });
+    expect(result).toEqual({ token: { $type: 'dimension', $value: value } });
   });
 });
 
