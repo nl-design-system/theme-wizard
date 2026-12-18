@@ -143,6 +143,7 @@ export class ClippyTokenTableColor extends LitElement {
                       <button
                         class="clippy-token-table-color__button-sample"
                         type="button"
+                        aria-haspopup="dialog"
                         @click=${() => this.#openDialog({ token })}
                       >
                         <clippy-color-sample color="${stringifyTokenValue(token)}"></clippy-color-sample>
