@@ -271,4 +271,42 @@ describe('stringifyBoxShadow', () => {
       '0.5rem 0.5rem 1.5rem 0rem #00000080, inset 1rem 0.5px 1.5rem 0rem #00000080',
     );
   });
+
+  describe('references', () => {
+    it.each([
+      ['offsetX', '{basis.size.x} 0.5rem 1.5rem 0rem #00000080'],
+      ['offsetY', '0.5rem {basis.size.x} 1.5rem 0rem #00000080'],
+      ['blur', '0.5rem 0.5rem {basis.size.x} 0rem #00000080'],
+      ['spread', '0.5rem 0.5rem 1.5rem {basis.size.x} #00000080'],
+      ['color', '0.5rem 0.5rem 1.5rem 0rem {basis.size.x}'],
+    ])('keeps a reference in %s as-is', (property, expected) => {
+      expect(stringifyBoxShadow(createShadow({ [property]: '{basis.size.x}' }))).toBe(expected);
+    });
+
+    it('keeps references in every property of an inset shadow as-is', () => {
+      const shadow: ModernShadowValue = {
+        blur: '{basis.size.blur}',
+        color: '{basis.color.shadow}',
+        inset: true,
+        offsetX: '{basis.size.x}',
+        offsetY: '{basis.size.y}',
+        spread: '{basis.size.spread}',
+      };
+      expect(stringifyBoxShadow(shadow)).toBe(
+        'inset {basis.size.x} {basis.size.y} {basis.size.blur} {basis.size.spread} {basis.color.shadow}',
+      );
+    });
+
+    it('keeps a reference to a shadow token in a layer array as-is', () => {
+      expect(stringifyBoxShadow([createShadow(), '{basis.box-shadow.sm}'])).toBe(
+        '0.5rem 0.5rem 1.5rem 0rem #00000080, {basis.box-shadow.sm}',
+      );
+    });
+
+    it('joins layers that only reference other shadow tokens', () => {
+      expect(stringifyBoxShadow(['{basis.box-shadow.sm}', '{basis.box-shadow.md}'])).toBe(
+        '{basis.box-shadow.sm}, {basis.box-shadow.md}',
+      );
+    });
+  });
 });
