@@ -110,7 +110,7 @@ export const WizardPreview: Story = {
         </WizardPreviewSection>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'row' }}>
+      <div style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap' }}>
         <WizardPreviewSection label="Hover en active">
           <ButtonVariantsWithStates iconStart="❤️" label="Klik mij!" />
         </WizardPreviewSection>
@@ -910,7 +910,7 @@ export const DesignPrimaryButton: Story = {
     const Button = context.component as ComponentType<ButtonProps>;
 
     return (
-      <div style={{ display: 'flex', gap: '1rem' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
         <Button
           label={label}
           purpose="primary"
@@ -1020,7 +1020,7 @@ Optioneel kan er een hint mee gegeven worden.
     const Button = context.component as ComponentType<ButtonProps>;
 
     return (
-      <div style={{ display: 'flex', gap: '1rem' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
         <Button
           label={label}
           purpose="secondary"
@@ -1130,7 +1130,7 @@ Optioneel kan er een hint mee gegeven worden.
     const Button = context.component as ComponentType<ButtonProps>;
 
     return (
-      <div style={{ display: 'flex', gap: '1rem' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
         <Button
           label={label}
           purpose="subtle"
@@ -1445,7 +1445,7 @@ export const DesignAlleenEenIcon: Story = {
   },
   render: () => (
     // TODO: Use Action Group
-    <div style={{ columnGap: '1ch', display: 'flex', flexDirection: 'row' }}>
+    <div style={{ columnGap: '1ch', display: 'flex', flexDirection: 'row', flexWrap: 'wrap' }}>
       <ButtonComponent iconOnly iconStart={<Icon />} />
       <ButtonComponent iconOnly iconStart={<Icon />} purpose="primary" />
       <ButtonComponent iconOnly iconStart={<Icon />} purpose="secondary" />
@@ -2484,7 +2484,7 @@ export const VolleBreedte: Story = {
 
     return (
       <>
-        <div style={{ display: 'flex', overflow: 'auto', resize: 'both' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', overflow: 'auto', resize: 'both' }}>
           <Button
             style={{ flex: 1 }}
             label={label}

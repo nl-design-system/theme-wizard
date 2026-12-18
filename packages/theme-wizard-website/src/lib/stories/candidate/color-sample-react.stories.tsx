@@ -94,7 +94,7 @@ export const DesignColorSampleBorder: Story = {
     },
   },
   render: ({ ...props }: ColorSampleProps) => (
-    <div style={{ columnGap: '1ch', display: 'flex', flexDirection: 'row' }}>
+    <div style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: '1ch' }}>
       {Array(11)
         .fill(0)
         .map((_, index) => index)
