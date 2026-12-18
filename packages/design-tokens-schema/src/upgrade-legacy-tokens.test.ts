@@ -928,7 +928,6 @@ describe('duration', () => {
   it.each([
     ['a token reference', '{basis.motion.fast}'],
     ['an unparsable duration string', 'not-a-duration'],
-    ['a duration value with an unsupported unit', '2min'],
     ['an already-modern duration value', { unit: 'ms', value: 200 }],
   ])('leaves %s as-is', (_description, value) => {
     const config = {
@@ -944,6 +943,32 @@ describe('duration', () => {
         fast: { $type: 'duration', $value: value },
       },
     });
+  });
+});
+
+describe('values with a unit DTCG does not allow', () => {
+  // Parsed anyway, so validation can tell the user exactly what is wrong
+  it.each([
+    ['dimension', '0', { unit: '', value: 0 }],
+    ['dimension', 0, { unit: '', value: 0 }],
+    ['dimension', '16', { unit: '', value: 16 }],
+    ['dimension', '1.25em', { unit: 'em', value: 1.25 }],
+    ['dimension', '100%', { unit: '%', value: 100 }],
+    ['dimension', '80VH', { unit: 'vh', value: 80 }],
+    ['duration', '200', { unit: '', value: 200 }],
+    ['duration', '2min', { unit: 'min', value: 2 }],
+  ])('parses %s %j to %j', (type, value, expected) => {
+    const result = upgradeLegacyTokens({ token: { $type: type, $value: value } });
+    expect(result).toEqual({ token: { $type: type, $value: expected } });
+  });
+
+  it.each([
+    ['a word', 'abc'],
+    ['a reference with math', '{basis.space.block.2xs} * -1'],
+    ['multiple values', '1px 2px'],
+  ])('leaves %s as-is', (_description, value) => {
+    const result = upgradeLegacyTokens({ token: { $type: 'dimension', $value: value } });
+    expect(result).toEqual({ token: { $type: 'dimension', $value: value } });
   });
 });
 
