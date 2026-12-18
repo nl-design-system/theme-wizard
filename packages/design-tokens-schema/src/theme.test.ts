@@ -19,6 +19,7 @@ import {
   EXTENSION_COLOR_SCALE_POSITION,
   type ContrastExtension,
   excludeParentKeys,
+  preprocessThemeStrict,
 } from './theme';
 import { EXTENSION_TOKEN_SUBTYPE } from './token-subtype';
 import { parseColor, type ColorToken } from './tokens/color-token';
@@ -142,6 +143,30 @@ describe('upgrades number tokens', () => {
     const token = dlv(result.data, 'org.component.column-count');
     expect(token.$type).toEqual('number');
     expect(token.$value).toEqual(3);
+  });
+});
+
+describe('dimension units', () => {
+  const invalidUnits = ['em', 'vw', '%', 'pt'];
+  const paths = ['basis.space.block.md', 'nl.button.padding-inline'];
+
+  describe.each(paths)('%s', (path) => {
+    it.each(invalidUnits)('flags unit: %s', (unit) => {
+      const config = { basis: getBasis(), brand: brandConfig };
+      dset(config, path, createToken('dimension', { unit, value: 1 }));
+      const result = StrictThemeSchema.safeParse(config);
+      expect(result.success).toEqual(false);
+      expect(result.error?.issues).toEqual(
+        expect.arrayContaining([expect.objectContaining({ path: expect.arrayContaining(path.split('.')) })]),
+      );
+    });
+
+    it.each(['px', 'rem'] as const)('allows unit: %s', (unit) => {
+      const config = { basis: getBasis(), brand: brandConfig };
+      dset(config, path, createDimension(1, unit));
+      const result = StrictThemeSchema.safeParse(config);
+      expect(result.success).toEqual(true);
+    });
   });
 });
 
@@ -1482,6 +1507,16 @@ describe('lint-ignore extension', () => {
       errorCode: ERROR_CODES.INVALID_TOKEN_SUBTYPE,
       rule: LINT_RULES.VALID_TOKEN_SUBTYPE,
     },
+    {
+      createConfig: (extensions) => {
+        const config = {};
+        dset(config, 'nl.button.padding-inline', createToken('dimension', { unit: 'em', value: 1 }, extensions));
+        return config;
+      },
+      description: '$value does not match its $type',
+      errorCode: ERROR_CODES.INVALID_TOKEN_VALUE,
+      rule: LINT_RULES.VALID_TOKEN_VALUE,
+    },
   ];
 
   it('covers every lint rule', () => {
@@ -1627,40 +1662,48 @@ describe('preprocessThemeStrict adds path-based sub-type extensions', () => {
 });
 
 describe('strictly validate known basis themes', () => {
+  // Upstream themes use em/%/vh/ch units, CSS keywords and ref math, which DTCG can't express
+  const getInvalidTokenPaths = (input: unknown) => {
+    const issues = StrictThemeSchema.safeParse(input).error?.issues ?? [];
+    const otherIssues = issues.filter(
+      (issue) => (issue as ThemeValidationIssue).ERROR_CODE !== ERROR_CODES.INVALID_TOKEN_VALUE,
+    );
+    expect(otherIssues).toEqual([]);
+    const paths = issues.map((issue) => {
+      const valueIndex = issue.path.indexOf('$value');
+      return (valueIndex === -1 ? issue.path : issue.path.slice(0, valueIndex)).join('.');
+    });
+    return [...new Set(paths)].sort();
+  };
+
   describe('source files', () => {
     it('validates Start theme', () => {
-      const result = StrictThemeSchema.safeParse(excludeParentKeys(startSourceTokens));
-      expect(result.success).toBe(true);
+      expect(getInvalidTokenPaths(excludeParentKeys(startSourceTokens))).toMatchSnapshot();
     });
 
     it('validates Mooi & Anders theme', () => {
-      const result = StrictThemeSchema.safeParse(excludeParentKeys(maSourceTokens));
-      expect(result.success).toBe(true);
+      expect(getInvalidTokenPaths(excludeParentKeys(maSourceTokens))).toMatchSnapshot();
     });
 
     it('validates Voorbeeld theme', () => {
-      const result = StrictThemeSchema.safeParse(excludeParentKeys(voorbeeldSourceTokens));
-      expect(result.success).toBe(true);
+      expect(getInvalidTokenPaths(excludeParentKeys(voorbeeldSourceTokens))).toMatchSnapshot();
     });
   });
 
   describe('dist files', () => {
     it('Mooi & Anders theme', () => {
-      const result = StrictThemeSchema.safeParse(maTokens);
-      expect(result.success).toEqual(true);
-      expect(result.data).toMatchSnapshot();
+      expect(getInvalidTokenPaths(maTokens)).toMatchSnapshot();
+      expect(preprocessThemeStrict(maTokens)).toMatchSnapshot();
     });
 
     it('Voorbeeld theme', () => {
-      const result = StrictThemeSchema.safeParse(voorbeeldTokens);
-      expect(result.success).toEqual(true);
-      expect(result.data).toMatchSnapshot();
+      expect(getInvalidTokenPaths(voorbeeldTokens)).toMatchSnapshot();
+      expect(preprocessThemeStrict(voorbeeldTokens)).toMatchSnapshot();
     });
 
     it('Start theme', () => {
-      const result = StrictThemeSchema.safeParse(startTokens);
-      expect(result.success).toEqual(true);
-      expect(result.data).toMatchSnapshot();
+      expect(getInvalidTokenPaths(startTokens)).toMatchSnapshot();
+      expect(preprocessThemeStrict(startTokens)).toMatchSnapshot();
     });
   });
 });

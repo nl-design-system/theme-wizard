@@ -40,18 +40,19 @@ export async function parseTokenFiles(files: File[], shouldExcludeParentKeys: bo
   return parsed.success ? { data: parsed.data, success: true } : { error: parsed.error.issues, success: false };
 }
 
-// Cosmetic/threshold issues that shouldn't block a theme preset upload, unlike
-// structural issues (invalid refs, wrong types, invalid subtypes).
+// Cosmetic/threshold issues and values DTCG can't express shouldn't block a theme preset
+// upload, unlike structural issues (invalid refs, wrong types, invalid subtypes).
 const SOFT_ERROR_CODES: ReadonlySet<string> = new Set([
   ERROR_CODES.INSUFFICIENT_CONTRAST,
   ERROR_CODES.FONT_SIZE_TOO_SMALL,
+  ERROR_CODES.INVALID_TOKEN_VALUE,
   ERROR_CODES.LINE_HEIGHT_TOO_SMALL,
 ]);
 
 /**
  * Like `parseTokenFiles`, but for theme presets: missing tokens are filled in from
  * the Start-thema defaults, and cosmetic/threshold issues (contrast, font-size,
- * line-height) don't block the upload — only structural issues do.
+ * line-height) and values DTCG can't express don't block the upload — only structural issues do.
  */
 export async function parseThemePreset(files: File[], shouldExcludeParentKeys: boolean): Promise<ThemePresetResult> {
   const uploaded = await readTokenFiles(files, shouldExcludeParentKeys);
