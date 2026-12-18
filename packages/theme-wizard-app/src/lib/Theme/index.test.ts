@@ -90,11 +90,11 @@ describe('Theme', () => {
     expect(theme.modified).toBe(true);
   });
 
-  it('has a different CSS output after token update', async () => {
+  it('has a different CSS output after token update', () => {
     const theme = new Theme();
-    const initialCSS = normalizeCss(await theme.toCSS());
+    const initialCSS = normalizeCss(theme.toCSS());
     theme.updateAt('basis.color.accent-1.color-hover', '{basis.color.accent-1.bg-active}');
-    const updatedCSS = normalizeCss(await theme.toCSS());
+    const updatedCSS = normalizeCss(theme.toCSS());
     expect(updatedCSS).toMatchSnapshot();
     return expect(initialCSS).not.toMatch(updatedCSS);
   });
@@ -147,10 +147,24 @@ describe('Theme', () => {
     expect(resettedToken).toMatchObject(initialToken);
   });
 
-  it('can export to css custom properties', async () => {
+  it('can export to css custom properties', () => {
     const theme = new Theme();
-    const css = normalizeCss(await theme.toCSS());
+    const css = normalizeCss(theme.toCSS());
     return expect(css).toMatchSnapshot();
+  });
+
+  it('exports dimensions with a unit DTCG does not allow as CSS', () => {
+    const theme = new Theme({
+      nl: {
+        paragraph: {
+          'font-size': { $type: 'dimension', $value: '1.25em' },
+          'max-inline-size': { $type: 'dimension', $value: '100%' },
+        },
+      },
+    });
+    const css = normalizeCss(theme.toCSS());
+    expect(css).toContain('--nl-paragraph-font-size: 1.25em');
+    expect(css).toContain('--nl-paragraph-max-inline-size: 100%');
   });
 
   it('indicates modified state as false on init', () => {

@@ -251,7 +251,10 @@ const upgradeFontWeightToken = (token: BaseDesignToken): void => {
 const parseShadowDimensionValue = (value: unknown): unknown => {
   const parsed = parseUnitValue(value);
   // Token Studio writes shadow lengths as plain numbers, meaning px
-  return parsed?.unit === '' ? { unit: 'px', value: parsed.value } : (parsed ?? value);
+  if (parsed?.unit === '') {
+    return { unit: 'px', value: parsed.value };
+  }
+  return parsed ?? value;
 };
 
 /**
