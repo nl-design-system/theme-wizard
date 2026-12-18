@@ -1,0 +1,107 @@
+---
+import '@nl-design-system-community/ma-design-tokens/dist/theme.css';
+import '@utrecht/root-css/dist/index.css';
+import '@utrecht/body-css/dist/index.css';
+import '@nl-design-system-candidate/link-css/link.css';
+import '@nl-design-system-candidate/paragraph-css/paragraph.css';
+import '@utrecht/unordered-list-css/dist/index.css';
+import type { Purpose } from '@nl-design-system-community/clippy-components/src/clippy-layout/types.js';
+import { getNavigationItems } from '@/navigation';
+
+interface Props {
+  layoutPurpose?: Purpose;
+  title: string;
+}
+
+const { layoutPurpose = 'default', title } = Astro.props;
+const navigationItems = getNavigationItems(Astro.url.pathname);
+---
+
+<!doctype html>
+<html lang="nl-NL" class="theme-wizard-root | ma-theme | utrecht-root">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1" />
+    <title>{title} | Theme Wizard</title>
+
+    <script>
+      import '@fontsource/fira-sans/400.css';
+      import '@fontsource/fira-sans/700.css';
+      import '@fontsource/source-sans-pro/400.css';
+      import '@fontsource/source-sans-pro/700.css';
+    </script>
+  </head>
+  <body class="utrecht-body">
+    <div id="theme-viewer">
+      <p id="theme-viewer-status" class="nl-paragraph" role="status">
+        Thema laden…
+      </p>
+
+      <template id="theme-viewer-content">
+        <clippy-page-layout>
+          <clippy-skip-link class="theme-viewer-skip-link" href="#content" visible-on-focus slot="header">
+            Naar de inhoud
+          </clippy-skip-link>
+          <wizard-page-header slot="header" navigation-items={JSON.stringify(navigationItems)}></wizard-page-header>
+
+          <clippy-layout purpose={layoutPurpose}>
+            <clippy-main id="content" class="wizard-anchor" purpose={layoutPurpose}>
+              <header slot="header">
+                <clippy-stack size="xl">
+                  <clippy-heading level="1">{title}</clippy-heading>
+                  <label class="theme-viewer-picker">
+                    Thema
+                    <select id="theme-viewer-picker"></select>
+                  </label>
+                </clippy-stack>
+              </header>
+
+              <slot name="aside" slot="aside" />
+
+              <clippy-stack size="4xl">
+                <slot />
+              </clippy-stack>
+            </clippy-main>
+          </clippy-layout>
+        </clippy-page-layout>
+      </template>
+    </div>
+
+    <script>
+      import '@nl-design-system-community/clippy-components/clippy-heading';
+      import '@nl-design-system-community/clippy-components/clippy-stack';
+      import '@nl-design-system-community/clippy-components/clippy-page-layout';
+      import '@nl-design-system-community/clippy-components/clippy-layout';
+      import '@nl-design-system-community/clippy-components/clippy-main';
+      import '@nl-design-system-community/clippy-components/clippy-skip-link';
+      import '@/lib/viewer';
+    </script>
+  </body>
+</html>
+
+<style>
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  #theme-viewer-status {
+    padding: var(--basis-space-block-xl) var(--basis-space-inline-xl);
+  }
+
+  .theme-viewer-picker {
+    align-items: start;
+    display: flex;
+    flex-direction: column;
+    gap: var(--basis-space-row-xs);
+  }
+
+  .theme-viewer-skip-link::part(link) {
+    z-index: 10;
+  }
+</style>
+
+<style is:global>
+  .wizard-anchor {
+    scroll-margin-block: var(--basis-space-row-xl);
+  }
+</style>

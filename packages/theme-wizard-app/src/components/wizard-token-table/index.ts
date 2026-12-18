@@ -35,11 +35,10 @@ export class WizardTokenTable extends LitElement {
       return;
     }
 
-    const tokens = this.groups.map((group) => {
-      return dlv(this.theme.tokens, group);
-    });
-
-    this.#visibleTokens = tokens;
+    // Skip paths the theme doesn't define, such as a scale step that a theme leaves out
+    this.#visibleTokens = this.groups
+      .map((group): BaseDesignToken | undefined => dlv(this.theme.tokens, group))
+      .filter((token) => token !== undefined);
   }
 
   override render() {
