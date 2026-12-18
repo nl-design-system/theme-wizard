@@ -2418,7 +2418,10 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
           "nl.nldesignsystem.token-subtype": "size",
         },
         "$type": "dimension",
-        "$value": "80vh",
+        "$value": {
+          "unit": "vh",
+          "value": 80,
+        },
       },
       "max-inline-size": {
         "$extensions": {
@@ -2447,7 +2450,10 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
             "nl.nldesignsystem.token-subtype": "size",
           },
           "$type": "dimension",
-          "$value": "80vh",
+          "$value": {
+            "unit": "vh",
+            "value": 80,
+          },
         },
       },
     },
@@ -20065,7 +20071,10 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
       "width": {
         "$description": "[code-only]",
         "$type": "dimension",
-        "$value": "100%",
+        "$value": {
+          "unit": "%",
+          "value": 100,
+        },
       },
     },
   },
@@ -20433,7 +20442,10 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
           "nl.nldesignsystem.token-subtype": "size",
         },
         "$type": "dimension",
-        "$value": "65ch",
+        "$value": {
+          "unit": "ch",
+          "value": 65,
+        },
       },
     },
     "card": {
@@ -23507,47 +23519,80 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
         "block": {
           "2xl": {
             "$type": "dimension",
-            "$value": "1.25em",
+            "$value": {
+              "unit": "em",
+              "value": 1.25,
+            },
           },
           "2xs": {
             "$type": "dimension",
-            "$value": "0.0625em",
+            "$value": {
+              "unit": "em",
+              "value": 0.0625,
+            },
           },
           "3xl": {
             "$type": "dimension",
-            "$value": "1.5em",
+            "$value": {
+              "unit": "em",
+              "value": 1.5,
+            },
           },
           "4xl": {
             "$type": "dimension",
-            "$value": "2em",
+            "$value": {
+              "unit": "em",
+              "value": 2,
+            },
           },
           "5xl": {
             "$type": "dimension",
-            "$value": "3em",
+            "$value": {
+              "unit": "em",
+              "value": 3,
+            },
           },
           "6xl": {
             "$type": "dimension",
-            "$value": "4em",
+            "$value": {
+              "unit": "em",
+              "value": 4,
+            },
           },
           "lg": {
             "$type": "dimension",
-            "$value": "0.75em",
+            "$value": {
+              "unit": "em",
+              "value": 0.75,
+            },
           },
           "md": {
             "$type": "dimension",
-            "$value": "0.5em",
+            "$value": {
+              "unit": "em",
+              "value": 0.5,
+            },
           },
           "sm": {
             "$type": "dimension",
-            "$value": "0.25em",
+            "$value": {
+              "unit": "em",
+              "value": 0.25,
+            },
           },
           "xl": {
             "$type": "dimension",
-            "$value": "1em",
+            "$value": {
+              "unit": "em",
+              "value": 1,
+            },
           },
           "xs": {
             "$type": "dimension",
-            "$value": "0.125em",
+            "$value": {
+              "unit": "em",
+              "value": 0.125,
+            },
           },
         },
       },
@@ -31101,7 +31146,10 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
           "nl.nldesignsystem.token-subtype": "size",
         },
         "$type": "dimension",
-        "$value": "100%",
+        "$value": {
+          "unit": "%",
+          "value": 100,
+        },
       },
       "link": {
         "active": {
@@ -49430,7 +49478,10 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
             "nl.nldesignsystem.token-subtype": "size",
           },
           "$type": "dimension",
-          "$value": "100%",
+          "$value": {
+            "unit": "%",
+            "value": 100,
+          },
         },
         "mobile": {
           "background-color": {
@@ -49454,7 +49505,10 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
               "nl.nldesignsystem.token-subtype": "size",
             },
             "$type": "dimension",
-            "$value": "100%",
+            "$value": {
+              "unit": "%",
+              "value": 100,
+            },
           },
           "padding-block-end": {
             "$extensions": {
@@ -49551,7 +49605,10 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
               "nl.nldesignsystem.token-subtype": "size",
             },
             "$type": "dimension",
-            "$value": "100%",
+            "$value": {
+              "unit": "%",
+              "value": 100,
+            },
           },
         },
       },
@@ -58537,7 +58594,10 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
           "nl.nldesignsystem.token-subtype": "size",
         },
         "$type": "dimension",
-        "$value": "80vh",
+        "$value": {
+          "unit": "vh",
+          "value": 80,
+        },
       },
       "max-inline-size": {
         "$extensions": {
@@ -58566,7 +58626,10 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
             "nl.nldesignsystem.token-subtype": "size",
           },
           "$type": "dimension",
-          "$value": "80vh",
+          "$value": {
+            "unit": "vh",
+            "value": 80,
+          },
         },
       },
     },
@@ -75754,7 +75817,10 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
       "width": {
         "$description": "[code-only]",
         "$type": "dimension",
-        "$value": "100%",
+        "$value": {
+          "unit": "%",
+          "value": 100,
+        },
       },
     },
   },
@@ -107811,7 +107877,10 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
           "nl.nldesignsystem.token-subtype": "size",
         },
         "$type": "dimension",
-        "$value": "80vh",
+        "$value": {
+          "unit": "vh",
+          "value": 80,
+        },
       },
       "max-inline-size": {
         "$extensions": {
@@ -107840,7 +107909,10 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
             "nl.nldesignsystem.token-subtype": "size",
           },
           "$type": "dimension",
-          "$value": "80vh",
+          "$value": {
+            "unit": "vh",
+            "value": 80,
+          },
         },
       },
     },
@@ -125171,7 +125243,10 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
       "width": {
         "$description": "[code-only]",
         "$type": "dimension",
-        "$value": "100%",
+        "$value": {
+          "unit": "%",
+          "value": 100,
+        },
       },
     },
   },

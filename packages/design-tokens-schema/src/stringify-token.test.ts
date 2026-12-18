@@ -37,6 +37,14 @@ describe('dimension token', () => {
     expect(stringifyToken(token)).toBe('1.5rem');
   });
 
+  it.each([
+    [{ unit: 'em', value: 1.25 }, '1.25em'],
+    [{ unit: '%', value: 100 }, '100%'],
+    [{ unit: '', value: 0 }, '0'],
+  ])('returns CSS for %j, a unit DTCG does not allow', (value, expected) => {
+    expect(stringifyToken({ $type: 'dimension', $value: value })).toBe(expected);
+  });
+
   it('falls back to JSON.stringify for invalid dimension value', () => {
     const token = {
       $type: 'dimension',
@@ -118,6 +126,11 @@ describe('duration token', () => {
   it('returns value with s unit', () => {
     const token = { $type: 'duration', $value: { unit: 's', value: 1.5 } };
     expect(stringifyToken(token)).toBe('1.5s');
+  });
+
+  it('returns CSS for a unit DTCG does not allow', () => {
+    const token = { $type: 'duration', $value: { unit: 'min', value: 2 } };
+    expect(stringifyToken(token)).toBe('2min');
   });
 
   it('falls back to JSON.stringify for invalid duration value', () => {
