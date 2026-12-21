@@ -1,7 +1,7 @@
 // Ported from nl-design-system/editor `utils/colorScheme.ts`; keep in sync with inline script in MainLayout.astro
 export const COLOR_SCHEME_STORAGE_KEY = 'ma-color-scheme';
 export const DARK_COLOR_SCHEME_CLASS = 'ma-theme--color-scheme-dark';
-export const DARK_COLOR_SCHEME_QUERY = '(prefers-color-scheme: dark)';
+const DARK_COLOR_SCHEME_QUERY = '(prefers-color-scheme: dark)';
 
 export type ColorScheme = 'dark' | 'light';
 
