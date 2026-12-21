@@ -1,5 +1,12 @@
 # @nl-design-system-community/theme-wizard-app
 
+## 2.7.2
+
+### Patch Changes
+
+- Updated dependencies [7507fdd]
+  - @nl-design-system-community/clippy-components@3.16.0
+
 ## 2.7.1
 
 ### Patch Changes
