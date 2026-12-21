@@ -12,6 +12,7 @@ export default css`
     --clippy-toggletip-offset: var(--clippy-toggletip-arrow-size);
     --clippy-toggletip-padding-block: var(--basis-space-block-sm);
     --clippy-toggletip-padding-inline: var(--basis-space-inline-md);
+    --clippy-toggletip-show-delay: 300ms;
     --clippy-toggletip-z-index: 10;
 
     position: relative;
@@ -31,13 +32,18 @@ export default css`
   }
 
   .clippy-toggletip__popup {
+    align-items: baseline;
     background-color: var(--clippy-toggletip-background-color);
     border-end-end-radius: var(--clippy-toggletip-border-radius);
     border-end-start-radius: var(--clippy-toggletip-border-radius);
     border-start-end-radius: var(--clippy-toggletip-border-radius);
     border-start-start-radius: var(--clippy-toggletip-border-radius);
     color: var(--clippy-toggletip-color);
+    display: flex;
+    font-family: var(--basis-text-font-family-default);
     font-size: var(--clippy-toggletip-font-size);
+    font-weight: var(--basis-text-font-weight-default);
+    gap: var(--basis-space-inline-sm);
     inline-size: max-content;
     isolation: isolate;
     line-height: var(--clippy-toggletip-line-height);
@@ -45,7 +51,6 @@ export default css`
     opacity: 0%;
     padding-block: var(--clippy-toggletip-padding-block);
     padding-inline: var(--clippy-toggletip-padding-inline);
-    pointer-events: none;
     position: absolute;
     transition:
       opacity 120ms ease,
@@ -55,7 +60,18 @@ export default css`
     z-index: var(--clippy-toggletip-z-index);
   }
 
+  ::slotted(*) {
+    font-family: inherit;
+  }
+
   .clippy-toggletip__popup::before {
+    content: '';
+    inset: calc(var(--clippy-toggletip-offset) * -1);
+    position: absolute;
+    z-index: -1;
+  }
+
+  .clippy-toggletip__popup::after {
     background-color: inherit;
     block-size: var(--clippy-toggletip-arrow-size);
     border-block-end: none;
@@ -75,7 +91,7 @@ export default css`
     transform: translate(-50%, 0.25rem);
   }
 
-  .clippy-toggletip--block-start .clippy-toggletip__popup::before {
+  .clippy-toggletip--block-start .clippy-toggletip__popup::after {
     inset-block-start: calc(100% - var(--clippy-toggletip-arrow-size) / 2);
     inset-inline-start: calc(50% - var(--clippy-toggletip-arrow-size) / 2);
   }
@@ -86,7 +102,7 @@ export default css`
     transform: translate(-0.25rem, -50%);
   }
 
-  .clippy-toggletip--inline-end .clippy-toggletip__popup::before {
+  .clippy-toggletip--inline-end .clippy-toggletip__popup::after {
     inset-block-start: calc(50% - var(--clippy-toggletip-arrow-size) / 2);
     inset-inline-start: calc(var(--clippy-toggletip-arrow-size) / -2);
     transform: rotate(-135deg);
@@ -98,7 +114,7 @@ export default css`
     transform: translate(-50%, -0.25rem);
   }
 
-  .clippy-toggletip--block-end .clippy-toggletip__popup::before {
+  .clippy-toggletip--block-end .clippy-toggletip__popup::after {
     inset-block-start: calc(var(--clippy-toggletip-arrow-size) / -2);
     inset-inline-start: calc(50% - var(--clippy-toggletip-arrow-size) / 2);
     transform: rotate(225deg);
@@ -110,14 +126,87 @@ export default css`
     transform: translate(0.25rem, -50%);
   }
 
-  .clippy-toggletip--inline-start .clippy-toggletip__popup::before {
+  .clippy-toggletip--inline-start .clippy-toggletip__popup::after {
     inset-block-start: calc(50% - var(--clippy-toggletip-arrow-size) / 2);
     inset-inline-end: calc(var(--clippy-toggletip-arrow-size) / -2);
     transform: rotate(45deg);
   }
 
-  :host(:is(:hover, :focus-within)) .clippy-toggletip__popup {
+  @supports (anchor-name: --clippy-toggletip-trigger) {
+    .clippy-toggletip__trigger {
+      anchor-name: --clippy-toggletip-trigger;
+    }
+
+    .clippy-toggletip .clippy-toggletip__popup {
+      container-type: anchored;
+      inset: auto;
+      margin-block: calc(var(--clippy-toggletip-offset) - 0.25rem);
+      margin-inline: calc(var(--clippy-toggletip-offset) - 0.25rem);
+      position: fixed;
+      position-anchor: --clippy-toggletip-trigger;
+      transform: none;
+    }
+
+    .clippy-toggletip--block-start .clippy-toggletip__popup {
+      position-area: block-start;
+      position-try-fallbacks: flip-block;
+    }
+
+    .clippy-toggletip--inline-end .clippy-toggletip__popup {
+      position-area: inline-end;
+      position-try-fallbacks: flip-inline;
+    }
+
+    .clippy-toggletip--block-end .clippy-toggletip__popup {
+      position-area: block-end;
+      position-try-fallbacks: flip-block;
+    }
+
+    .clippy-toggletip--inline-start .clippy-toggletip__popup {
+      position-area: inline-start;
+      position-try-fallbacks: flip-inline;
+    }
+
+    @container anchored(fallback: flip-block) {
+      .clippy-toggletip--block-start .clippy-toggletip__popup::after {
+        inset-block-start: calc(var(--clippy-toggletip-arrow-size) / -2);
+        transform: rotate(225deg);
+      }
+
+      .clippy-toggletip--block-end .clippy-toggletip__popup::after {
+        inset-block-start: calc(100% - var(--clippy-toggletip-arrow-size) / 2);
+        transform: rotate(45deg);
+      }
+    }
+
+    @container anchored(fallback: flip-inline) {
+      .clippy-toggletip--inline-end .clippy-toggletip__popup::after {
+        inset-inline-end: calc(var(--clippy-toggletip-arrow-size) / -2);
+        inset-inline-start: auto;
+        transform: rotate(45deg);
+      }
+
+      .clippy-toggletip--inline-start .clippy-toggletip__popup::after {
+        inset-inline-end: auto;
+        inset-inline-start: calc(var(--clippy-toggletip-arrow-size) / -2);
+        transform: rotate(-135deg);
+      }
+    }
+  }
+
+  :host(:is(:hover, :focus-within)) .clippy-toggletip:not(.clippy-toggletip--dismissed) .clippy-toggletip__popup {
     opacity: 100%;
+    transition-delay: var(--clippy-toggletip-show-delay);
     visibility: visible;
+  }
+
+  :host(:focus-within) .clippy-toggletip:not(.clippy-toggletip--dismissed) .clippy-toggletip__popup {
+    transition-delay: 0ms;
+  }
+
+  @media (forced-colors: active) {
+    .clippy-toggletip__popup {
+      outline: 1px solid CanvasText;
+    }
   }
 `;
