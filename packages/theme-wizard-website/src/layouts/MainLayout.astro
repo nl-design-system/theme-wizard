@@ -46,7 +46,8 @@ const breadCrumbNavigationItems = getBreadcrumbNavigationItems(navigationItems);
       // Apply stored or OS color scheme before first paint; keep in sync with theme-wizard-app lib/color-scheme.ts
       try {
         const stored = localStorage.getItem('ma-color-scheme');
-        const dark = stored === 'dark' || (stored === null && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const dark =
+          stored === 'dark' || (stored === null && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('ma-theme--color-scheme-dark', dark);
       } catch {
         // localStorage or matchMedia unavailable: stay on light theme
