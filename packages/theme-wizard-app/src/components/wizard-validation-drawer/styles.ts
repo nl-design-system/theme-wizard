@@ -25,6 +25,12 @@ export default css`
   .wizard-validation-drawer__toggle {
     display: block;
     position: relative;
+
+    &:not(:active):focus-within {
+      --nl-number-badge-background-color: var(--basis-focus-background-color);
+      --nl-number-badge-border-color: var(--basis-focus-color);
+      --nl-number-badge-color: var(--basis-focus-color);
+    }
   }
 
   /**
