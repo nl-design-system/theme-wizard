@@ -12,6 +12,7 @@ snapshots/
 tmp/
 CHANGELOG.md
 packages/clippy-components/assets/
+packages/theme-wizard-viewer-demo/themes/
 
 # The indentation of dependency JSON files should only be updated by `yarn` and
 # `npm` commands, so dependency automation scripts (such as Dependabot and

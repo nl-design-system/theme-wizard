@@ -6,6 +6,16 @@
     "packages/clippy-storybook": {
       // Doc-only MDX pages aren't matched by knip's story-file heuristic, so declare them as entries manually
       "entry": ["src/documentation/**/*.mdx"]
+    },
+    "packages/theme-wizard-viewer-demo": {
+      // Token files are copied by copy-themes.ts, never imported
+      "ignoreDependencies": [
+        "@nl-design-system-community/ma-design-tokens",
+        "@nl-design-system-community/sittard-geleen-design-tokens",
+        "@nl-design-system-unstable/start-design-tokens",
+        "@nl-design-system-unstable/voorbeeld-design-tokens",
+        "@rijkshuisstijl-community/design-tokens"
+      ]
     }
   },
   "ignoreDependencies": [
