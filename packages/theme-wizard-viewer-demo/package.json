@@ -17,6 +17,7 @@
   "scripts": {
     "build": "pnpm run clean && pnpm run copy-themes && theme-wizard-viewer themes/*.json",
     "clean": "premove dist/ themes/",
+    "start": "http-server dist/",
     "copy-themes": "node copy-themes.ts"
   },
   "devDependencies": {

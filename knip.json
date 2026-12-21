@@ -19,8 +19,6 @@
     }
   },
   "ignoreDependencies": [
-    // NL Design System convention is to have http-server available to start it easily from the root
-    "http-server",
     // Renderer peer required by @storybook/react-vite; resolved by Storybook itself, never imported directly
     "@storybook/react",
     // Consumed as raw markdown via a hardcoded node_modules path in theme-wizard-app/src/lib/tokenDocs.ts, not a JS import
