@@ -1,5 +1,6 @@
 ---
 import '@nl-design-system-community/ma-design-tokens/dist/theme.css';
+import '@nl-design-system-community/ma-design-tokens/dist/color-scheme-dark/theme.css';
 import '@utrecht/root-css/dist/index.css';
 import '@utrecht/body-css/dist/index.css';
 import '@nl-design-system-candidate/link-css/link.css';
@@ -41,6 +42,16 @@ const breadCrumbNavigationItems = getBreadcrumbNavigationItems(navigationItems);
 <!doctype html>
 <html lang="nl-NL" class="theme-wizard-root | ma-theme | utrecht-root">
   <head>
+    <script is:inline>
+      // Apply stored or OS color scheme before first paint; keep in sync with theme-wizard-app lib/color-scheme.ts
+      try {
+        const stored = localStorage.getItem('ma-color-scheme');
+        const dark = stored === 'dark' || (stored === null && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('ma-theme--color-scheme-dark', dark);
+      } catch {
+        // localStorage or matchMedia unavailable: stay on light theme
+      }
+    </script>
     <MetaData {...metaData} />
 
     <style is:global>
