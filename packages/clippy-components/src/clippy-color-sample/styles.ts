@@ -7,6 +7,7 @@ export default css`
 
   /* Remove the whitespace below the color sample */
   .nl-color-sample {
+    color: var(--_clippy-internal-color-sample-color);
     vertical-align: middle;
   }
 `;
