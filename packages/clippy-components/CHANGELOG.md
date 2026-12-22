@@ -1,5 +1,12 @@
 # @nl-design-system-community/clippy-components
 
+## 3.16.1
+
+### Patch Changes
+
+- Updated dependencies [288d0fd]
+  - @nl-design-system-community/design-tokens-schema@2.10.0
+
 ## 3.16.0
 
 ### Minor Changes

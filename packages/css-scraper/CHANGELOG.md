@@ -1,5 +1,12 @@
 # @nl-design-system-community/css-scraper
 
+## 1.2.11
+
+### Patch Changes
+
+- Updated dependencies [288d0fd]
+  - @nl-design-system-community/design-tokens-schema@2.10.0
+
 ## 1.2.10
 
 ### Patch Changes
