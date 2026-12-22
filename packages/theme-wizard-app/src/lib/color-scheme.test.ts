@@ -9,8 +9,8 @@ import {
   watchOsColorScheme,
 } from './color-scheme';
 
-const mockMatchMedia = () => {
-  const query = new EventTarget() as MediaQueryList;
+const mockMatchMedia = (initialMatches = false) => {
+  const query = Object.assign(new EventTarget(), { matches: initialMatches }) as MediaQueryList;
   vi.spyOn(window, 'matchMedia').mockReturnValue(query);
   return (matches: boolean) => query.dispatchEvent(Object.assign(new Event('change'), { matches }));
 };
@@ -31,10 +31,31 @@ describe('color-scheme', () => {
     expect(isDarkColorScheme()).toBe(false);
   });
 
-  it('stores and reads the chosen color scheme', () => {
+  it('stores and reads a choice that differs from the OS preference', () => {
+    mockMatchMedia(false);
     expect(getStoredColorScheme()).toBeNull();
     storeColorScheme('dark');
     expect(getStoredColorScheme()).toBe('dark');
+  });
+
+  it('clears the stored choice when it matches the OS preference', () => {
+    mockMatchMedia(true);
+    storeColorScheme('light');
+    expect(getStoredColorScheme()).toBe('light');
+
+    storeColorScheme('dark');
+    expect(localStorage.getItem(COLOR_SCHEME_STORAGE_KEY)).toBeNull();
+  });
+
+  it('follows OS changes again after toggling back to the OS preference', () => {
+    const emitChange = mockMatchMedia(false);
+    const onChange = vi.fn();
+    watchOsColorScheme(onChange);
+
+    storeColorScheme('dark');
+    storeColorScheme('light');
+    emitChange(true);
+    expect(onChange).toHaveBeenCalledWith(true);
   });
 
   it('ignores unknown stored values', () => {
@@ -56,7 +77,7 @@ describe('color-scheme', () => {
   });
 
   it('ignores OS changes once a choice is stored', () => {
-    const emitChange = mockMatchMedia();
+    const emitChange = mockMatchMedia(true);
     const onChange = vi.fn();
     watchOsColorScheme(onChange);
 

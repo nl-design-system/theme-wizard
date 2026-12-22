@@ -5,6 +5,7 @@ const DARK_COLOR_SCHEME_QUERY = '(prefers-color-scheme: dark)';
 
 export type ColorScheme = 'dark' | 'light';
 
+// `null` represents 'use OS color scheme'
 export const getStoredColorScheme = (): ColorScheme | null => {
   try {
     const stored = localStorage.getItem(COLOR_SCHEME_STORAGE_KEY);
@@ -14,9 +15,20 @@ export const getStoredColorScheme = (): ColorScheme | null => {
   }
 };
 
+const prefersDarkColorScheme = (): boolean =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia(DARK_COLOR_SCHEME_QUERY).matches;
+
+/** Stores the choice, or clears it when it matches the OS preference so the OS is followed again */
 export const storeColorScheme = (colorScheme: ColorScheme): void => {
+  const systemColorScheme: ColorScheme = prefersDarkColorScheme() ? 'dark' : 'light';
   try {
-    localStorage.setItem(COLOR_SCHEME_STORAGE_KEY, colorScheme);
+    if (colorScheme === systemColorScheme) {
+      localStorage.removeItem(COLOR_SCHEME_STORAGE_KEY);
+    } else {
+      localStorage.setItem(COLOR_SCHEME_STORAGE_KEY, colorScheme);
+    }
   } catch {
     // localStorage unavailable: choice only lasts for this page view
   }

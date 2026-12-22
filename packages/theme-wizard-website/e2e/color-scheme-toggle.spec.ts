@@ -17,7 +17,28 @@ test.describe('color scheme toggle', () => {
     await genericPage.toggleColorScheme();
     await expect(genericPage.colorSchemeToggle).toHaveAttribute('aria-pressed', 'false');
     await expect(genericPage.root).not.toHaveClass(DARK_COLOR_SCHEME_CLASS);
+    expect(await genericPage.getStoredColorScheme()).toBeNull();
+  });
+
+  test('clears the stored choice when toggling back to the OS preference', async ({
+    genericPage,
+    page,
+    wizardIndexPage,
+  }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await wizardIndexPage.goto();
+
+    await genericPage.toggleColorScheme();
+    await expect(genericPage.root).not.toHaveClass(DARK_COLOR_SCHEME_CLASS);
     expect(await genericPage.getStoredColorScheme()).toBe('light');
+
+    await genericPage.toggleColorScheme();
+    await expect(genericPage.root).toHaveClass(DARK_COLOR_SCHEME_CLASS);
+    expect(await genericPage.getStoredColorScheme()).toBeNull();
+
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(genericPage.root).not.toHaveClass(DARK_COLOR_SCHEME_CLASS);
+    await expect(genericPage.colorSchemeToggle).toHaveAttribute('aria-pressed', 'false');
   });
 
   test('persists the choice across reloads', async ({ genericPage, page, wizardIndexPage }) => {
