@@ -1,5 +1,29 @@
 # @nl-design-system-community/clippy-components
 
+## 3.16.1
+
+### Patch Changes
+
+- Updated dependencies [288d0fd]
+  - @nl-design-system-community/design-tokens-schema@2.10.0
+
+## 3.16.0
+
+### Minor Changes
+
+- 7507fdd: improve `<clippy-toggletip>` for use as an accessible tooltip: it stays open while the popup is hovered, closes on Escape, shows after a short delay on hover and positions itself with CSS anchor positioning (flipping when there is no room). Tooltip content goes in the new `content` slot, which accepts any HTML and becomes the description of a slotted `<clippy-button>` through `describedBy`. The `text` attribute is deprecated in favour of the `content` slot
+
+## 3.15.0
+
+### Minor Changes
+
+- 80240cc: Add `clippy-skip-link` component
+
+### Patch Changes
+
+- 6950996: In `clippy-color-sample`, the `style` attribute is set via `this.style.setProperty` instead of in the template. This to satisfy the CSP rules of nldesignsystem.nl
+- 181a0c7: The button around `color-sample` in `clippy-token-table-color` now correctly indicates the opening of a dialog element.
+
 ## 3.14.0
 
 ### Minor Changes

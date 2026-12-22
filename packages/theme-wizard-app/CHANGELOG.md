@@ -1,5 +1,31 @@
 # @nl-design-system-community/theme-wizard-app
 
+## 2.7.3
+
+### Patch Changes
+
+- Updated dependencies [288d0fd]
+  - @nl-design-system-community/design-tokens-schema@2.10.0
+  - @nl-design-system-community/clippy-components@3.16.1
+  - @nl-design-system-community/color-scale-generator@1.0.10
+  - @nl-design-system-community/css-scraper@1.2.11
+
+## 2.7.2
+
+### Patch Changes
+
+- Updated dependencies [7507fdd]
+  - @nl-design-system-community/clippy-components@3.16.0
+
+## 2.7.1
+
+### Patch Changes
+
+- Updated dependencies [80240cc]
+- Updated dependencies [6950996]
+- Updated dependencies [181a0c7]
+  - @nl-design-system-community/clippy-components@3.15.0
+
 ## 2.7.0
 
 ### Minor Changes

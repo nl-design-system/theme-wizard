@@ -137,6 +137,7 @@ export const en = {
   },
   loading: 'Loading...',
   nav: {
+    colorSchemeToggle: 'Dark mode',
     components: 'Components',
     expandLabel: {
       close: 'Close submenu for:',
@@ -668,6 +669,7 @@ export const nl = {
   },
   loading: 'Laden...',
   nav: {
+    colorSchemeToggle: 'Donkere modus',
     components: 'Componenten',
     expandLabel: {
       close: 'Sluit het submenu voor:',
