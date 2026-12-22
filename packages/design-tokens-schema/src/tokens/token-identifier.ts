@@ -4,9 +4,14 @@ import * as z from 'zod';
 
 export const BaseDesignTokenIdentifierSchema = z.custom<string>((value) => {
   // 5.1 A token's name MUST be a valid JSON string as defined in [RFC8259].
-  if (typeof value !== 'string') return false;
+  if (typeof value !== 'string') {
+    return false;
+  }
   const trimmed = value.trim();
-  if (trimmed.length === 0) return false;
+
+  if (trimmed.length === 0) {
+    return false;
+  }
 
   // 5.1.1 Character restrictions
   // The following characters MUST NOT be used anywhere in a token or group name:
@@ -14,11 +19,15 @@ export const BaseDesignTokenIdentifierSchema = z.custom<string>((value) => {
   // } (right curly bracket)
   // . (period)
   for (const forbiddenCharacter of ['{', '}', '.']) {
-    if (trimmed.includes(forbiddenCharacter)) return false;
+    if (trimmed.includes(forbiddenCharacter)) {
+      return false;
+    }
   }
 
   // 5.1.1 names MUST NOT begin with the $ character.
-  if (trimmed.startsWith('$')) return false;
+  if (trimmed.startsWith('$')) {
+    return false;
+  }
 
   return true;
 }, 'Design Token identifiers must be at least 1 character long and must not contain {, } or . and must not start with $');
