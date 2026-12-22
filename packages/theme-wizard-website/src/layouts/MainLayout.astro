@@ -42,6 +42,7 @@ const breadCrumbNavigationItems = getBreadcrumbNavigationItems(navigationItems);
 <!doctype html>
 <html lang="nl-NL" class="theme-wizard-root | ma-theme | utrecht-root">
   <head>
+    <MetaData {...metaData} />
     <script is:inline>
       // Apply stored or OS color scheme before first paint; keep in sync with theme-wizard-app lib/color-scheme.ts
       try {
@@ -53,7 +54,6 @@ const breadCrumbNavigationItems = getBreadcrumbNavigationItems(navigationItems);
         // localStorage or matchMedia unavailable: stay on light theme
       }
     </script>
-    <MetaData {...metaData} />
 
     <style is:global>
       theme-wizard-app:not(:defined) {
