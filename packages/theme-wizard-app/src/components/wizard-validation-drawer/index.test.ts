@@ -8,10 +8,10 @@ import {
 } from '@nl-design-system-community/design-tokens-schema';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import '.';
-import type Theme from '../../lib/Theme';
 import type { WizardValidationList } from '../wizard-validation-list';
 import { WizardValidationDrawer } from '.';
 import i18n from '../../i18n';
+import Theme from '../../lib/Theme';
 import ValidationIssue, { groupValidationIssues } from '../../lib/ValidationIssue';
 
 const tag = 'wizard-validation-drawer';
@@ -231,6 +231,108 @@ describe(`<${tag}>`, () => {
       expect(getList(el)).toBeNull();
       expect(getToggleText(el)).toBe('Toon toegankelijkheidsmeldingen');
       expect(getNumberBadge(el)).toBeNull();
+    });
+  });
+
+  describe('with a real Theme', () => {
+    // Start contains upstream component tokens that fail validation; drop them to get a clean baseline
+    // TODO: remove this part when https://github.com/nl-design-system/themes/pull/1747 is merged and released
+    const validDefaults = (() => {
+      const start = new Theme();
+      const tokens = structuredClone(start.tokens);
+      for (const { path } of start.issues) {
+        const segments = path.split('.');
+        const key = segments.pop() as string;
+        const parent = segments.reduce<Record<string, unknown>>(
+          (group, segment) => group[segment] as Record<string, unknown>,
+          tokens,
+        );
+        delete parent[key];
+      }
+      return tokens;
+    })();
+
+    const invalidDefaults = (() => {
+      const theme = new Theme(validDefaults);
+      theme.updateAt('basis.space.block.md', '0');
+      return structuredClone(theme.tokens);
+    })();
+
+    const makeValidChange = (theme: Theme) => theme.updateAt('basis.text.font-family.default', ['Arial', 'sans-serif']);
+    const makeInvalidChange = (theme: Theme) => theme.updateAt('basis.color.default.color-default', '#f1f1f1');
+
+    const update = async (el: WizardValidationDrawer, theme: Theme) => {
+      setTheme(el, theme.clone());
+      await el.updateComplete;
+    };
+
+    const getDrawerState = (el: WizardValidationDrawer) => ({
+      card: normalizeWhitespace(getDrawer(el).querySelector<ClippyCardIssue>('clippy-card-issue')?.label ?? ''),
+      hasBadge: getNumberBadge(el) !== null,
+      hasList: getList(el) !== null,
+    });
+
+    const noChanges = { card: 'Niets is veranderd', hasBadge: false, hasList: false };
+    const noIssues = { card: 'Goed bezig!', hasBadge: false, hasList: false };
+    const withIssues = { card: '', hasBadge: true, hasList: true };
+
+    it('has fixtures with and without issues', () => {
+      expect(new Theme(validDefaults).errorCount).toBe(0);
+      expect(new Theme(invalidDefaults).errorCount).toBeGreaterThan(0);
+    });
+
+    it('shows the no-changes message for a valid theme without changes', async () => {
+      const el = await mount(new Theme(validDefaults));
+      expect(getDrawerState(el)).toEqual(noChanges);
+    });
+
+    it('shows the issues for an invalid theme without changes', async () => {
+      const el = await mount(new Theme(invalidDefaults));
+      expect(getDrawerState(el)).toEqual(withIssues);
+    });
+
+    it('shows the no-issues message after a valid change to a valid theme', async () => {
+      const theme = new Theme(validDefaults);
+      const el = await mount(theme);
+      makeValidChange(theme);
+      await update(el, theme);
+      expect(getDrawerState(el)).toEqual(noIssues);
+    });
+
+    it('shows the issues after an invalid change to a valid theme', async () => {
+      const theme = new Theme(validDefaults);
+      const el = await mount(theme);
+      makeInvalidChange(theme);
+      await update(el, theme);
+      expect(getDrawerState(el)).toEqual(withIssues);
+    });
+
+    it('shows the existing issues after a valid change to an invalid theme', async () => {
+      const theme = new Theme(invalidDefaults);
+      const el = await mount(theme);
+      makeValidChange(theme);
+      await update(el, theme);
+      expect(getDrawerState(el)).toEqual(withIssues);
+    });
+
+    it('shows the no-issues message after fixing the issue in an invalid theme', async () => {
+      const theme = new Theme(invalidDefaults);
+      const el = await mount(theme);
+      theme.updateAt('basis.space.block.md', '0px');
+      await update(el, theme);
+      expect(getDrawerState(el)).toEqual(noIssues);
+    });
+
+    it('shows the no-changes message again after resetting the theme', async () => {
+      const theme = new Theme(validDefaults);
+      const el = await mount(theme);
+      makeInvalidChange(theme);
+      await update(el, theme);
+      expect(getDrawerState(el)).toEqual(withIssues);
+
+      theme.reset();
+      await update(el, theme);
+      expect(getDrawerState(el)).toEqual(noChanges);
     });
   });
 

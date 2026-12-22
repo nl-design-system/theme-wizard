@@ -1,6 +1,34 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`strictly validate known basis themes > dist files > Mooi & Anders theme 1`] = `
+[
+  "ams.modal-dialog.max-block-size",
+  "ams.modal-dialog.medium.max-block-size",
+  "denhaag.tabs.width",
+  "ma.body-copy-items.max-inline-size",
+  "ma.space.relative.block.2xl",
+  "ma.space.relative.block.2xs",
+  "ma.space.relative.block.3xl",
+  "ma.space.relative.block.4xl",
+  "ma.space.relative.block.5xl",
+  "ma.space.relative.block.6xl",
+  "ma.space.relative.block.lg",
+  "ma.space.relative.block.md",
+  "ma.space.relative.block.sm",
+  "ma.space.relative.block.xl",
+  "ma.space.relative.block.xs",
+  "rhc.card.horizontal.heading.inline-size",
+  "rhc.card.inline-size",
+  "todo.card-as-link.task.max-inline-size",
+  "utrecht.calendar.width",
+  "utrecht.listbox.inline-size",
+  "utrecht.navigation.list.inline-size",
+  "utrecht.navigation.list.mobile.inline-size",
+  "utrecht.navigation.list.side-nav.inline-size",
+]
+`;
+
+exports[`strictly validate known basis themes > dist files > Mooi & Anders theme 2`] = `
 {
   "ams": {
     "avatar": {
@@ -56213,6 +56241,19 @@ exports[`strictly validate known basis themes > dist files > Mooi & Anders theme
 `;
 
 exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
+[
+  "ams.modal-dialog.max-block-size",
+  "ams.modal-dialog.medium.max-block-size",
+  "ams.tabs.button.hover.box-shadow",
+  "ams.tabs.button.selected.box-shadow",
+  "ams.tabs.list.box-shadow",
+  "denhaag.tabs.width",
+  "todo.card-as-link.task.max-inline-size",
+  "utrecht.calendar.width",
+]
+`;
+
+exports[`strictly validate known basis themes > dist files > Start theme 2`] = `
 {
   "ams": {
     "avatar": {
@@ -105500,6 +105541,16 @@ exports[`strictly validate known basis themes > dist files > Start theme 1`] = `
 `;
 
 exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`] = `
+[
+  "ams.modal-dialog.max-block-size",
+  "ams.modal-dialog.medium.max-block-size",
+  "denhaag.tabs.width",
+  "todo.card-as-link.task.max-inline-size",
+  "utrecht.calendar.width",
+]
+`;
+
+exports[`strictly validate known basis themes > dist files > Voorbeeld theme 2`] = `
 {
   "ams": {
     "avatar": {
@@ -153172,4 +153223,63 @@ exports[`strictly validate known basis themes > dist files > Voorbeeld theme 1`]
     },
   },
 }
+`;
+
+exports[`strictly validate known basis themes > source files > validates Mooi & Anders theme 1`] = `
+[
+  "ams.modal-dialog.max-block-size",
+  "ams.modal-dialog.medium.max-block-size",
+  "ams.tabs.button.hover.box-shadow",
+  "ams.tabs.button.selected.box-shadow",
+  "ams.tabs.list.box-shadow",
+  "denhaag.tabs.width",
+  "ma.body-copy-items.max-inline-size",
+  "ma.space.relative.block.2xl",
+  "ma.space.relative.block.2xs",
+  "ma.space.relative.block.3xl",
+  "ma.space.relative.block.4xl",
+  "ma.space.relative.block.5xl",
+  "ma.space.relative.block.6xl",
+  "ma.space.relative.block.lg",
+  "ma.space.relative.block.md",
+  "ma.space.relative.block.sm",
+  "ma.space.relative.block.xl",
+  "ma.space.relative.block.xs",
+  "ma.task-list.item.marker-label.margin-block",
+  "ma.task-list.item.marker-label.margin-inline",
+  "rhc.card.horizontal.heading.inline-size",
+  "rhc.card.inline-size",
+  "todo.card-as-link.task.max-inline-size",
+  "utrecht.calendar.width",
+  "utrecht.listbox.inline-size",
+  "utrecht.navigation.list.inline-size",
+  "utrecht.navigation.list.mobile.inline-size",
+  "utrecht.navigation.list.side-nav.inline-size",
+]
+`;
+
+exports[`strictly validate known basis themes > source files > validates Start theme 1`] = `
+[
+  "ams.modal-dialog.max-block-size",
+  "ams.modal-dialog.medium.max-block-size",
+  "ams.tabs.button.hover.box-shadow",
+  "ams.tabs.button.selected.box-shadow",
+  "ams.tabs.list.box-shadow",
+  "denhaag.tabs.width",
+  "todo.card-as-link.task.max-inline-size",
+  "utrecht.calendar.width",
+]
+`;
+
+exports[`strictly validate known basis themes > source files > validates Voorbeeld theme 1`] = `
+[
+  "ams.modal-dialog.max-block-size",
+  "ams.modal-dialog.medium.max-block-size",
+  "ams.tabs.button.hover.box-shadow",
+  "ams.tabs.button.selected.box-shadow",
+  "ams.tabs.list.box-shadow",
+  "denhaag.tabs.width",
+  "todo.card-as-link.task.max-inline-size",
+  "utrecht.calendar.width",
+]
 `;

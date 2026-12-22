@@ -1,5 +1,6 @@
 import {
   StrictThemeSchema,
+  preprocessThemeStrict,
   type Theme as ThemeType,
   type BaseDesignToken,
   EXTENSION_RESOLVED_AS,
@@ -67,7 +68,8 @@ export default class Theme {
       this.#issueGroups = source.#issueGroups && [...source.#issueGroups];
       return;
     }
-    this.#defaults = structuredClone(tokens || (StrictThemeSchema.parse(startTokens) as TokenGroup));
+    // Don't parse: Start contains upstream values DTCG can't express, those surface as validation issues instead
+    this.#defaults = structuredClone(tokens || (preprocessThemeStrict(startTokens) as TokenGroup));
     const [styleSheet, rule] = createStylesheet();
     this.#rule = rule;
     this.#stylesheet = styleSheet;

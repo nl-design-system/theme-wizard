@@ -99,18 +99,14 @@ export class WizardValidationDrawer extends LitElement {
       `;
     }
 
-    if (!this.theme.errorCount) {
-      return html`<clippy-card-issue label="${t('wizard.validationDrawer.noIssues.label')}" purpose="success">
-        <p class="nl-paragraph" slot="body">${t('wizard.validationDrawer.noIssues.message')}</p>
-      </clippy-card-issue>`;
-    }
-
-    return nothing;
+    return html`<clippy-card-issue label="${t('wizard.validationDrawer.noIssues.label')}" purpose="success">
+      <p class="nl-paragraph" slot="body">${t('wizard.validationDrawer.noIssues.message')}</p>
+    </clippy-card-issue>`;
   }
 
   override render() {
     const groupCount = this.theme.groupedIssues.length;
-    const showEmpty = !this.theme.modified || !this.theme.errorCount;
+    const showIssues = this.theme.errorCount > 0;
     return html`
       <clippy-button
         icon-only
@@ -127,7 +123,7 @@ export class WizardValidationDrawer extends LitElement {
         ${t('wizard.validationDrawer.toggle')}
         <clippy-icon slot="iconEnd">${unsafeSVG(ChevronDownIcon)}</clippy-icon>
         ${
-          this.theme.errorCount
+          showIssues
             ? html`<span class="wizard-validation-drawer__number-badge | nl-number-badge" slot="iconEnd">
                 <span class="sr-only">(</span>${groupCount}<span class="sr-only">)</span>
               </span>`
@@ -142,9 +138,9 @@ export class WizardValidationDrawer extends LitElement {
         id="wizard-validation-drawer"
       >
         ${
-          showEmpty
-            ? this.#renderEmpty()
-            : html`<wizard-validation-list .groups=${this.theme.groupedIssues}></wizard-validation-list>`
+          showIssues
+            ? html`<wizard-validation-list .groups=${this.theme.groupedIssues}></wizard-validation-list>`
+            : this.#renderEmpty()
         }
       </clippy-drawer>
     `;

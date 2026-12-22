@@ -32,6 +32,31 @@ export const expect = baseExpect.extend({
       pass: violations.length > 0,
     };
   },
+
+  // Whether the validation drawer toggle's badge shows this many issue groups (no badge means 0)
+  async toHaveIssueCount(page: Page, expected: number, options?: { timeout?: number }) {
+    const toggle = new GenericPage(page).issueCountToggle;
+    const name = expected === 0 ? /^Toon toegankelijkheidsmeldingen$/ : new RegExp(String.raw`\(\s*${expected}\s*\)$`);
+    let pass: boolean;
+    let actual: unknown;
+    try {
+      const expectation = this.isNot ? baseExpect(toggle).not : baseExpect(toggle);
+      await expectation.toHaveAccessibleName(name, options);
+      pass = !this.isNot;
+    } catch (error) {
+      actual = (error as { matcherResult?: { actual?: unknown } }).matcherResult?.actual;
+      pass = this.isNot;
+    }
+
+    return {
+      name: 'toHaveIssueCount',
+      actual,
+      expected,
+      message: () =>
+        `expected validation drawer toggle ${this.isNot ? 'not ' : ''}to show ${expected} issues, got name "${actual}"`,
+      pass,
+    };
+  },
 });
 
 export const test = baseTest.extend<{
