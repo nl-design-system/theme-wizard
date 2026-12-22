@@ -1,0 +1,20 @@
+---
+import ViewerLayout from '@/layouts/ViewerLayout.astro';
+import { styleGuideItems } from '@/navigation';
+---
+
+<script>
+  import '@nl-design-system-community/clippy-components/clippy-story-preview';
+</script>
+
+<ViewerLayout title="Stijlgids">
+  <clippy-story-preview size="lg">
+    <wizard-unstyled-list>
+      {styleGuideItems.map((item) => (
+        <li>
+          <a href={item.href}>{item.label}</a>
+        </li>
+      ))}
+    </wizard-unstyled-list>
+  </clippy-story-preview>
+</ViewerLayout>

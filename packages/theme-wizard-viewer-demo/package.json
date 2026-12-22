@@ -1,0 +1,32 @@
+{
+  "name": "@nl-design-system-community/theme-wizard-viewer-demo",
+  "version": "0.0.0",
+  "author": "Community for NL Design System",
+  "description": "Demo of the Theme Wizard viewer with a few NL Design System themes",
+  "license": "EUPL-1.2",
+  "keywords": [
+    "nl-design-system"
+  ],
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git+ssh",
+    "url": "git@github.com:nl-design-system/theme-wizard.git",
+    "directory": "packages/theme-wizard-viewer-demo"
+  },
+  "scripts": {
+    "build": "pnpm run clean && pnpm run copy-themes && theme-wizard-viewer themes/*.json",
+    "clean": "premove dist/ themes/",
+    "start": "http-server dist/",
+    "copy-themes": "node copy-themes.ts"
+  },
+  "devDependencies": {
+    "@nl-design-system-community/ma-design-tokens": "9.1.0",
+    "@nl-design-system-community/sittard-geleen-design-tokens": "2.1.0",
+    "@nl-design-system-community/theme-wizard-viewer": "workspace:*",
+    "@nl-design-system-unstable/start-design-tokens": "10.0.0",
+    "@nl-design-system-unstable/voorbeeld-design-tokens": "15.0.0",
+    "@rijkshuisstijl-community/design-tokens": "18.1.1",
+    "premove": "4.0.0"
+  }
+}

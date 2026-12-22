@@ -47,7 +47,9 @@ export * from './components/wizard-validation-drawer';
 export * from './components/wizard-validation-list';
 export * from './components/wizard-validation-message';
 
+export * from './contexts/theme';
 export * from './contexts/token-url';
 export * from './utils/index';
+export { default as Theme } from './lib/Theme';
 export * from './lib/Theme/lib';
 export * from './lib/FeatureToggles';
