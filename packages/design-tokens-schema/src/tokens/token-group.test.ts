@@ -127,6 +127,23 @@ describe('TokenGroupSchema', () => {
     it('rejects a non-boolean, non-string $deprecated', () => {
       expect(TokenGroupSchema.safeParse({ $deprecated: 42 }).success).toBe(false);
     });
+
+    // NOT SPEC-COMPLIANT: only accepted to support Tokens Studio users
+    it('allows the Tokens Studio $deprecated object and passes it through unchanged', () => {
+      const $deprecated = {
+        message: 'Basis-tokens voor font-family zijn uitgebreid. ',
+        removeAfter: '31-01-2027',
+        replacementToken: '{basis.text.font-family.primary}',
+        severity: 'warning',
+      };
+      const result = TokenGroupSchema.safeParse({ $deprecated });
+      expect(result.success).toBe(true);
+      expect(result.data?.$deprecated).toEqual($deprecated);
+    });
+
+    it('rejects an invalid Tokens Studio $deprecated object', () => {
+      expect(TokenGroupSchema.safeParse({ $deprecated: { severity: 'info' } }).success).toBe(false);
+    });
   });
 
   describe('$description', () => {

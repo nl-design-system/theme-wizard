@@ -1,6 +1,7 @@
 import dlv from 'dlv';
 import * as z from 'zod';
-import { BaseDesignTokenIdentifierSchema, TokenPath, type BaseDesignToken } from './base-token';
+import type { BaseDesignToken } from './base-token';
+import { BaseDesignTokenIdentifierSchema, type TokenPath } from './token-identifier';
 
 // A Design Token ref:
 // - Starts with {

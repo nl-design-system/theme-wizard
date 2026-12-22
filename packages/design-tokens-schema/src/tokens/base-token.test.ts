@@ -82,6 +82,46 @@ describe('BaseDesignTokenSchema', () => {
       const token = { ...fixture, $deprecated: null };
       expect(BaseDesignTokenSchema.safeParse(token).success).toEqual(false);
     });
+
+    // NOT SPEC-COMPLIANT: only accepted to support Tokens Studio users
+    describe('Tokens Studio object (not spec-compliant)', () => {
+      const tokensStudioDeprecated = {
+        message: 'Basis-tokens voor font-family zijn uitgebreid. ',
+        removeAfter: '31-01-2027',
+        replacementToken: '{basis.text.font-family.primary}',
+        severity: 'warning',
+      };
+
+      it('is accepted', () => {
+        const token = { ...fixture, $deprecated: tokensStudioDeprecated };
+        expect(BaseDesignTokenSchema.safeParse(token).success).toEqual(true);
+      });
+
+      it('is passed through without transforming it to a spec-compliant value', () => {
+        const token = { ...fixture, $deprecated: tokensStudioDeprecated };
+        expect(BaseDesignTokenSchema.parse(token).$deprecated).toEqual(tokensStudioDeprecated);
+      });
+
+      it('is accepted as an empty object', () => {
+        const token = { ...fixture, $deprecated: {} };
+        expect(BaseDesignTokenSchema.safeParse(token).success).toEqual(true);
+      });
+
+      it('rejects an invalid severity', () => {
+        const token = { ...fixture, $deprecated: { severity: 'info' } };
+        expect(BaseDesignTokenSchema.safeParse(token).success).toEqual(false);
+      });
+
+      it('rejects a replacementToken that is not a reference', () => {
+        const token = { ...fixture, $deprecated: { replacementToken: 'basis.text.font-family.primary' } };
+        expect(BaseDesignTokenSchema.safeParse(token).success).toEqual(false);
+      });
+
+      it('rejects a removeAfter that is not DD-MM-YYYY', () => {
+        const token = { ...fixture, $deprecated: { removeAfter: '2027-01-31' } };
+        expect(BaseDesignTokenSchema.safeParse(token).success).toEqual(false);
+      });
+    });
   });
 
   describe('$extensions', () => {
