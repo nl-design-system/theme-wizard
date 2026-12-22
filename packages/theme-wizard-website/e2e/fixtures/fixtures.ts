@@ -3,6 +3,7 @@ import { expect as baseExpect, test as baseTest, type Page } from '@playwright/t
 import { BasisTokenPage } from '../pages/BasisTokenPage';
 import { BasisTokensPage } from '../pages/BasisTokensPage';
 import { ComponentPage } from '../pages/ComponentPage';
+import { GenericPage } from '../pages/GenericPage';
 import { MinifyTokensPage } from '../pages/MinifyTokensPage';
 import { NlTokenPage } from '../pages/NlTokenPage';
 import { NlTokensPage } from '../pages/NlTokensPage';
@@ -36,6 +37,7 @@ export const expect = baseExpect.extend({
 export const test = baseTest.extend<{
   basisTokenPage: BasisTokenPage;
   basisTokensPage: BasisTokensPage;
+  genericPage: GenericPage;
   nlTokenPage: NlTokenPage;
   nlTokensPage: NlTokensPage;
   scraperPage: ScraperPage;
@@ -61,6 +63,10 @@ export const test = baseTest.extend<{
   componentPage: async ({ page }, use) => {
     const componentPage = new ComponentPage(page);
     await use(componentPage);
+  },
+  genericPage: async ({ page }, use) => {
+    const genericPage = new GenericPage(page);
+    await use(genericPage);
   },
   minifyTokensPage: async ({ page }, use) => {
     const minifyTokensPage = new MinifyTokensPage(page);

@@ -5,12 +5,17 @@ import type {
 import '@nl-design-system-community/clippy-components/clippy-navigation-bar';
 import '@nl-design-system-community/clippy-components/clippy-side-navigation';
 import '@nl-design-system-community/clippy-components/clippy-page-header';
+import '@nl-design-system-community/clippy-components/clippy-button';
+import MoonFilledIcon from '@tabler/icons/filled/moon.svg?raw';
+import MoonOutlineIcon from '@tabler/icons/outline/moon.svg?raw';
 import '../wizard-feature-toggle';
 import '../wizard-logo';
 
 import { LitElement, html } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { customElement, property, state } from 'lit/decorators.js';
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { t } from '../../i18n';
+import { isDarkColorScheme, setDarkColorScheme, storeColorScheme, watchOsColorScheme } from '../../lib/color-scheme';
 import styles from './styles';
 
 const tag = 'wizard-page-header';
@@ -33,7 +38,35 @@ const defaultNavigationItems: NavigationItems = [
 export class WizardPageHeader extends LitElement {
   @property({ attribute: 'navigation-items', type: Array }) navigationItems: NavigationItems = defaultNavigationItems;
 
+  @state() darkColorScheme = false;
+
   static override readonly styles = [styles];
+
+  #stopWatchingOsColorScheme?: () => void;
+
+  override connectedCallback() {
+    super.connectedCallback();
+    this.darkColorScheme = isDarkColorScheme();
+    this.#stopWatchingOsColorScheme = watchOsColorScheme((dark) => {
+      this.#applyColorScheme(dark);
+    });
+  }
+
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    this.#stopWatchingOsColorScheme?.();
+  }
+
+  #applyColorScheme(dark: boolean) {
+    this.darkColorScheme = dark;
+    setDarkColorScheme(dark);
+  }
+
+  #toggleColorScheme = () => {
+    const dark = !this.darkColorScheme;
+    this.#applyColorScheme(dark);
+    storeColorScheme(dark ? 'dark' : 'light');
+  };
 
   #hasCurrentInChildren = (items: NavigationItem[]): boolean => {
     return items.some((item) => {
@@ -78,6 +111,19 @@ export class WizardPageHeader extends LitElement {
         <a class="wizard-page-header__logo" href="/" slot="logo">
           <wizard-logo></wizard-logo>
         </a>
+        <clippy-button
+          slot="end"
+          toggle
+          icon-only
+          purpose="subtle-inverse"
+          .pressed=${this.darkColorScheme}
+          @click=${this.#toggleColorScheme}
+        >
+          <clippy-icon slot="iconStart"
+            >${unsafeSVG(this.darkColorScheme ? MoonFilledIcon : MoonOutlineIcon)}</clippy-icon
+          >
+          ${t('nav.colorSchemeToggle')}
+        </clippy-button>
         <wizard-validation-drawer slot="end"></wizard-validation-drawer>
       </clippy-page-header>
     `;
