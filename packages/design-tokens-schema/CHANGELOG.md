@@ -1,5 +1,11 @@
 # @nl-design-system-community/design-tokens-schema
 
+## 2.10.0
+
+### Minor Changes
+
+- 288d0fd: support Tokens Studio `$deprecated` format
+
 ## 2.9.0
 
 ### Minor Changes
