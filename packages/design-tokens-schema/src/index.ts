@@ -8,6 +8,7 @@ export * from './tokens/number-token';
 export * from './tokens/shadow-token';
 export * from './tokens/token-group';
 export * from './tokens/token-reference';
+export * from './tokens/tokens-studio-deprecated';
 export * from './validation-issue';
 export * from './basis-tokens';
 export * from './extensions';
