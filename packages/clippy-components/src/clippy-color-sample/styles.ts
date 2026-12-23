@@ -10,4 +10,9 @@ export default css`
     color: var(--_clippy-internal-color-sample-color);
     vertical-align: middle;
   }
+
+  .clippy-color-sample__figure {
+    margin-block: var(--basis-space-none);
+    margin-inline: var(--basis-space-none);
+  }
 `;

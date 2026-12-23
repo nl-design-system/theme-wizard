@@ -43,7 +43,7 @@ describe(`<${tag}>`, () => {
     const component = getComponent();
     await component.updateComplete;
 
-    expect(component.shadowRoot.querySelector('title')).toBeFalsy();
+    expect(component.shadowRoot.querySelector('figcaption')).toBeFalsy();
   });
 
   it('updates the SVG computed color when the color property changes', async () => {
@@ -76,7 +76,7 @@ describe(`<${tag}>`, () => {
     const component = getComponent();
     await component.updateComplete;
 
-    expect(component.shadowRoot.querySelector('title')).toBeTruthy();
-    expect(component.shadowRoot.querySelector('title')!.textContent).toBe('Label');
+    expect(component.shadowRoot.querySelector('figcaption')).toBeTruthy();
+    expect(component.shadowRoot.querySelector('figcaption')!.textContent).toBe('Label');
   });
 });
