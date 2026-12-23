@@ -132,7 +132,6 @@ export const en = {
       label: 'Tools',
       minifyTokens: 'Minify tokens',
       reuseTokens: 'Reuse tokens',
-      validateTokens: 'Validate tokens',
     },
   },
   loading: 'Loading...',
@@ -159,11 +158,11 @@ export const en = {
       timeOut: 'It takes too long for this website to respond.',
     },
     input: {
-      description: 'E.g. gemeentevoorbeeld.nl',
+      description: 'E.g. gemeentevoorbeeld.nl.',
       label: 'Website URL',
     },
     intro: 'Use the Theme Wizard to easily make an NL Design System theme for your organisation.',
-    invalidUrl: 'Please fill in a valid URL',
+    invalidUrl: 'Please fill in a valid URL.',
     loaders: {
       loader1: {
         heading: 'Typography',
@@ -664,7 +663,6 @@ export const nl = {
       label: 'Hulpmiddelen',
       minifyTokens: 'Verklein tokens',
       reuseTokens: 'Hergebruik tokens',
-      validateTokens: 'Valideer tokens',
     },
   },
   loading: 'Laden...',
@@ -691,11 +689,11 @@ export const nl = {
       timeOut: 'Deze website reageert te langzaam om te kunnen analyseren',
     },
     input: {
-      description: 'Bijvoorbeeld gemeentevoorbeeld.nl',
+      description: 'Bijvoorbeeld gemeentevoorbeeld.nl.',
       label: 'Website URL',
     },
     intro: 'Met de Theme Wizard maak je gemakkelijk een NL Design System thema voor jouw organisatie.',
-    invalidUrl: 'Vul een valide URL in',
+    invalidUrl: 'Vul een valide URL in.',
     loaders: {
       loader1: {
         heading: 'Typografie',
