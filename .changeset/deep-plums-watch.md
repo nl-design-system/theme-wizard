@@ -3,3 +3,4 @@
 ---
 
 Removed `/validate-tokens` page
+`wizard-token-upload-form` now has live-regions to communicate findings to the user
