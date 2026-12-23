@@ -1,5 +1,11 @@
 # @nl-design-system-community/clippy-components
 
+## 3.17.0
+
+### Minor Changes
+
+- 2ef56a2: Correct labelling for `clippy-color-sample` as per: https://nldesignsystem.nl/color-sample
+
 ## 3.16.1
 
 ### Patch Changes
