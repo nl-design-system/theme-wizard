@@ -12,6 +12,7 @@ export default css`
   }
 
   .clippy-color-sample__figure {
-    margin: var(--basis-space-none);
+    margin-block: var(--basis-space-none);
+    margin-inline: var(--basis-space-none);
   }
 `;
