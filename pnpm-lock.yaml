@@ -490,8 +490,8 @@ importers:
         specifier: 2.2.3
         version: 2.2.3(@babel/runtime@7.29.10)(react@19.3.1)
       '@nl-design-system-unstable/start-design-tokens':
-        specifier: 10.0.0
-        version: 10.0.0
+        specifier: 11.1.0
+        version: 11.1.0
       '@utrecht/fieldset-react':
         specifier: 1.0.13
         version: 1.0.13(@babel/runtime@7.29.10)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -671,8 +671,8 @@ importers:
         version: link:../design-tokens-schema
     devDependencies:
       '@nl-design-system-unstable/start-design-tokens':
-        specifier: 10.0.0
-        version: 10.0.0
+        specifier: 11.1.0
+        version: 11.1.0
       '@types/dlv':
         specifier: 1.1.5
         version: 1.1.5
@@ -777,8 +777,8 @@ importers:
         specifier: 3.1.1
         version: 3.1.1
       '@nl-design-system-unstable/start-design-tokens':
-        specifier: 10.0.0
-        version: 10.0.0
+        specifier: 11.1.0
+        version: 11.1.0
       '@nl-design-system-unstable/voorbeeld-design-tokens':
         specifier: 15.0.0
         version: 15.0.0
@@ -849,8 +849,8 @@ importers:
         specifier: 2.2.1
         version: 2.2.1(@babel/runtime@7.29.10)(@types/react@19.3.3)(@vitest/browser@5.1.2)(date-fns@2.30.0)(supports-color@7.2.0)(vite@8.4.0(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
       '@nl-design-system-unstable/start-design-tokens':
-        specifier: 10.0.0
-        version: 10.0.0
+        specifier: 11.1.0
+        version: 11.1.0
       '@projectwallace/color-sorter':
         specifier: 9.0.0
         version: 9.0.0
@@ -1082,8 +1082,8 @@ importers:
         specifier: workspace:*
         version: link:../theme-wizard-app
       '@nl-design-system-unstable/start-design-tokens':
-        specifier: 10.0.0
-        version: 10.0.0
+        specifier: 11.1.0
+        version: 11.1.0
       '@tabler/icons-react':
         specifier: 3.55.0
         version: 3.55.0(react@19.3.1)
@@ -1339,8 +1339,8 @@ importers:
         specifier: 4.14.1
         version: 4.14.1(playwright-core@1.65.1)
       '@nl-design-system-unstable/start-design-tokens':
-        specifier: 10.0.0
-        version: 10.0.0
+        specifier: 11.1.0
+        version: 11.1.0
       '@playwright/test':
         specifier: 1.65.1
         version: 1.65.1
@@ -3124,8 +3124,8 @@ packages:
   '@nl-design-system-unstable/leiden-design-tokens@3.1.1':
     resolution: {integrity: sha512-4+iBybj9VgnBkepCJq3oG0Z9jOPAbps5VrdKMihk+V3+hNefkButxUaFD9X05ulk3X6Y2FoyPRomoQIGsft7cA==}
 
-  '@nl-design-system-unstable/start-design-tokens@10.0.0':
-    resolution: {integrity: sha512-oYHN6jRuWEXVh0JFlDjN/kyrjNuOHcfvHZOPq+GcHk4MuLPGNbFSAjaV/CR/rxZO2A7rVTZjG4++yNlWQZxZmw==}
+  '@nl-design-system-unstable/start-design-tokens@11.1.0':
+    resolution: {integrity: sha512-OGJdLB3oLv99T/C+D32q/g2ndxhmWBS56fwVpxWfhRDLU142eOudtjH/EpyYrKw5snrnpg74UFuc4tsqlXb9aQ==}
 
   '@nl-design-system-unstable/voorbeeld-design-tokens@15.0.0':
     resolution: {integrity: sha512-ch2u509e4Sih88MM1PqWw0DZ/NYAjiCsIFE9OutBCOhZ1A12sHni9tdB7TGIiJujTUjJfjWwC++Ym8jhBcHQJQ==}
@@ -11849,7 +11849,7 @@ snapshots:
 
   '@nl-design-system-unstable/leiden-design-tokens@3.1.1': {}
 
-  '@nl-design-system-unstable/start-design-tokens@10.0.0': {}
+  '@nl-design-system-unstable/start-design-tokens@11.1.0': {}
 
   '@nl-design-system-unstable/voorbeeld-design-tokens@15.0.0': {}
 
