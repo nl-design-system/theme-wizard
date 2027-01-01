@@ -34,7 +34,7 @@
   "devDependencies": {
     "@amsterdam/design-system-css": "4.5.0",
     "@nl-design-system-candidate/button-css": "2.0.0",
-    "@nl-design-system-candidate/button-react": "1.1.0",
+    "@nl-design-system-candidate/button-react": "1.1.1",
     "@nl-design-system-candidate/data-badge-css": "1.0.5",
     "@nl-design-system-candidate/paragraph-css": "3.0.0",
     "@nl-design-system-community/clippy-components": "workspace:*",
@@ -54,7 +54,7 @@
     "@utrecht/component-library-css": "9.0.17",
     "@utrecht/component-library-react": "15.0.4",
     "@utrecht/web-component-library-react": "4.0.6",
-    "@whitespace/storybook-addon-html": "9.0.0",
+    "@whitespace/storybook-addon-html": "9.1.0",
     "lit": "3.3.3",
     "premove": "4.0.0",
     "prettier": "3.10.1",
