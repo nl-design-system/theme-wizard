@@ -99,7 +99,7 @@
     "playwright": "1.65.1",
     "postcss-lit": "1.4.1",
     "premove": "4.0.0",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
     "vite": "8.4.0",
     "vite-plugin-dts": "5.1.2",
     "vitest": "5.1.2"
