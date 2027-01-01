@@ -774,8 +774,8 @@ importers:
         specifier: workspace:*
         version: link:../vite-plugin-terse-log
       '@nl-design-system-unstable/leiden-design-tokens':
-        specifier: 3.1.1
-        version: 3.1.1
+        specifier: 4.0.0
+        version: 4.0.0
       '@nl-design-system-unstable/start-design-tokens':
         specifier: 10.0.0
         version: 10.0.0
@@ -3121,8 +3121,8 @@ packages:
   '@nl-design-system-unstable/documentation@2.2.1':
     resolution: {integrity: sha512-VJjTLbNUYTNTB86KrTajLQgUZ1+9yeauRLZkBWOJXDDPKnKnShPs48MfGSMABzmSvU3Lo5qm2qCLbXS2O15vjQ==}
 
-  '@nl-design-system-unstable/leiden-design-tokens@3.1.1':
-    resolution: {integrity: sha512-4+iBybj9VgnBkepCJq3oG0Z9jOPAbps5VrdKMihk+V3+hNefkButxUaFD9X05ulk3X6Y2FoyPRomoQIGsft7cA==}
+  '@nl-design-system-unstable/leiden-design-tokens@4.0.0':
+    resolution: {integrity: sha512-7vTUB1XeOLEAWc/ismcCoQiuKow7NDF576Wy/2mgGAFhPmYy9rSBm94ZYGUVcMdhwQjMKI+c2DOMa1Fu3pkfUA==}
 
   '@nl-design-system-unstable/start-design-tokens@10.0.0':
     resolution: {integrity: sha512-oYHN6jRuWEXVh0JFlDjN/kyrjNuOHcfvHZOPq+GcHk4MuLPGNbFSAjaV/CR/rxZO2A7rVTZjG4++yNlWQZxZmw==}
@@ -11847,7 +11847,7 @@ snapshots:
       - vite
       - vitest
 
-  '@nl-design-system-unstable/leiden-design-tokens@3.1.1': {}
+  '@nl-design-system-unstable/leiden-design-tokens@4.0.0': {}
 
   '@nl-design-system-unstable/start-design-tokens@10.0.0': {}
 
