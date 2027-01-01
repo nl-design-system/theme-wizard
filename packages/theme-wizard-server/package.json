@@ -37,7 +37,7 @@
     "clean": "premove dist/"
   },
   "devDependencies": {
-    "@hono/vite-dev-server": "0.26.1",
+    "@hono/vite-dev-server": "0.27.0",
     "@nl-design-system-community/vite-plugin-terse-log": "workspace:*",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
@@ -47,11 +47,11 @@
     "vitest": "5.1.2"
   },
   "dependencies": {
-    "@hono/node-server": "2.1.11",
-    "@hono/swagger-ui": "0.6.2",
-    "@hono/zod-openapi": "1.6.3",
+    "@hono/node-server": "2.2.0",
+    "@hono/swagger-ui": "0.6.6",
+    "@hono/zod-openapi": "1.8.0",
     "@nl-design-system-community/css-scraper": "workspace:*",
-    "@vercel/related-projects": "1.1.1",
+    "@vercel/related-projects": "1.1.4",
     "hono": "4.13.23",
     "zod": "4.6.7"
   }

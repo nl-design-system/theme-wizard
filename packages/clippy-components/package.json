@@ -44,7 +44,7 @@
   "dependencies": {
     "@amsterdam/design-system-css": "4.5.0",
     "@gemeente-denhaag/iconbutton": "3.2.3",
-    "@gemeente-denhaag/side-navigation": "4.3.2",
+    "@gemeente-denhaag/side-navigation": "4.3.3",
     "@nl-design-system-candidate/button-css": "2.0.0",
     "@nl-design-system-candidate/button-tokens": "1.0.0",
     "@nl-design-system-candidate/code-block-tokens": "2.0.3",
@@ -66,8 +66,8 @@
     "@nl-design-system-candidate/skip-link-tokens": "1.0.4",
     "@nl-design-system-community/design-tokens-schema": "workspace:*",
     "@nl-design-system-community/ma-navigation-bar-css": "0.0.1",
-    "@projectwallace/css-parser": "0.20.0",
-    "@tabler/icons": "3.55.0",
+    "@projectwallace/css-parser": "0.21.0",
+    "@tabler/icons": "3.65.0",
     "@utrecht/breadcrumb-nav-css": "3.0.1",
     "@utrecht/combobox-css": "3.0.1",
     "@utrecht/customizable-text-input-css": "1.0.1",
@@ -87,7 +87,7 @@
     "memoize": "11.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "style-dictionary": "5.8.0"
+    "style-dictionary": "5.8.1"
   },
   "devDependencies": {
     "@nl-design-system-community/vite-plugin-terse-log": "workspace:*",
@@ -96,8 +96,8 @@
     "@types/react-dom": "19.3.0",
     "@vitest/browser-playwright": "5.1.2",
     "@vitest/coverage-v8": "5.1.2",
-    "playwright": "1.65.1",
-    "postcss-lit": "1.4.1",
+    "playwright": "1.66.1",
+    "postcss-lit": "1.4.2",
     "premove": "4.0.0",
     "typescript": "6.0.3",
     "vite": "8.4.0",
