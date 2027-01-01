@@ -48,7 +48,7 @@
     "@storybook/addon-docs": "10.6.10",
     "@storybook/react": "10.6.10",
     "@storybook/react-vite": "10.6.10",
-    "@storybook/web-components-vite": "10.6.10",
+    "@storybook/web-components-vite": "11.1.2",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@utrecht/component-library-css": "9.0.17",
