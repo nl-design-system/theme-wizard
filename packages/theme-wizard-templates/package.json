@@ -75,7 +75,7 @@
     "@astrojs/check": "0.9.12",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "astro": "7.4.13",
+    "astro": "7.5.8",
     "premove": "4.0.0",
     "typescript": "6.0.3",
     "vite": "8.4.0",
