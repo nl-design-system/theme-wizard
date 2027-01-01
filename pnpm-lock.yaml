@@ -780,8 +780,8 @@ importers:
         specifier: 10.0.0
         version: 10.0.0
       '@nl-design-system-unstable/voorbeeld-design-tokens':
-        specifier: 15.0.0
-        version: 15.0.0
+        specifier: 17.1.0
+        version: 17.1.0
       '@types/dlv':
         specifier: 1.1.5
         version: 1.1.5
@@ -3127,8 +3127,8 @@ packages:
   '@nl-design-system-unstable/start-design-tokens@10.0.0':
     resolution: {integrity: sha512-oYHN6jRuWEXVh0JFlDjN/kyrjNuOHcfvHZOPq+GcHk4MuLPGNbFSAjaV/CR/rxZO2A7rVTZjG4++yNlWQZxZmw==}
 
-  '@nl-design-system-unstable/voorbeeld-design-tokens@15.0.0':
-    resolution: {integrity: sha512-ch2u509e4Sih88MM1PqWw0DZ/NYAjiCsIFE9OutBCOhZ1A12sHni9tdB7TGIiJujTUjJfjWwC++Ym8jhBcHQJQ==}
+  '@nl-design-system-unstable/voorbeeld-design-tokens@17.1.0':
+    resolution: {integrity: sha512-+yCbPC/rxLy1AuCWNg8eC3UEgEU4WT19WzOdWecXcglWxhBsyxt5PFxge5CNxdIE1KgMtbIHw61wUg9mcAImrA==}
 
   '@nl-design-system/component-progress@1.1.21':
     resolution: {integrity: sha512-NPwFLi2MAP1mv9qV61MzFag8B8p6xNIBNEev2OQPe5xdF/qm5bD+CSKCySiwyb02y9oceqo5VpbXkK1goKy13g==}
@@ -11851,7 +11851,7 @@ snapshots:
 
   '@nl-design-system-unstable/start-design-tokens@10.0.0': {}
 
-  '@nl-design-system-unstable/voorbeeld-design-tokens@15.0.0': {}
+  '@nl-design-system-unstable/voorbeeld-design-tokens@17.1.0': {}
 
   '@nl-design-system/component-progress@1.1.21': {}
 
