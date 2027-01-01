@@ -533,8 +533,8 @@ importers:
         specifier: 1.1.6
         version: 1.1.6(supports-color@7.2.0)
       '@storybook/addon-a11y':
-        specifier: 10.6.10
-        version: 10.6.10(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
+        specifier: 11.1.2
+        version: 11.1.2(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
       '@storybook/addon-docs':
         specifier: 10.6.10
         version: 10.6.10(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
@@ -3942,10 +3942,10 @@ packages:
     engines: {node: '>=16.0.0', npm: '>=7.10.0'}
     hasBin: true
 
-  '@storybook/addon-a11y@10.6.10':
-    resolution: {integrity: sha512-7K1Mzq7R5eVjfzq2CHR0Qp4u36Z4aHnfTFAmjP8EAnIIMTesqTVXWgioynIpMCxhZGamYBDcrM0UUHK0D1d9tQ==}
+  '@storybook/addon-a11y@11.1.2':
+    resolution: {integrity: sha512-I2LTJq99tHMFAhE3Fd3vw8vjUXvGh5ty6fWm4DXmSPdyBHWhZf9Z+WmLDsRRTQAyOX1xs0Yw8ykr5xeBCwjsqw==}
     peerDependencies:
-      storybook: ^10.6.10
+      storybook: ^11.1.2
 
   '@storybook/addon-docs@10.6.10':
     resolution: {integrity: sha512-gz4RJ4Db2JL4QuaeEeFSCtOUOKSdwXYcDqZstdBpOhaTf2QA2F1D6K0dLhfhsRhANkqyLXEQY8FF16AW/F26Jg==}
@@ -6008,10 +6008,6 @@ packages:
   available-typed-arrays@1.0.7:
     resolution: {integrity: sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==}
     engines: {node: '>= 0.4'}
-
-  axe-core@4.12.1:
-    resolution: {integrity: sha512-s7iGf5GaVMxEG0ENN9x+xTr7GFZCb1ZP/1uATUpCEK2X78nDB3RwbtFCo9pGAf9ru+VwoQ464DkaLEeRM08wJA==}
-    engines: {node: '>=4'}
 
   axe-core@4.14.1:
     resolution: {integrity: sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==}
@@ -12372,10 +12368,9 @@ snapshots:
 
   '@stencil/core@4.18.3': {}
 
-  '@storybook/addon-a11y@10.6.10(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))':
+  '@storybook/addon-a11y@11.1.2(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))':
     dependencies:
-      '@storybook/global': 5.0.0
-      axe-core: 4.12.1
+      axe-core: 4.14.1
       storybook: 10.6.10(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
 
   '@storybook/addon-docs@10.6.10(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))':
@@ -15048,8 +15043,6 @@ snapshots:
   available-typed-arrays@1.0.7:
     dependencies:
       possible-typed-array-names: 1.0.0
-
-  axe-core@4.12.1: {}
 
   axe-core@4.14.1: {}
 

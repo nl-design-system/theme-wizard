@@ -44,7 +44,7 @@
     "@nl-design-system-community/theme-wizard-templates": "workspace:*",
     "@nl-design-system/tsconfig": "1.0.5",
     "@rijkshuisstijl-community/storybook-tooling": "1.1.6",
-    "@storybook/addon-a11y": "10.6.10",
+    "@storybook/addon-a11y": "11.1.2",
     "@storybook/addon-docs": "10.6.10",
     "@storybook/react": "10.6.10",
     "@storybook/react-vite": "10.6.10",
