@@ -1161,8 +1161,8 @@ importers:
         specifier: 5.3.0
         version: 5.3.0
       '@fontsource/source-sans-pro':
-        specifier: 5.3.0
-        version: 5.3.0
+        specifier: 6.0.3
+        version: 6.0.3
       '@nl-design-system-candidate/button-css':
         specifier: 2.0.0
         version: 2.0.0
@@ -2271,8 +2271,9 @@ packages:
   '@fontsource/fira-sans@5.3.0':
     resolution: {integrity: sha512-z1SKSG7eRhm3srlb7rQ3j77QP4TP7OFxCZ4wUWhCdt+3hOF9K0AyvybpAsz6+JWNcCVV7AqC7dbOT3e67P2r5A==}
 
-  '@fontsource/source-sans-pro@5.3.0':
-    resolution: {integrity: sha512-nd96qXI4stbyRPNEygS2cNhMkAc1kkW9+ORmIOK0oelPTyiitRPk/+9+HUuUYuEjwRRkK/+Gat2J9/NMJest/A==}
+  '@fontsource/source-sans-pro@6.0.3':
+    resolution: {integrity: sha512-f71LSSswNEl46Jkob3hnPmr6qQXSSa40QjN0Q6/3Wf7DgsI+cngWqYXH64C5h9zp+WOQ3xdPQoUS6hXAnTBVcQ==}
+    deprecated: This family will no longer receive updates. Use @fontsource-variable/source-sans-3 instead. https://fontsource.org/fonts/source-sans-pro
 
   '@gemeente-denhaag/action@4.4.4':
     resolution: {integrity: sha512-IU9ZaTOwfz8jYBexoeq3fYtxukD663ivKf5lb0dXWhh1GStnZeol1Ca5Qh4hVgUY3Nl2w20HvZHCNFhVAKj5gQ==}
@@ -10855,7 +10856,7 @@ snapshots:
 
   '@fontsource/fira-sans@5.3.0': {}
 
-  '@fontsource/source-sans-pro@5.3.0': {}
+  '@fontsource/source-sans-pro@6.0.3': {}
 
   '@gemeente-denhaag/action@4.4.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
