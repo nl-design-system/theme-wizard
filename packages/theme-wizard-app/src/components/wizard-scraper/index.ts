@@ -102,11 +102,12 @@ export class WizardScraper extends LitElement {
     const submittedUrl = snapshot.context.url;
     const ariaErrorMessage = isError ? 'scraper-error' : nothing;
     const ariaInvalid = isError ? 'true' : nothing;
+    const ariaDescribedBy = `${isError ? 'scraper-error ' : ''}scraper-description`;
     const loader1AriaHidden = this.#timerState === 'loader1' ? nothing : 'true';
     const loader2AriaHidden = this.#timerState === 'loader2' ? nothing : 'true';
     const errorMessage = isError
       ? html`
-          <div id="scraper-error" class="nl-form-field-error-message | wizard-scraper__error">
+          <div id="scraper-error" role="alert" class="nl-form-field-error-message | wizard-scraper__error">
             <div class="nl-form-field-error-message__content">${snapshot.context.error}</div>
           </div>
         `
@@ -129,7 +130,9 @@ export class WizardScraper extends LitElement {
                         <div class="utrecht-form-field__label">
                           <label for="scraper-url" class="utrecht-form-label">${t('scraper.input.label')}</label>
                         </div>
-                        <div class="utrecht-form-field__description">${t('scraper.input.description')}</div>
+                        <div class="utrecht-form-field__description" id="scraper-description">
+                          ${t('scraper.input.description')}
+                        </div>
                         ${errorMessage}
                         <div class="utrecht-form-field__input">
                           <input
@@ -140,6 +143,7 @@ export class WizardScraper extends LitElement {
                             inputmode="url"
                             name="url"
                             type="text"
+                            aria-describedby=${ariaDescribedBy}
                             value=${submittedUrl ?? ''}
                           />
                         </div>

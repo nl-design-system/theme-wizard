@@ -41,6 +41,6 @@ test.describe('scraping css design tokens', () => {
   test('errors when no URL is entered', async ({ scraperPage }) => {
     await scraperPage.scrapeUrl('');
     await expect.soft(scraperPage.input).toHaveAttribute('aria-invalid', 'true');
-    await expect(scraperPage.input).toHaveAccessibleErrorMessage('Vul een valide URL in');
+    await expect(scraperPage.input).toHaveAccessibleErrorMessage('Vul een valide URL in.');
   });
 });

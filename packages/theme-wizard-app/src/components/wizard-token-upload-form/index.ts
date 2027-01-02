@@ -102,13 +102,16 @@ export class WizardTokenUploadForm extends LitElement {
               name=${fileInputId}
               aria-describedby=${this.invalid ? errorId : nothing}
             />
-            ${
-              this.invalid && this.errors.length > 0
-                ? html`<ul>
-                    ${this.errors.map((error) => html`<li>${error.message} (${error.path.join('.')})</li>`)}
-                  </ul>`
-                : nothing
-            }
+
+            <div aria-live="polite">
+              ${
+                this.invalid && this.errors.length > 0
+                  ? html`<ul>
+                      ${this.errors.map((error) => html`<li>${error.message} (${error.path.join('.')})</li>`)}
+                    </ul>`
+                  : nothing
+              }
+            </div>
           </div>
 
           <wizard-form-field-checkbox

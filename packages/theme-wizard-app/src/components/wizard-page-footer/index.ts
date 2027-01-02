@@ -45,9 +45,6 @@ export class WizardPageFooter extends LitElement {
         </nav>
         <nav class="wizard-page-footer__nav" aria-labelledby="footer-nav-other-links">
           <span id="footer-nav-other-links" class="sr-only">${t('footer.otherLinks.label')}</span>
-          <a class="wizard-page-footer__nav-link | nl-link" href="/validate-tokens">
-            ${t('footer.otherLinks.validateTokens')}
-          </a>
           <a class="wizard-page-footer__nav-link | nl-link" href="/reuse-tokens">
             ${t('footer.otherLinks.reuseTokens')}
           </a>

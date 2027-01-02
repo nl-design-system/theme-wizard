@@ -1,4 +1,5 @@
 import buttonCss from '@nl-design-system-candidate/button-css/button.css?inline';
+import paragraphCss from '@nl-design-system-candidate/paragraph-css/paragraph.css?inline';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/lib/decorators';
 import { TokenGroup } from '@nl-design-system-community/design-tokens-schema';
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
@@ -24,7 +25,7 @@ type SuccessResult = Extract<ThemePresetResult, { success: true }>;
 
 @safeCustomElement(tag)
 export class WizardThemePresetForm extends LitElement {
-  static override readonly styles = [unsafeCSS(buttonCss), styles];
+  static override readonly styles = [unsafeCSS(buttonCss), unsafeCSS(paragraphCss), styles];
 
   @state()
   private result: ThemePresetResult | null = null;
@@ -55,8 +56,8 @@ export class WizardThemePresetForm extends LitElement {
 
   #renderSummary(result: SuccessResult) {
     return html`
-      <clippy-stack size="lg">
-        <p>${t('themePresetForm.summary.uploadedTokens', { count: result.uploadedTokenCount })}</p>
+      <clippy-stack size="lg" class="wizard-theme-preset-form__summary">
+        <p class="nl-paragraph">${t('themePresetForm.summary.uploadedTokens', { count: result.uploadedTokenCount })}</p>
 
         ${
           result.filledFromDefaultsPaths.length > 0
@@ -105,7 +106,7 @@ export class WizardThemePresetForm extends LitElement {
         submit-label=${t('themePresetForm.submit')}
       ></wizard-token-upload-form>
 
-      ${this.result?.success ? this.#renderSummary(this.result) : nothing}
+      <div aria-live="polite">${this.result?.success ? this.#renderSummary(this.result) : nothing}</div>
     `;
   }
 }
